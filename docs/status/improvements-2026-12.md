@@ -19,7 +19,7 @@ Review of `site-log-be`, `site-log-ios`, `site-log-android`; each point, where i
 
 | # | Point | Change |
 |---|---|---|
-| 5 | App specs copied the API by hand and drifted | Team calls added to both [iOS](../plans/ios/03-backend.md) and [Android](../plans/android/03-backend.md) specs; generation proposed in [api-client-generation](../guides/api-client-generation.md) |
+| 5 | App specs copied the API by hand and drifted | Team calls added to both [iOS](../plans/ios/03-backend.md) and [Android](../plans/android/03-backend.md) specs; [01-api](../api/01-api.md) stays the one contract the apps code against (client generation dropped 2026-12-02) |
 | 6 | Sync logic written twice | Native apps, one contract: [sync fixtures](../api/sync-fixtures.md) both apps must pass |
 | 7 | Docs duplicated across three repos | Every doc moved here; each repo keeps `README.md` and a `docs/README.md` pointer |
 
@@ -30,7 +30,6 @@ Claude does not write app code; each row is ready to pick up.
 | # | App | Point | Do | Done when |
 |---|---|---|---|---|
 | 4 | iOS | Backend contract never run by a client | Build F02–F04 (sign-in, pull/push) against the local backend ([local-testing-with-ios](../guides/backend/local-testing-with-ios.md)) | Fixtures 01–06 pass; a project made on the simulator shows in `/docs` pull |
-| 5 | Both | Hand-typed API | Pick a generator from [api-client-generation](../guides/api-client-generation.md) | No path string in app code |
 | 6 | Both | Sync engines | Run [sync fixtures](../api/sync-fixtures.md) in unit tests | Same cases green on both |
 | 11 | iOS | 17 empty `.gitkeep` folders (12 in `Packages/PlatformKit`) | Delete them; make a folder with its first file | `git ls-files '*.gitkeep'` empty |
 | 12 | iOS | `TestFailStartupStep` is never used | Delete it, or move it to the test target | No reference outside tests |

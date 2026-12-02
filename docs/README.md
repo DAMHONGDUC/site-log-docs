@@ -10,7 +10,6 @@
 | [guides/backend/](guides/backend/feature-guide/README.md) | Sprint guides S0–S10, [local development](guides/backend/local-development.md), [local testing with iOS](guides/backend/local-testing-with-ios.md) |
 | [guides/ios/](guides/ios/feature-guide/README.md) | iOS sprint guides S0–S10 |
 | [guides/android/](guides/android/feature-guide/README.md) | Android sprint guides S0–S10 |
-| [guides/api-client-generation.md](guides/api-client-generation.md) | Generating the app API clients from `openapi.json` (proposal) |
 | [release/](release/04-aws-operations.md) | [AWS operations](release/04-aws-operations.md), [iOS CI/CD diagram](release/ios-ci-cd-pipeline.svg) |
 | [status/](status/improvements-2026-12.md) | Roadmaps ([backend](status/backend-roadmap.md), [iOS](status/ios-roadmap.md), [Android](status/android-roadmap.md)), [improvements from the 2026-12-02 review](status/improvements-2026-12.md) |
 | [rules/](rules/swiftui-rules.md) | [SwiftUI rules](rules/swiftui-rules.md), [Compose rules](rules/compose-rules.md) |
