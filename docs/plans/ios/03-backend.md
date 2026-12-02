@@ -148,7 +148,7 @@ POST /sync/pull { "since": <nextRev of last pull, 0 at first>, "limit": 500, "ba
 | A pull from `0` returns `baseRev`; every page echoes it | Store `baseRev` with the cursor; send it on every pull with `since > 0` |
 | Returns rows with `rev > since`, tombstones included (`deletedAt` set) | Delete tombstoned rows locally |
 | `hasMore: true` when capped | Pull again at once |
-| `resyncRequired` after an access change or a purge past the cursor, since that sync began | Wipe synced data, pull from `0` |
+| `resyncRequired` after an access change or a purge past the cursor, since that sync began | Wipe synced data and the cursor, keep the outbox (unsent edits still push), pull from `0` |
 
 </dd></dl>
 
