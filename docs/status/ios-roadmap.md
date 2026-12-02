@@ -14,7 +14,7 @@
 
 1. [How work is split](#a-how-work-is-split)
 2. [Summary](#b-summary)
-3. [S0 — Foundation and access](#c-s0--foundation-and-access--54h)
+3. [S0 — Foundation and access](#c-s0--foundation-and-access--55h)
 4. [S1 — Auth and projects](#d-s1--auth-and-projects--56h)
 5. [S2 — Sync engine](#e-s2--sync-engine--45h)
 6. [S3 — Capture and upload](#f-s3--capture-and-upload--60h)
@@ -71,21 +71,21 @@ flowchart TD
 
 | | |
 |---|---|
-| Total | 10 sprints, 19 features ≈ 520 hours (`F00.0`–`F00.4`, `F01.1`–`F01.2` done, 29h) |
+| Total | 10 sprints, 19 features ≈ 521 hours (`F00.0`–`F00.4`, `F01.1`–`F01.2` done, 29h) |
 | Releases | TestFlight #1 end of S4, TestFlight #2 end of S7, App Store end of S9 |
 | UI skeleton | Done 2026-10-08: every screen at ~30% of Figma on `FakeData`, debug dev menu in Settings |
 | Goal | App Store release with the full scope; no feature is dropped |
 
 </dd></dl>
 
-## C. S0 — Foundation and access · 54h
+## C. S0 — Foundation and access · 55h
 
 <dl><dd>
 
 - Demo: zero warnings, CI green for app and backend; Face ID / passcode lock with Continue offline; staging `/health`.
 - Overview: [S0](../guides/ios/feature-guide/S0-foundation-access/README.md)
 
-**F00 — Foundation · 38h** · [guide](../guides/ios/feature-guide/S0-foundation-access/F00-foundation.md)
+**F00 — Foundation · 39h** · [guide](../guides/ios/feature-guide/S0-foundation-access/F00-foundation.md)
 
 - [x] **F00.0** - [Tooling] - [8h] - Xcode project, XcodeGen, SwiftLint, hot reload, entry point
 - [x] **F00.1** - [Architecture] - [6h] - Layer packages (incl. `PlatformKit`), Factory DI, injected `AppClock`, test libraries
@@ -94,6 +94,7 @@ flowchart TD
 - [x] **F00.4** - [Tests] - [3h] - DesignSystem: hex test, `DSGallery`
 - [ ] **F00.5** - [Backend] - [11h] - [site-log-be S0](../guides/backend/feature-guide/S0-foundation/README.md): setup, API skeleton, AWS staging
 - [ ] **F00.6** - [Config] - [1h] - Backend base URL per build configuration, local-network ATS
+- [ ] **F00.7** - [Cleanup] - [1h] - [Review fixes](../status/improvements-2026-12.md#apps-for-the-owner) 11, 13, 17: package `.gitkeep` folders out, full error in startup logs, config comments point to site-log-docs, `xcodegen`
 
 **F01 — Access and app lock · 16h** · [guide](../guides/ios/feature-guide/S0-foundation-access/F01-access.md)
 
@@ -144,10 +145,10 @@ flowchart TD
 
 - [ ] **F04.1** - [Contract] - [2h] - `/sync/pull`, `/sync/push` DTOs
 - [ ] **F04.2** - [Domain] - [1h] - `SyncStatus`, `SyncRepository`, use cases
-- [ ] **F04.3** - [Fake data] - [18h] - Real engine over an in-memory outbox and server
+- [ ] **F04.3** - [Fake data] - [18h] - Real engine over an in-memory outbox and server; passes the [sync fixtures](../api/sync-fixtures.md)
 - [ ] **F04.4** - [View models] - [3h] - Sync tab status, account
-- [ ] **F04.5** - [Local] - [6h] - Outbox and cursor in SwiftData; F03 data sources write outbox rows
-- [ ] **F04.6** - [Backend] - [8h] - [site-log-be F04](../guides/backend/feature-guide/S2-sync-engine/F04-sync.md): `sync_state`, `/sync/pull`, `/sync/push`
+- [ ] **F04.5** - [Local] - [6h] - Outbox and cursor (`nextRev`, `baseRev`) in SwiftData; F03 data sources write outbox rows
+- [ ] **F04.6** - [Backend] - [8h] - [site-log-be F04](../guides/backend/feature-guide/S2-sync-engine/F04-sync.md): `sync_counter`, `/sync/pull`, `/sync/push`
 - [ ] **F04.7** - [Sync] - [7h] - Remote data source on `HTTPClient`, two-device convergence
 - [ ] Tests written and green (after the feature works)
 

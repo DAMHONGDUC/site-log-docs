@@ -142,9 +142,9 @@ flowchart TD
 
 - [ ] **F04.1** - [Contract] - [2h] - Pull and push DTOs
 - [ ] **F04.2** - [Domain] - [1h] - `SyncStatus`, `SyncRepository`, use cases
-- [ ] **F04.3** - [Fake data] - [18h] - Engine over an in-memory outbox and server (queue · push · pull · conflicts · deletes)
+- [ ] **F04.3** - [Fake data] - [18h] - Engine over an in-memory outbox and server (queue · push · pull · conflicts · deletes); passes the [sync fixtures](../api/sync-fixtures.md)
 - [ ] **F04.4** - [View models] - [3h] - Sync tab status, account
-- [ ] **F04.5** - [Local] - [6h] - Outbox and cursor in Room; F03 data sources write outbox rows
+- [ ] **F04.5** - [Local] - [6h] - Outbox and cursor (`nextRev`, `baseRev`) in Room; F03 data sources write outbox rows
 - [ ] **F04.6** - [Backend] - [0h] - Shared: `/sync/pull`, `/sync/push` on staging
 - [ ] **F04.7** - [Sync] - [7h] - Remote data source on `HttpClient`, triggers, WorkManager periodic sync, Android ↔ iOS convergence
 - [ ] Tests written and green

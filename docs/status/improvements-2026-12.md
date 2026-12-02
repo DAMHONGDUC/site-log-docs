@@ -25,17 +25,23 @@ Review of `site-log-be`, `site-log-ios`, `site-log-android`; each point, where i
 
 ## Apps: for the owner
 
-Claude does not write app code; each row is ready to pick up.
+Claude does not write app code. Each row has its docs ready: the step lives in the roadmap and guide linked.
 
-| # | App | Point | Do | Done when |
-|---|---|---|---|---|
-| 4 | iOS | Backend contract never run by a client | Build F02–F04 (sign-in, pull/push) against the local backend ([local-testing-with-ios](../guides/backend/local-testing-with-ios.md)) | Fixtures 01–06 pass; a project made on the simulator shows in `/docs` pull |
-| 6 | Both | Sync engines | Run [sync fixtures](../api/sync-fixtures.md) in unit tests | Same cases green on both |
-| 11 | iOS | 17 empty `.gitkeep` folders (12 in `Packages/PlatformKit`) | Delete them; make a folder with its first file | `git ls-files '*.gitkeep'` empty |
-| 12 | iOS | `TestFailStartupStep` is never used | Delete it, or move it to the test target | No reference outside tests |
-| 13 | iOS | `StartupSequence` logs only the error type | Log the error itself (`privacy: .public` on the step, `.private` on the message) | A failed step names its cause in Console |
-| 16 | Android | Template project: R8 off, Java 11, no CI | Turn on `optimization` for release, target JVM 17, add a CI like iOS `pr-checks.yml` (lint, build, unit tests, gitleaks) | Release build minified; CI green on a PR |
-| 17 | iOS | The Xcode project and config comments still point at the old `docs/` paths | Run `xcodegen` (the `docs` file group now holds only the pointer); point the comments in `.gitignore`, `Fastfile`, `project.yml`, `pr-checks.yml`, `check-imports.sh`, `init.lua`, `.vscode/launch.json`, `DSColor.swift` at this repo | No link to a missing doc |
+| # | App | Point | Do | Roadmap · guide | Done when |
+|---|---|---|---|---|---|
+| 4 | iOS | Backend contract never run by a client | Build F02–F04 against the local backend ([local-testing-with-ios](../guides/backend/local-testing-with-ios.md)) | F02, F03, F04 · [F04](../guides/ios/feature-guide/S2-sync-engine/F04-sync-engine.md) | Fixtures 01–06 pass; a project made on the simulator comes back in a pull |
+| 6 | Both | Sync engines | Cursor holds `nextRev` and `baseRev`; run every [sync fixture](../api/sync-fixtures.md) in unit tests | iOS and Android F04.3, F04.5 · [iOS F04](../guides/ios/feature-guide/S2-sync-engine/F04-sync-engine.md), [Android F04](../guides/android/feature-guide/S2-sync-engine/F04-sync-engine.md) | Same cases green on both |
+| 11 | iOS | 13 package folders hold only a `.gitkeep`: `Core/Crypto` and 12 under `PlatformKit/` | Delete them; a package folder arrives with its first file. The 4 app folders (`App/Config`, `DeepLinks`, `Notifications`, `SiteLogTests/Presentation`) keep theirs | F00.7 · [00-overview §E.I](../plans/ios/00-overview.md#i-repo-layout), [F00](../guides/ios/feature-guide/S0-foundation-access/F00-foundation.md) | `git ls-files 'Packages/*.gitkeep'` empty |
+| 13 | iOS | `StartupSequence` logs only the error type | Log the error itself: `\(error, privacy: .private)` | F00.7 · [F00 step 4](../guides/ios/feature-guide/S0-foundation-access/F00-foundation.md) | A failed step names its cause in Console |
+| 16 | Android | Template project: R8 off, Java 11, no CI | Already planned: `sitelog.android.application` sets Java 21 and R8 in release; CI and guards follow | F00.0–F00.3 · [F00](../guides/android/feature-guide/S0-foundation-access/F00-foundation.md), [05-platform](../plans/android/05-platform.md) | F00.0–F00.3 ticked |
+| 17 | iOS | The Xcode project and config comments still point at the old `docs/` paths | Run `xcodegen`; point the comments in `.gitignore`, `Fastfile`, `project.yml`, `pr-checks.yml`, `check-imports.sh`, `init.lua`, `.vscode/launch.json`, `DSColor.swift` at site-log-docs | F00.7 | No link to a missing doc |
+
+## Dropped after checking the docs
+
+| # | Point | Why |
+|---|---|---|
+| 5 | Generate the app API clients | Owner decision, 2026-12-02 |
+| 12 | Delete the unused `TestFailStartupStep` | Kept on purpose: [F00](../guides/ios/feature-guide/S0-foundation-access/F00-foundation.md) uses it to try the startup failure screen |
 
 ## Contract change the apps must follow
 
