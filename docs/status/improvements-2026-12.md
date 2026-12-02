@@ -35,7 +35,7 @@ Claude does not write app code; each row is ready to pick up.
 | 12 | iOS | `TestFailStartupStep` is never used | Delete it, or move it to the test target | No reference outside tests |
 | 13 | iOS | `StartupSequence` logs only the error type | Log the error itself (`privacy: .public` on the step, `.private` on the message) | A failed step names its cause in Console |
 | 16 | Android | Template project: R8 off, Java 11, no CI | Turn on `optimization` for release, target JVM 17, add a CI like iOS `pr-checks.yml` (lint, build, unit tests, gitleaks) | Release build minified; CI green on a PR |
-| 17 | Both | The Xcode project and README still point at the old `docs/` paths | Run `xcodegen` (the `docs` file group now holds only the pointer); update links in `.gitignore`, `Fastfile`, `project.yml`, CI comments to this repo | No link to a missing doc |
+| 17 | iOS | The Xcode project and config comments still point at the old `docs/` paths | Run `xcodegen` (the `docs` file group now holds only the pointer); point the comments in `.gitignore`, `Fastfile`, `project.yml`, `pr-checks.yml`, `check-imports.sh`, `init.lua`, `.vscode/launch.json`, `DSColor.swift` at this repo | No link to a missing doc |
 
 ## Contract change the apps must follow
 
