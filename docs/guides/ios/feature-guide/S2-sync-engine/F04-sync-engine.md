@@ -153,7 +153,7 @@ flowchart LR
 
 | Action | File | Holds |
 |---|---|---|
-| <b class="tag-new">New</b> | `DataSources/Local/Sync/SyncLocalDataSource.swift` + `Impl` | Outbox (mutations in dependency order) and cursor; in memory |
+| <b class="tag-new">New</b> | `DataSources/Local/Sync/SyncLocalDataSource.swift` + `Impl` | Outbox (mutations in dependency order) and cursor `{ nextRev, baseRev }`; in memory |
 | <b class="tag-new">New</b> | `DataSources/Remote/Sync/SyncRemoteDataSource.swift` + `Impl` | In-memory server: per-user `rev` counter, rows, LWW on `clientUpdatedAt`, tombstones |
 | <b class="tag-new">New</b> | `DataSources/Local/Persistence/SyncableLocalDataSource.swift` | Protocol a table's data source adopts: `table`, `apply(rows:)` |
 | <b class="tag-new">New</b> | `Repositories/SyncRepositoryImpl.swift` | Actor: push → pull → pull again if `serverRev` moved; adopts `superseded`; logs every cycle |
@@ -165,7 +165,7 @@ flowchart TD
     Push -->|"applied"| Drop["remove from outbox"]
     Push -->|"superseded"| Adopt["apply serverRow locally"]
     Engine -->|"2"| Pull["remote.pull since cursor"]
-    Pull --> Apply["table.apply(rows)"] --> Cursor["save nextRev"]
+    Pull --> Apply["table.apply(rows)"] --> Cursor["save nextRev 42, baseRev 43"]
 ```
 
 - **Check:** a test-only second engine on the same in-memory server sees the first one's project.
@@ -179,6 +179,7 @@ flowchart TD
 1. Triggers: foreground, network restored, every `syncInterval`, outbox reaching `pushBatchSize` — never per write.
 2. `sessions.state` only moves forward; `captures` are insert-only.
 3. Every cycle logs `{pulled, pushed, superseded, elapsedMs, cursor}`.
+4. A pull from `0` keeps the `baseRev` it returns; every later pull sends it. `resyncRequired` wipes synced rows and the cursor, keeps the outbox, pulls from `0`.
 
 </dd></dl>
 
@@ -223,7 +224,7 @@ flowchart LR
 
 | Action | File | Holds |
 |---|---|---|
-| <b class="tag-new">New</b> | `Models/Local/OutboxMutationModel.swift`, `SyncCursorModel.swift` | `@Model`; join `SchemaV2` with a migration stage |
+| <b class="tag-new">New</b> | `Models/Local/OutboxMutationModel.swift`, `SyncCursorModel.swift` | `@Model`; the cursor holds `nextRev` and `baseRev`; join `SchemaV2` with a migration stage |
 | <b class="tag-replace">Replace</b> | `DataSources/Local/Sync/SyncLocalDataSourceImpl.swift` | Same type, now SwiftData |
 | <b class="tag-edit">Edit</b> | F03 `*LocalDataSourceImpl.swift` | Adopt `SyncableLocalDataSource`; each write adds an outbox row in the same transaction |
 
@@ -328,6 +329,7 @@ flowchart LR
 
 **7. Sync**
 
+- Every case in [sync fixtures](../../../../api/sync-fixtures.md) passes through a fake transport
 - Resync from 0 reproduces the store
 - Token expiry mid-sync loses nothing
 - Convergence test in CI

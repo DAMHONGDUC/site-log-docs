@@ -279,20 +279,22 @@ delta protocol.
 <dl><dd>
 
 ```text
-POST /sync/pull  { since: <rev>, limit }        → { changes: {table: [rows]}, nextRev, hasMore }
+POST /sync/pull  { since: <rev>, limit, baseRev } → { changes: {table: [rows]}, nextRev, hasMore, baseRev }
 POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
                                                 → { results: [{ id, status: applied|superseded|rejected, serverRow?, reason? }], serverRev }
 ```
 
-- **Revisions, not timestamps:** each row has a server-assigned `rev` from a per-user counter
-  incremented in the write transaction, so it is gap-free and commit-ordered
+- **Revisions, not timestamps:** each row has a server-assigned `rev` from the company counter,
+  locked for the write transaction, so revs commit in order
   ([03-backend.md §F](03-backend.md#f-sync)).
 - Conflicts: `captures`, `issue_captures` insert-only (UUIDs cannot conflict); everything else LWW on
   `clientUpdatedAt`, tie-broken by `id`; `checklist_results` per `(run, item)`;
   **`sessions.state` monotonic** (`draft < active < closed < exported`) so an offline device cannot
   reopen a signed report.
-- Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days; a cursor older than
-  that gets `{ resyncRequired: true }` and resyncs from 0.
+- Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days.
+- The cursor is `{ nextRev, baseRev }`: `baseRev` comes from the pull at `0` and goes with every
+  later pull. `{ resyncRequired: true }` (access changed, or the purge passed the cursor) wipes synced
+  rows and the cursor, keeps the outbox, and pulls from 0 ([sync fixtures](../../api/sync-fixtures.md)).
 - The client queues mutations in dependency order (`projects → locations → plan_sheets → sessions →
   captures → issues → issue_captures → annotations → checklist_*`); the server applies a batch in one
   transaction with deferred constraints.

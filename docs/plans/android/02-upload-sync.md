@@ -264,14 +264,15 @@ object UploadConstants {
 <dl><dd>
 
 ```text
-POST /sync/pull  { since: <rev>, limit }        → { changes: {table: [rows]}, nextRev, hasMore }
+POST /sync/pull  { since: <rev>, limit, baseRev } → { changes: {table: [rows]}, nextRev, hasMore, baseRev }
 POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
                                                 → { results: [{ id, status: applied|superseded|rejected, serverRow? }], serverRev }
 ```
 
-- Server-assigned `rev` per user, gap-free and commit-ordered ([03-backend §F](03-backend.md#f-sync)).
+- Server-assigned `rev` from the company counter, commit-ordered ([03-backend §F](03-backend.md#f-sync)).
 - Conflicts: `captures`, `issue_captures` insert-only; everything else LWW on `clientUpdatedAt`, tie-broken by `id`; `checklist_results` per `(run, item)`; **`sessions.state` monotonic**.
-- Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days; an old cursor gets `{ resyncRequired: true }`.
+- Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days.
+- The cursor is `{ nextRev, baseRev }`: `baseRev` comes from the pull at `0` and goes with every later pull. `{ resyncRequired: true }` (access changed, or the purge passed the cursor) wipes synced rows and the cursor, keeps the outbox, and pulls from 0 ([sync fixtures](../../api/sync-fixtures.md)).
 - The outbox is ordered by dependency (`projects → locations → plan_sheets → sessions → captures → issues → issue_captures → annotations → checklist_*`), then by `clientUpdatedAt`.
 
 </dd></dl>

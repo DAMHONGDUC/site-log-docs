@@ -80,7 +80,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 | DTO | Fields |
 |---|---|
-| `SyncPullRequestDTO` | `since`, `limit` |
+| `SyncPullRequestDTO` | `since`, `limit`, `baseRev?` (sent once `since > 0`) |
 | `SyncPullResponseDTO` | `changes: Map<String, List<JsonObject>>`, `nextRev`, `hasMore`, `baseRev`, `resyncRequired?` |
 | `SyncMutationDTO` | `table`, `id`, `op` (`upsert`/`delete`), `clientUpdatedAt`, `fields: JsonObject` |
 | `SyncPushResponseDTO` | `results[] {id, status, serverRow?, reason?}`, `serverRev` |
@@ -124,9 +124,9 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 1. Queue: dependency order `projects → locations → plan_sheets → sessions → captures → issues → issue_captures → annotations → checklist_*`.
 2. Push: batches of 200; `applied` removes outbox rows; `superseded` adopts `serverRow`; `rejected` drops and logs.
-3. Pull: pages of 500; apply each page and save `nextRev` in one transaction; `hasMore` → pull again.
+3. Pull: pages of 500; apply each page and save `nextRev` and `baseRev` in one transaction; `hasMore` → pull again with the same `baseRev`.
 4. Conflicts: LWW on `clientUpdatedAt`, tie by `id`; `sessions.state` never goes back.
-5. Deletes: tombstones delete locally; `resyncRequired` → wipe synced rows, pull from 0.
+5. Deletes: tombstones delete locally; `resyncRequired` → wipe synced rows and the cursor, keep the outbox, pull from 0.
 
 </dd></dl>
 
@@ -148,7 +148,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 | Action | File | Holds |
 |---|---|---|
 | <b class="tag-new">New</b> | `models/local/OutboxModel.kt` | `id`, `table`, `rowId`, `op`, `clientUpdatedAt`, `order` |
-| <b class="tag-new">New</b> | `models/local/SyncCursorModel.kt` | `nextRev` (one row) |
+| <b class="tag-new">New</b> | `models/local/SyncCursorModel.kt` | `nextRev`, `baseRev` (one row) |
 | <b class="tag-edit">Edit</b> | `SiteLogDatabase` | Version 2 + `AutoMigration(from = 1, to = 2)`; migration test |
 | <b class="tag-edit">Edit</b> | F03 data source `Impl`s | Implement `SyncableLocalDataSource`; every write adds an outbox row in the same `withTransaction` |
 
@@ -162,7 +162,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 | Backend piece | Check from Android |
 |---|---|
-| `sync_state`, `/sync/pull`, `/sync/push` ([site-log-be F04](../../../backend/feature-guide/S2-sync-engine/F04-sync.md)) | `MockWebServer` replay of real responses; staging pull returns `nextRev` |
+| `sync_counter`, `/sync/pull`, `/sync/push` ([site-log-be F04](../../../backend/feature-guide/S2-sync-engine/F04-sync.md), [01-api](../../../../api/01-api.md#i-pull)) | `MockWebServer` replays the [sync fixtures](../../../../api/sync-fixtures.md); staging pull returns `nextRev` and `baseRev` |
 
 </dd></dl>
 
@@ -189,6 +189,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 - Stale cursor → resync; outbox order survives a new database instance
 - `superseded` adoption; 200 mutations = one request; 201 = two
 - `SyncRepositoryImpl` against the in-memory server and against `MockWebServer`
+- Every case in [sync fixtures](../../../../api/sync-fixtures.md) passes
 
 </dd></dl>
 
