@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+# AI tool files and code index stay local
+CLAUDE.md
+AGENTS.md
+.claude/
+.gitnexus/
+.gitnexusignore
