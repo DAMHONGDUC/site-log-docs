@@ -1,0 +1,94 @@
+{
+  "name": "04-pull-resync-wipes-and-restarts",
+  "rule": "resyncRequired wipes every synced table and the cursor, keeps the outbox, then pulls from 0 with no baseRev.",
+  "given": {
+    "cursor": {
+      "since": 41,
+      "baseRev": 41
+    },
+    "local": {
+      "projects": [
+        "11111111-1111-4111-8111-111111111111"
+      ],
+      "locations": [
+        "22222222-2222-4222-8222-222222222222"
+      ]
+    },
+    "outbox": [
+      {
+        "table": "locations",
+        "id": "22222222-2222-4222-8222-222222222299",
+        "op": "upsert",
+        "clientUpdatedAt": "2026-11-03T08:00:00.000Z"
+      }
+    ]
+  },
+  "exchange": [
+    {
+      "request": {
+        "POST": "/sync/pull",
+        "body": {
+          "since": 41,
+          "limit": 500,
+          "baseRev": 41
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "resyncRequired": true
+        }
+      }
+    },
+    {
+      "request": {
+        "POST": "/sync/pull",
+        "body": {
+          "since": 0,
+          "limit": 500
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "changes": {
+            "projects": [
+              {
+                "id": "11111111-1111-4111-8111-111111111111",
+                "rev": 41,
+                "clientUpdatedAt": "2026-11-01T08:00:00.000Z",
+                "deletedAt": null,
+                "name": "Tower A",
+                "address": null,
+                "clientName": null,
+                "createdAt": "2026-11-01T08:00:00.000Z"
+              }
+            ]
+          },
+          "nextRev": 60,
+          "hasMore": false,
+          "baseRev": 60
+        }
+      }
+    }
+  ],
+  "expect": {
+    "cursor": {
+      "since": 60,
+      "baseRev": 60
+    },
+    "local": {
+      "projects": [
+        "11111111-1111-4111-8111-111111111111"
+      ]
+    },
+    "outbox": [
+      {
+        "table": "locations",
+        "id": "22222222-2222-4222-8222-222222222299",
+        "op": "upsert",
+        "clientUpdatedAt": "2026-11-03T08:00:00.000Z"
+      }
+    ]
+  }
+}

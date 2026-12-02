@@ -1,0 +1,58 @@
+{
+  "name": "03-pull-tombstone-deletes-locally",
+  "rule": "A row with deletedAt set is a tombstone: delete it locally, never show it.",
+  "given": {
+    "cursor": {
+      "since": 41,
+      "baseRev": 41
+    },
+    "local": {
+      "projects": [
+        "11111111-1111-4111-8111-111111111111"
+      ]
+    },
+    "outbox": []
+  },
+  "exchange": [
+    {
+      "request": {
+        "POST": "/sync/pull",
+        "body": {
+          "since": 41,
+          "limit": 500,
+          "baseRev": 41
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "changes": {
+            "projects": [
+              {
+                "id": "11111111-1111-4111-8111-111111111111",
+                "rev": 50,
+                "clientUpdatedAt": "2026-11-01T08:00:00.000Z",
+                "deletedAt": "2026-11-02T10:00:00.000Z",
+                "name": "Tower A",
+                "address": null,
+                "clientName": null,
+                "createdAt": "2026-11-01T08:00:00.000Z"
+              }
+            ]
+          },
+          "nextRev": 50,
+          "hasMore": false,
+          "baseRev": 41
+        }
+      }
+    }
+  ],
+  "expect": {
+    "cursor": {
+      "since": 50,
+      "baseRev": 41
+    },
+    "local": {},
+    "outbox": []
+  }
+}

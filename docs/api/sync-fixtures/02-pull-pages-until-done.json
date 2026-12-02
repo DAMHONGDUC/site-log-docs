@@ -1,0 +1,104 @@
+{
+  "name": "02-pull-pages-until-done",
+  "rule": "hasMore: true pulls again at once with since = nextRev and the same baseRev; the cursor moves after each applied page.",
+  "given": {
+    "cursor": null,
+    "local": {},
+    "outbox": []
+  },
+  "exchange": [
+    {
+      "request": {
+        "POST": "/sync/pull",
+        "body": {
+          "since": 0,
+          "limit": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "changes": {
+            "projects": [
+              {
+                "id": "11111111-1111-4111-8111-111111111111",
+                "rev": 41,
+                "clientUpdatedAt": "2026-11-01T08:00:00.000Z",
+                "deletedAt": null,
+                "name": "Tower A",
+                "address": null,
+                "clientName": null,
+                "createdAt": "2026-11-01T08:00:00.000Z"
+              }
+            ],
+            "locations": [
+              {
+                "id": "22222222-2222-4222-8222-222222222222",
+                "rev": 42,
+                "clientUpdatedAt": "2026-11-01T09:00:00.000Z",
+                "deletedAt": null,
+                "projectId": "11111111-1111-4111-8111-111111111111",
+                "parentId": null,
+                "code": "L1",
+                "kind": "floor",
+                "sortIndex": 0
+              }
+            ]
+          },
+          "nextRev": 42,
+          "hasMore": true,
+          "baseRev": 43
+        }
+      }
+    },
+    {
+      "request": {
+        "POST": "/sync/pull",
+        "body": {
+          "since": 42,
+          "limit": 2,
+          "baseRev": 43
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "changes": {
+            "locations": [
+              {
+                "id": "22222222-2222-4222-8222-222222222299",
+                "rev": 43,
+                "clientUpdatedAt": "2026-11-01T09:00:00.000Z",
+                "deletedAt": null,
+                "projectId": "11111111-1111-4111-8111-111111111111",
+                "parentId": null,
+                "code": "L2",
+                "kind": "floor",
+                "sortIndex": 0
+              }
+            ]
+          },
+          "nextRev": 43,
+          "hasMore": false,
+          "baseRev": 43
+        }
+      }
+    }
+  ],
+  "expect": {
+    "cursor": {
+      "since": 43,
+      "baseRev": 43
+    },
+    "local": {
+      "projects": [
+        "11111111-1111-4111-8111-111111111111"
+      ],
+      "locations": [
+        "22222222-2222-4222-8222-222222222222",
+        "22222222-2222-4222-8222-222222222299"
+      ]
+    },
+    "outbox": []
+  }
+}

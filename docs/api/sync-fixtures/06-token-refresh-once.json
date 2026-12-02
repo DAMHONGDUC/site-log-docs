@@ -1,0 +1,70 @@
+{
+  "name": "06-token-refresh-once",
+  "rule": "401 refreshes the Firebase token once and retries; a second 401 signs out. member_removed signs out at once.",
+  "given": {
+    "cursor": {
+      "since": 41,
+      "baseRev": 41
+    },
+    "local": {
+      "projects": [
+        "11111111-1111-4111-8111-111111111111"
+      ]
+    },
+    "outbox": []
+  },
+  "exchange": [
+    {
+      "request": {
+        "POST": "/sync/pull",
+        "body": {
+          "since": 41,
+          "limit": 500,
+          "baseRev": 41
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "invalid_token",
+            "message": "Sign in again"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "POST": "/sync/pull",
+        "body": {
+          "since": 41,
+          "limit": 500,
+          "baseRev": 41
+        },
+        "note": "after one token refresh"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "changes": {},
+          "nextRev": 41,
+          "hasMore": false,
+          "baseRev": 41
+        }
+      }
+    }
+  ],
+  "expect": {
+    "cursor": {
+      "since": 41,
+      "baseRev": 41
+    },
+    "local": {
+      "projects": [
+        "11111111-1111-4111-8111-111111111111"
+      ]
+    },
+    "outbox": [],
+    "signedOut": false
+  }
+}
