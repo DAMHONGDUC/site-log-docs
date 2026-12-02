@@ -73,7 +73,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 <dl><dd>
 
-- Reuse the iOS mock's service UUID, characteristic UUID and byte layout exactly ([iOS F13 step 1](../../../ios/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md#1-contract--mock-meter-profile)).
+- Reuse the iOS mock's service UUID, characteristic UUID and byte layout exactly ([iOS F13 step 1](../../../ios/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md#c-contract--mock-meter-profile)).
 
 </dd></dl>
 

@@ -147,7 +147,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 <dl><dd>
 
-- Same research as iOS (September 2026): [iOS §C Market](../ios/00-overview.md#2-market).
+- Same research as iOS (September 2026): [iOS §C Market](../ios/00-overview.md#c-market).
 - Android adds one fact: site crews often carry mid-range Android phones (Samsung A-series, Xiaomi, Oppo), so memory and battery budgets are set on a 4 GB device ([05 §G](05-platform.md#g-performance-profiling)).
 - OEM battery savers (Xiaomi, Oppo, Samsung) kill background work harder than stock Android; Diagnostics shows the fix per maker ([09](05-platform.md#c-diagnostics-and-observability)).
 
@@ -711,7 +711,7 @@ sealed interface Outcome<out T, out E> {
 
 <dl><dd>
 
-- **Decision:** the Android app uses the same [site-log-be](https://github.com/DAMHONGDUC/site-log-be) API, sync protocol and Firebase projects as iOS ([iOS D03](../ios/00-overview.md#d03--node--postgresql-backend-hand-written-sync)). One account works on both platforms.
+- **Decision:** the Android app uses the same [site-log-be](https://github.com/DAMHONGDUC/site-log-be) API, sync protocol and Firebase projects as iOS ([iOS D03](../ios/00-overview.md#iii-d03--node--postgresql-backend-hand-written-sync)). One account works on both platforms.
 - **Consequences:** a contract change is made in site-log-be first, then on both apps; push is shared too: both apps use FCM ([03 §J](03-backend.md#j-push-registration)).
 
 </dd></dl>
