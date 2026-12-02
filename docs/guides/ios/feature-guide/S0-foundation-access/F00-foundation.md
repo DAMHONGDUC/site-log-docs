@@ -132,7 +132,7 @@ flowchart LR
 | 1 | iOS creates `SiteLogApp`; `@UIApplicationDelegateAdaptor` creates `AppDelegate` | `App/SiteLogApp.swift` |
 | 2 | `didFinishLaunching` logs “App Launched” (Firebase goes first here in F02) | `App/AppDelegate.swift` |
 | 3 | `RootView` shows `SplashScreen` while state is `.running` | `Presentation/Root/RootView.swift` |
-| 4 | `SplashViewModel.onAppear()` runs `StartupSequence`, each step guarded and logged | `App/Startup/` |
+| 4 | `SplashViewModel.onAppear()` runs `StartupSequence`, each step guarded and logged with the error itself (`\(error, privacy: .private)`), not only its type | `App/Startup/` |
 | 5 | `.ready` → access flow (F01) → `MainTabView`; `.failed` → error + Try again | `Presentation/Access/Splash/` |
 
 - Try the failure screen: pass `TestFailStartupStep()` in `RootView`’s `StartupSequence(steps:)`, run, then remove it.
@@ -365,7 +365,7 @@ flowchart TD
 | `import DomainLayer`, `import Core`, … where needed | Each package is its own module |
 | No `nonisolated` in packages | Package code is nonisolated by default; only the app target defaults to `MainActor` |
 | A package needs one `.swift` file to build | Until the first real type lands, a `Placeholder.swift` keeps it compiling |
-| `.gitkeep` in package folders is fine | SwiftPM ignores hidden files |
+| No empty folders in packages | A folder arrives with its first file ([00-overview §E.I](../../../../plans/ios/00-overview.md#i-repo-layout)); `.gitkeep` is only for empty app folders |
 | `Tools/CI/check-imports.sh` (step 3) still checks the rest | Domain imports Foundation only; Presentation never imports `DataLayer` or `PlatformKit` |
 
 <b>File</b> · <b class="tag-check">Check</b> · `Packages/DesignSystem/Package.swift`
@@ -531,7 +531,7 @@ let package = Package(
 <details open>
 <summary><b>Hint 1 · Idea</b></summary>
 
-- Like Core, minus the test target; folders `Entities/`, `UseCases/`, `Repositories/` with a `.gitkeep` each.
+- Like Core, minus the test target; `Entities/`, `UseCases/`, `Repositories/` appear with their first file.
 
 </details>
 
@@ -592,7 +592,7 @@ enum DomainLayerPlaceholder {}
 <details open>
 <summary><b>Hint 1 · Idea</b></summary>
 
-- Same shape as Core plus one dependency; folders `Permissions/`, `Camera/`, `Bluetooth/`, `Biometrics/`, `Speech/`, `Rendering/`, `Device/`, `Push/`, `CrashReporting/`, `Networking/`, `UploadKit/`, `Realtime/` with a `.gitkeep` each.
+- Same shape as Core plus one dependency; folders `Permissions/`, `Camera/`, `Bluetooth/`, `Biometrics/`, `Speech/`, `Rendering/`, `Device/`, `Push/`, `CrashReporting/`, `Networking/`, `UploadKit/`, `Realtime/` appear with their first file; until then `Placeholder.swift` keeps the package building.
 
 </details>
 
