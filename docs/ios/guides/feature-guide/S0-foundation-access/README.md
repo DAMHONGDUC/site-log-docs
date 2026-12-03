@@ -58,7 +58,7 @@ flowchart LR
 | F00.2 | Fastlane `test` lane, PR checks | CI | 5 | done |
 | F00.3 | CI guards | CI | 4 | done |
 | F00.4 | DesignSystem tests | Tests | 3 | done |
-| F00.5 | [site-log-be S0](../../../backend/feature-guide/S0-foundation/README.md): setup, API skeleton, AWS staging | Backend | 11 | not start |
+| F00.5 | [site-log-be S0](../../../../backend/guides/feature-guide/S0-foundation/README.md): setup, API skeleton, AWS staging | Backend | 11 | not start |
 | F00.6 | Backend base URL per build configuration, local-network ATS | Config | 1 | not start |
 | F01.1 | Access types and use cases | Domain | 1 | done |
 | F01.2 | Repository + data sources in memory | Fake data | 2 | done |
@@ -72,7 +72,7 @@ flowchart LR
 <dl><dd>
 
 - [ ] App: zero warnings, `bundle exec fastlane test` green, CI green on a PR
-- [ ] Backend ([site-log-be S0](../../../backend/feature-guide/S0-foundation/README.md)): CI green; staging answers `GET /health` from the iPhone
+- [ ] Backend ([site-log-be S0](../../../../backend/guides/feature-guide/S0-foundation/README.md)): CI green; staging answers `GET /health` from the iPhone
 - [ ] Offline demo runs on a real device; relaunch keeps the passcode, settings and lockout
 - [ ] F00 and F01 tests written and green
 

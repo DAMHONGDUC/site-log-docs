@@ -30,7 +30,7 @@
 
 - **Goal:** what every feature builds on — layer packages, DI, CI, DesignSystem, and the backend URL per build configuration. The backend itself is built in [site-log-be](https://github.com/DAMHONGDUC/site-log-be) the same sprint.
 - **Demo:** the app builds with zero warnings, CI is green, the DesignSystem tests pass; staging answers `GET /health`.
-- **Specs:** [00-overview](../../../../plans/ios/00-overview.md) (architecture, DI), [05-platform](../../../../plans/ios/05-platform.md) (testing, CI), [03-backend](../../../../plans/ios/03-backend.md) (backend API, error contract).
+- **Specs:** [00-overview](../../../plans/00-overview.md) (architecture, DI), [05-platform](../../../plans/05-platform.md) (testing, CI), [03-backend](../../../plans/03-backend.md) (backend API, error contract).
 - **Already in the repository:** check the current source files before following an example. Some implementation steps below describe planned work and may not match the latest code.
 - **Code examples:** use them to understand a small idea; do not copy a full file without comparing it with the current source and project rules.
 - **How to use:** per file, answer **Think** first, write the file, open **Hint 1 → 3** one at a time only when stuck, check against **Code**, then do **Try**.
@@ -177,8 +177,8 @@ flowchart TD
 
 <dl><dd>
 
-- **Why packages:** [D09](../../../../plans/ios/00-overview.md#ix-d09--layers-as-local-swift-packages), [D10](../../../../plans/ios/00-overview.md#x-d10--infrastructure-as-a-library-package).
-- **Why:** [D01](../../../../plans/ios/00-overview.md#i-d01--factory-for-dependency-injection), [D06](../../../../plans/ios/00-overview.md#vi-d06--test-libraries).
+- **Why packages:** [D09](../../../plans/00-overview.md#ix-d09--layers-as-local-swift-packages), [D10](../../../plans/00-overview.md#x-d10--infrastructure-as-a-library-package).
+- **Why:** [D01](../../../plans/00-overview.md#i-d01--factory-for-dependency-injection), [D06](../../../plans/00-overview.md#vi-d06--test-libraries).
 
 <details open>
 <summary><strong>1.1 project.yml — add libraries</strong></summary>
@@ -356,7 +356,7 @@ flowchart TD
 <summary><strong>1.2 Layer packages</strong></summary>
 <dl><dd>
 
-- Each layer is a local Swift package in `Packages/` ([00-overview §E](../../../../plans/ios/00-overview.md#e-architecture)); the app target keeps only `App/` and `Presentation/`.
+- Each layer is a local Swift package in `Packages/` ([00-overview §E](../../../plans/00-overview.md#e-architecture)); the app target keeps only `App/` and `Presentation/`.
 - The package graph is the dependency rule: `DataLayer` → `DomainLayer` + `PlatformKit` + `Core`; `PlatformKit` → `Core`; `DomainLayer` and `Core` depend on nothing.
 
 | Rule | Why |
@@ -365,7 +365,7 @@ flowchart TD
 | `import DomainLayer`, `import Core`, … where needed | Each package is its own module |
 | No `nonisolated` in packages | Package code is nonisolated by default; only the app target defaults to `MainActor` |
 | A package needs one `.swift` file to build | Until the first real type lands, a `Placeholder.swift` keeps it compiling |
-| No empty folders in packages | A folder arrives with its first file ([00-overview §E.I](../../../../plans/ios/00-overview.md#i-repo-layout)); `.gitkeep` is only for empty app folders |
+| No empty folders in packages | A folder arrives with its first file ([00-overview §E.I](../../../plans/00-overview.md#i-repo-layout)); `.gitkeep` is only for empty app folders |
 | `Tools/CI/check-imports.sh` (step 3) still checks the rest | Domain imports Foundation only; Presentation never imports `DataLayer` or `PlatformKit` |
 
 <b>File</b> · <b class="tag-check">Check</b> · `Packages/DesignSystem/Package.swift`
@@ -1148,9 +1148,9 @@ flowchart LR
 
 <dl><dd>
 
-- **Spec:** [05 §E](../../../../plans/ios/05-platform.md#e-cicd-and-testflight).
+- **Spec:** [05 §E](../../../plans/05-platform.md#e-cicd-and-testflight).
 
-![CI/CD pipeline: guards and lint, then build, then fastlane test; a v* tag runs fastlane beta](../../../../release/ios-ci-cd-pipeline.svg)
+![CI/CD pipeline: guards and lint, then build, then fastlane test; a v* tag runs fastlane beta](../../../release/ios-ci-cd-pipeline.svg)
 
 <details open>
 <summary><strong>2.1 Files</strong></summary>
@@ -1290,7 +1290,7 @@ end
 
 ```ruby
 # Lanes for SiteLog. Run from the repo root: bundle exec fastlane <lane>
-# Spec: docs/feature-docs/05-platform.md, section 17.
+# Spec: site-log-docs/docs/ios/plans/05-platform.md, section 17.
 
 default_platform(:ios)
 
@@ -1444,7 +1444,7 @@ jobs:
 <summary><b>Code</b></summary>
 
 ```yaml
-# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §E.
+# Runs on every PR and every push to main. Spec: site-log-docs/docs/ios/plans/05-platform.md §E.
 name: PR checks
 
 on:
@@ -1669,7 +1669,7 @@ echo "OK: layer rules"
 
 ```bash
 #!/usr/bin/env bash
-# Enforces the layer rules in docs/feature-docs/00-overview.md §E.II.
+# Enforces the layer rules in site-log-docs/docs/ios/plans/00-overview.md §E.II.
 # Package dependencies already stop Domain and Core from using other layers; these rules cover the rest.
 set -euo pipefail
 
@@ -1846,7 +1846,7 @@ jobs:
 <summary><b>Code</b></summary>
 
 ```yaml
-# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §E.
+# Runs on every PR and every push to main. Spec: site-log-docs/docs/ios/plans/05-platform.md §E.
 name: PR checks
 
 on:
@@ -2185,14 +2185,14 @@ public struct DSGallery: View {
 <dl><dd>
 
 - **Goal:** the backend exists, deploys itself, and staging answers `GET /health` before any feature needs it.
-- **Built in:** [S0 backend](../../../backend/feature-guide/S0-foundation/README.md): [F00a Setup](../../../backend/feature-guide/S0-foundation/F00a-setup.md) · [F00b API skeleton](../../../backend/feature-guide/S0-foundation/F00b-api-skeleton.md) · [F00c AWS staging](../../../backend/feature-guide/S0-foundation/F00c-aws-staging.md) — separate repository; nothing to write in this repo.
-- **API:** [03-backend](../../../../plans/ios/03-backend.md): conventions, error contract, environments.
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [S0 backend](../../../../backend/guides/feature-guide/S0-foundation/README.md): [F00a Setup](../../../../backend/guides/feature-guide/S0-foundation/F00a-setup.md) · [F00b API skeleton](../../../../backend/guides/feature-guide/S0-foundation/F00b-api-skeleton.md) · [F00c AWS staging](../../../../backend/guides/feature-guide/S0-foundation/F00c-aws-staging.md) — separate repository; nothing to write in this repo.
+- **API:** [03-backend](../../../plans/03-backend.md): conventions, error contract, environments.
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
 | `GET /health` | Reachability; the `Date` header feeds the trusted clock | Safari on the iPhone opens `https://api-staging.<domain>/health` → `{"status":"ok"}` |
-| Error contract `{ "error": { "code", "message" } }` | `HTTPClient` maps status codes ([03-backend §C](../../../../plans/ios/03-backend.md#c-errors-and-retries)) | — |
+| Error contract `{ "error": { "code", "message" } }` | `HTTPClient` maps status codes ([03-backend §C](../../../plans/03-backend.md#c-errors-and-retries)) | — |
 | Staging on AWS (EC2, RDS, S3) | Debug and TestFlight builds point at it (step 6) | — |
 
 ```mermaid
@@ -2216,7 +2216,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** each build configuration knows its backend; Debug can reach a backend running on the Mac.
-- **Spec:** [03-backend §A](../../../../plans/ios/03-backend.md#a-where-it-lives), [§L](../../../../plans/ios/03-backend.md#l-testing-against-a-local-backend)
+- **Spec:** [03-backend §A](../../../plans/03-backend.md#a-where-it-lives), [§L](../../../plans/03-backend.md#l-testing-against-a-local-backend)
 - Skeleton step: full code is added when this step starts.
 
 | Action | File | Holds |

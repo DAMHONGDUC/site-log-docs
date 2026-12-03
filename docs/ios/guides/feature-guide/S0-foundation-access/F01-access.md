@@ -28,7 +28,7 @@
 
 - **Goal:** A2 sign in, A1 Face ID lock, A3 passcode, privacy overlay, re-lock after *Lock after*, S4 app lock and S5 set passcode — on the real `AccessRepositoryImpl` from the start; its data sources hold in-memory values first, Keychain + Face ID in step 4.
 - **Demo:** first launch → Continue offline → tabs; lock on → Face ID or passcode; back after *Lock after* → locked again.
-- **Spec:** [07.2 App lock](../../../../plans/ios/04-reporting-security.md#ii-app-lock); mockups: Access board, S4, S5.
+- **Spec:** [07.2 App lock](../../../plans/04-reporting-security.md#ii-app-lock); mockups: Access board, S4, S5.
 - **Starts from:** F00 step 1 (Factory, `AppClock`) and the skeleton screens in `Presentation/Access/`, `Settings/AppLock/`, `Settings/SetPasscode/`.
 - **No fake repository:** step 2 writes the real repository over data sources that hold in-memory values; step 4 swaps the data sources' insides, never a type. Test doubles live only in test targets.
 - **Device only:** app lock never leaves the phone, so Contract, Backend and Sync are `—`.
@@ -2821,7 +2821,7 @@ final class SetPasscodeViewModel {
 <dl><dd>
 
 - **Goal:** the two data source `Impl`s keep their type and methods; their insides move to Keychain, `UserDefaults` and Face ID. The repository, use cases, view models and screens do not change.
-- **Spec:** [07.2](../../../../plans/ios/04-reporting-security.md#ii-app-lock)
+- **Spec:** [07.2](../../../plans/04-reporting-security.md#ii-app-lock)
 
 | Action | File | Holds |
 |---|---|---|
