@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S0](README.md) · 17h · mirrors the iOS access code (`AccessRepository`, `AccessRepositoryImpl`, `AccessLocalDataSource`) so both apps behave the same.
-- iOS twin: [iOS F01](../../../ios/feature-guide/S0-foundation-access/F01-access.md). Text rules: [F00 § User-facing text](F00-foundation.md#k-user-facing-text).
+- iOS twin: [iOS F01](../../../../ios/guides/feature-guide/S0-foundation-access/F01-access.md). Text rules: [F00 § User-facing text](F00-foundation.md#k-user-facing-text).
 
 </dd></dl>
 
@@ -28,7 +28,7 @@
 
 - **Goal:** A2 sign in (Continue offline), A1 biometric lock, A3 passcode, privacy (`FLAG_SECURE`), re-lock after *Lock after*, S4 app lock and S5 set passcode — on the real `AccessRepositoryImpl` from the start; data sources hold in-memory values first, DataStore + Keystore + `BiometricPrompt` in step 4.
 - **Demo:** first launch → Continue offline → tabs; lock on → fingerprint/face or passcode; back after *Lock after* → locked again.
-- **Spec:** [07.2 App lock](../../../../plans/android/04-reporting-security.md#ii-app-lock).
+- **Spec:** [07.2 App lock](../../../plans/04-reporting-security.md#ii-app-lock).
 - **Device only:** Contract, Backend and Sync are `—`.
 
 | Step | Layer | Hours | Status | What |
@@ -898,7 +898,7 @@ class PasscodeUnlockViewModel @Inject constructor(
 <dl><dd>
 
 - **Goal:** the two data source `Impl`s keep their type and methods; inside they move to DataStore, a Keystore-sealed secure store and `BiometricPrompt`. Repository, use cases, view models and screens do not change.
-- **Spec:** [07.2](../../../../plans/android/04-reporting-security.md#ii-app-lock).
+- **Spec:** [07.2](../../../plans/04-reporting-security.md#ii-app-lock).
 
 | Action | File | Holds |
 |---|---|---|

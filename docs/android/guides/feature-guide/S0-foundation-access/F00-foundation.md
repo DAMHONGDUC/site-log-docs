@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S0](README.md) · 41h · foundation guide for `site-log-android`. Config and code in steps 0–7 were checked on 2026-11-13 with a trial build (AGP 9.5.1, Gradle 9.6, Kotlin 2.4.21, JDK 21 target): `assembleDebug`, unit tests, Lint, detekt and Spotless all green, app run on an API 36 emulator. Bump versions only in a planned task.
-- iOS twin: [iOS F00](../../../ios/feature-guide/S0-foundation-access/F00-foundation.md).
+- iOS twin: [iOS F00](../../../../ios/guides/feature-guide/S0-foundation-access/F00-foundation.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 
 - **Goal:** what every feature builds on — Gradle modules with one-way dependencies, Hilt, CI, the design system, every screen as a skeleton, and the backend URL per build type.
 - **Demo:** `./gradlew assembleDebug` with zero warnings; CI green; the app opens on the splash, then the skeleton tabs; `DSGallery` shows every token in light and dark.
-- **Specs:** [00-overview](../../../../plans/android/00-overview.md), [05-platform](../../../../plans/android/05-platform.md), [03-backend](../../../../plans/android/03-backend.md).
+- **Specs:** [00-overview](../../../plans/00-overview.md), [05-platform](../../../plans/05-platform.md), [03-backend](../../../plans/03-backend.md).
 - **How to use:** per file, read **Explain**, write the file, open **Hint** only when stuck, compare with **Code**.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
@@ -516,7 +516,7 @@ detekt {
 <b>File</b> · <b class="tag-new">New</b> · `config/detekt/detekt.yml`
 The detekt rules this project changes; everything else is detekt's default.
 
-<b>Explain</b> · Defaults clash with Compose and with the error rules: composables are `PascalCase`, repositories catch `Exception` on purpose ([00 §E.VI](../../../../plans/android/00-overview.md#vi-error-handling)), tokens are numbers, previews look unused.
+<b>Explain</b> · Defaults clash with Compose and with the error rules: composables are `PascalCase`, repositories catch `Exception` on purpose ([00 §E.VI](../../../plans/00-overview.md#vi-error-handling)), tokens are numbers, previews look unused.
 
 <details>
 <summary><b>Code</b></summary>
@@ -652,7 +652,7 @@ flowchart TD
 ```
 
 - **Check:** `./gradlew assembleDebug` is clean; adding `implementation(project(":data"))` to `:domain` fails (`:domain` is JVM and `:data` is Android); the `DeviceClock` test passes.
-- **Why:** [A01](../../../../plans/android/00-overview.md#i-a01--hilt-for-dependency-injection), [A09](../../../../plans/android/00-overview.md#ix-a09--layers-as-gradle-modules), [A21](../../../../plans/android/00-overview.md#xxi-a21--own-outcome-type).
+- **Why:** [A01](../../../plans/00-overview.md#i-a01--hilt-for-dependency-injection), [A09](../../../plans/00-overview.md#ix-a09--layers-as-gradle-modules), [A21](../../../plans/00-overview.md#xxi-a21--own-outcome-type).
 
 </dd></dl>
 
@@ -1243,7 +1243,7 @@ fi
 ---
 
 <b>File</b> · <b class="tag-new">New</b> · `tools/ci/check-imports.sh`
-Enforces the layer rules of [00 §E.II](../../../../plans/android/00-overview.md#ii-layers-and-dependency-rules) that modules alone cannot.
+Enforces the layer rules of [00 §E.II](../../../plans/00-overview.md#ii-layers-and-dependency-rules) that modules alone cannot.
 
 <details>
 <summary><b>Code</b></summary>
@@ -1295,9 +1295,9 @@ exit "$failed"
 | File | Holds |
 |---|---|
 | `tokens/DSHex.kt` | `0xRRGGBB` → ARGB `Int` (tested) |
-| `tokens/DSColor.kt` | Light and dark palettes from site-log-docs `docs/plans/design/html/tokens.js` `COLOR_TOKENS` |
+| `tokens/DSColor.kt` | Light and dark palettes from site-log-docs `docs/design/shared/tokens.js` `COLOR_TOKENS` |
 | `tokens/DSSpacing.kt` | `spacing0` … `spacing52` in `dp` (same names as iOS) |
-| `tokens/DSTextStyle.kt` | The 11 text styles in `sp` ([compose rules §E](../../../../rules/compose-rules.md#e-design-system)) |
+| `tokens/DSTextStyle.kt` | The 11 text styles in `sp` ([compose rules §E](../../../rules/compose-rules.md#e-design-system)) |
 | `theme/SiteLogTheme.kt` | Picks the palette, provides it, builds the Material `ColorScheme` and `Typography` |
 | `components/` | `DSButton`, `DSListRow`, `DSChip`, `DSEmptyState`, `DSSectionHeader`, `DSStatusMarker`, `DSTextField`, `DSConfirmDialog` (skeleton look; F18 finishes them) |
 | `gallery/DSGallery.kt` | Every token and component, previewed light and dark |
@@ -1636,7 +1636,7 @@ fun SiteLogTheme(
 <dl><dd>
 
 - **Goal:** know the backend the app will call; nothing to build here.
-- **Built in:** [site-log-be S0](../../../backend/feature-guide/S0-foundation/README.md) (by the iOS track or the same sprint).
+- **Built in:** [site-log-be S0](../../../../backend/guides/feature-guide/S0-foundation/README.md) (by the iOS track or the same sprint).
 
 | Backend piece | The Android app | Check |
 |---|---|---|
@@ -1718,7 +1718,7 @@ flowchart LR
 ```
 
 - **Check:** every mockup screen opens from the tabs; back works per tab; switching tabs keeps each stack.
-- **Why:** [A17](../../../../plans/android/00-overview.md#xvii-a17--navigation-3), [A19](../../../../plans/android/00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack).
+- **Why:** [A17](../../../plans/00-overview.md#xvii-a17--navigation-3), [A19](../../../plans/00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack).
 
 </dd></dl>
 
