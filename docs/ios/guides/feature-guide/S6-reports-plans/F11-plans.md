@@ -32,7 +32,7 @@
 - **Goal:** import PDF or image plans, view them tiled, pin each issue at one 0…1 point.
 - **Demo — offline:** import a real PDF plan, long-press to pin issues; pins survive relaunch.
 - **Demo — signed in:** the sheet and its pins appear on the second device; the plan file uploads through F06.
-- **Spec:** [11 Floor plans and pins](../../../../plans/ios/01-field-work.md#f-floor-plans-and-issue-pins)
+- **Spec:** [11 Floor plans and pins](../../../plans/01-field-work.md#f-floor-plans-and-issue-pins)
 - **Starts from:** F08 (issues carry `planSheetId`, `pinX`, `pinY`) and the skeleton `Presentation/Plans/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -227,9 +227,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** plan sheets sync; plan files upload under the plan key; pins point at real sheets.
-- **Built in:** [F11 Plans](../../../backend/feature-guide/S6-reports-plans/F11-plans.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§G.I Keys](../../../../plans/ios/03-backend.md#i-keys) · [§F.III Synced tables](../../../../plans/ios/03-backend.md#iii-synced-tables).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F11 Plans](../../../../backend/guides/feature-guide/S6-reports-plans/F11-plans.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§G.I Keys](../../../plans/03-backend.md#i-keys) · [§F.III Synced tables](../../../plans/03-backend.md#iii-synced-tables).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|

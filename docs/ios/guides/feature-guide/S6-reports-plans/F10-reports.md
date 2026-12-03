@@ -32,7 +32,7 @@
 - **Goal:** a signed, branded PDF and a CSV from one session snapshot; every sensitive action written to an HMAC-chained audit log.
 - **Demo — offline:** session → report builder → branding → two signatures → PDF + CSV shared in airplane mode; the audit chain verifies at launch.
 - **Demo — signed in:** branding appears on the second device; the code printed in the PDF resolves at `GET /verify/:code`.
-- **Spec:** [05 Export](../../../../plans/ios/04-reporting-security.md#b-pdf-and-spreadsheet-export), [07.3 Audit log](../../../../plans/ios/04-reporting-security.md#iii-audit-log), [03-backend §H](../../../../plans/ios/03-backend.md#h-verify)
+- **Spec:** [05 Export](../../../plans/04-reporting-security.md#b-pdf-and-spreadsheet-export), [07.3 Audit log](../../../plans/04-reporting-security.md#iii-audit-log), [03-backend §H](../../../plans/03-backend.md#h-verify)
 - **Starts from:** F08 and F09 (issues, pairs, markup) and the skeleton `Presentation/Reports/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -201,7 +201,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types; inside, the real CSV writer, PDF renderer, SwiftData and Keychain. Split into tasks: CSV · layout render · integrity footer · audit chain.
-- **Spec:** [05.2](../../../../plans/ios/04-reporting-security.md#ii-rendering), [07.3](../../../../plans/ios/04-reporting-security.md#iii-audit-log)
+- **Spec:** [05.2](../../../plans/04-reporting-security.md#ii-rendering), [07.3](../../../plans/04-reporting-security.md#iii-audit-log)
 
 | Action | File | Holds |
 |---|---|---|
@@ -233,9 +233,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** branding is shared by the user's devices; codes printed in reports can be checked by anyone.
-- **Built in:** [F10 Reports, verify](../../../backend/feature-guide/S6-reports-plans/F10-reports-verify.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§H Verify](../../../../plans/ios/03-backend.md#h-verify) · [§F.III Synced tables](../../../../plans/ios/03-backend.md#iii-synced-tables).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F10 Reports, verify](../../../../backend/guides/feature-guide/S6-reports-plans/F10-reports-verify.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§H Verify](../../../plans/03-backend.md#h-verify) · [§F.III Synced tables](../../../plans/03-backend.md#iii-synced-tables).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
@@ -298,7 +298,7 @@ flowchart LR
 
 **6. Backend**
 
-- In site-log-be: `test/verify.test.ts`, `test/branding.test.ts` ([its tests](../../../backend/feature-guide/S6-reports-plans/F10-reports-verify.md#d-tests))
+- In site-log-be: `test/verify.test.ts`, `test/branding.test.ts` ([its tests](../../../../backend/guides/feature-guide/S6-reports-plans/F10-reports-verify.md#d-tests))
 
 </dd></dl>
 
