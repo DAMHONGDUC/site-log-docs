@@ -33,7 +33,7 @@
 - **Demo — offline:** iPhone B runs the Debug mock meter; iPhone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it.
 - **Demo — signed in:** the reading travels with the capture row (F05); nothing else syncs.
 - **Test hardware:** two iPhones. The mock proves SiteLog's flow, not a vendor's byte format: users get DeviceLink only after one real meter (Bosch GLM, Leica DISTO) passes.
-- **Spec:** [06 DeviceLink](../../../../plans/ios/01-field-work.md#e-devicelink-ble-measuring-tools)
+- **Spec:** [06 DeviceLink](../../../plans/01-field-work.md#e-devicelink-ble-measuring-tools)
 - **Starts from:** F05 (camera) and the skeleton `Settings/Devices/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). No backend and no sync table: steps 6 and 7 are the mock meter and the release flag.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.

@@ -32,7 +32,7 @@
 - **Goal:** pick a template, answer one tap per item, and every Fail opens one prefilled issue.
 - **Demo — offline:** “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence.
 - **Demo — signed in:** the run and its results appear on the second device.
-- **Spec:** [13 Checklist templates](../../../../plans/ios/01-field-work.md#h-checklist-templates)
+- **Spec:** [13 Checklist templates](../../../plans/01-field-work.md#h-checklist-templates)
 - **Starts from:** F08 (issues) and the skeleton `Presentation/Checklists/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -221,9 +221,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** templates, runs and answers sync; one live answer per item.
-- **Built in:** [F12 Checklists](../../../backend/feature-guide/S7-checklists/F12-checklists.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§F.III Synced tables](../../../../plans/ios/03-backend.md#iii-synced-tables).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F12 Checklists](../../../../backend/guides/feature-guide/S7-checklists/F12-checklists.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§F.III Synced tables](../../../plans/03-backend.md#iii-synced-tables).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|

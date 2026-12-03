@@ -30,7 +30,7 @@
 - **Goal:** integrity checks, synced-only cleanup, a redacted diagnostic bundle, crash reports; second TestFlight build.
 - **Demo — offline:** U3 says “All 1,284 photos check out”, shows storage, exports a redacted bundle; cleanup frees only synced files.
 - **Demo — signed in:** a test non-fatal shows in the Crashlytics console; TestFlight #2 installs.
-- **Spec:** [09 Diagnostics](../../../../plans/ios/05-platform.md#c-diagnostics-and-observability), [19 Instruments](../../../../plans/ios/05-platform.md#g-performance-profiling-with-instruments)
+- **Spec:** [09 Diagnostics](../../../plans/05-platform.md#c-diagnostics-and-observability), [19 Instruments](../../../plans/05-platform.md#g-performance-profiling-with-instruments)
 - **Starts from:** F05–F07 (media files, upload states) and the skeleton `Diagnostics/`, `Settings/StorageCleanup/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Device only: Contract, Backend and Sync are `—`.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -158,7 +158,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the data source `Impl` keeps its type; inside it hashes files and measures storage. Crashlytics starts first at launch. Split into tasks: storage · bundle · Crashlytics.
-- **Spec:** [09.2–09.3](../../../../plans/ios/05-platform.md#ii-integrity-checks-and-cleanup), [09.4](../../../../plans/ios/05-platform.md#iv-app-wide-logging)
+- **Spec:** [09.2–09.3](../../../plans/05-platform.md#ii-integrity-checks-and-cleanup), [09.4](../../../plans/05-platform.md#iv-app-wide-logging)
 
 | Action | File | Holds |
 |---|---|---|
@@ -191,7 +191,7 @@ flowchart LR
 
 | Action | File | Holds |
 |---|---|---|
-| — | Release build on device | Instruments scenarios 1–5 from [05 §G](../../../../plans/ios/05-platform.md#g-performance-profiling-with-instruments) |
+| — | Release build on device | Instruments scenarios 1–5 from [05 §G](../../../plans/05-platform.md#g-performance-profiling-with-instruments) |
 | <b class="tag-edit">Edit</b> | git tag | `v0.x.0` runs `testflight.yml` |
 
 ```mermaid
