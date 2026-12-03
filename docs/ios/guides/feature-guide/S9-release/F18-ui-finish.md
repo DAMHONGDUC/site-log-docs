@@ -37,7 +37,7 @@
 - **Goal:** take every screen from the ~30% skeleton to Figma, on real logic, then ship to the App Store.
 - **Demo:** every screen matches Figma side by side in light and dark mode; the build is submitted for review.
 - Figma board ids (S1–S11) name design boards, not sprints.
-- **Specs:** [Design plan](../../../../plans/design/00-design-plan.md), [iOS screens](../../../../plans/design/html/2-ios.html), [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design)
+- **Specs:** [Design plan](../../../../design/00-design-plan.md), [iOS screens](../../../../design/ios/2-ios.html), [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design)
 - **Starting point:** every screen on real logic (F00–F17), still at the ~30% skeleton look with placeholders.
 - **Status:** skeleton — parts, files, order, tests. Filled in when this feature starts.
 - **File tags:** <b class="tag-edit">Edit</b> change only the part shown.
@@ -155,7 +155,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** A1 Face ID lock, A2 sign in, A3 passcode, privacy overlay match S1.
-- App mark from site-log-docs `docs/plans/design/app-icon/`; passcode dots and number pad as designed.
+- App mark from site-log-docs `docs/design/app-icon/`; passcode dots and number pad as designed.
 
 ```mermaid
 flowchart LR
@@ -443,7 +443,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** guard the finished UI against visual regressions; optional, last.
-- **Library:** [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) 1.x ([D06](../../../../plans/ios/00-overview.md#vi-d06--test-libraries)).
+- **Library:** [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) 1.x ([D06](../../../plans/00-overview.md#vi-d06--test-libraries)).
 
 | Action | File | Holds |
 |---|---|---|
@@ -495,9 +495,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the App Store build talks to production: separate data, watched, backed up.
-- **Built in:** [F18 Production](../../../backend/feature-guide/S9-release/F18-production.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§A Where it lives](../../../../plans/ios/03-backend.md#a-where-it-lives).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F18 Production](../../../../backend/guides/feature-guide/S9-release/F18-production.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§A Where it lives](../../../plans/03-backend.md#a-where-it-lives).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
