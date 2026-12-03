@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 32h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F03](../../../ios/feature-guide/S1-auth-projects/F03-projects.md).
+- iOS twin: [iOS F03](../../../../ios/guides/feature-guide/S1-auth-projects/F03-projects.md).
 
 </dd></dl>
 
@@ -31,7 +31,7 @@
 - **Goal:** projects, sessions and locations end to end on the phone, with every field the sync engine (F04) needs.
 - **Demo — offline:** project → 80 generated locations → walkthrough, in airplane mode, kept after process death.
 - **Demo — signed in:** the same flow; data moves between devices in F04.
-- **Spec:** [01](../../../../plans/android/01-field-work.md#b-projects-sessions-locations), [00 §D](../../../../plans/android/00-overview.md#d-data-model), [03-backend §F.III](../../../../plans/android/03-backend.md#iii-synced-tables).
+- **Spec:** [01](../../../plans/01-field-work.md#b-projects-sessions-locations), [00 §D](../../../plans/00-overview.md#d-data-model), [03-backend §F.III](../../../plans/03-backend.md#iii-synced-tables).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -202,7 +202,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types and methods; inside they use Room DAOs.
-- **Spec:** [00 §D.IV](../../../../plans/android/00-overview.md#iv-schema-versioning).
+- **Spec:** [00 §D.IV](../../../plans/00-overview.md#iv-schema-versioning).
 
 | Action | File | Holds |
 |---|---|---|
@@ -232,7 +232,7 @@ flowchart LR
 
 | Backend piece | The app | Check |
 |---|---|---|
-| Tables `projects`, `locations`, `sessions` ([site-log-be F03](../../../backend/feature-guide/S1-auth-projects/F03-projects.md)) | DTO fields match | Nothing to call until F04 |
+| Tables `projects`, `locations`, `sessions` ([site-log-be F03](../../../../backend/guides/feature-guide/S1-auth-projects/F03-projects.md)) | DTO fields match | Nothing to call until F04 |
 
 </dd></dl>
 

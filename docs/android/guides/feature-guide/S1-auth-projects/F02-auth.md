@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 18h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F02](../../../ios/feature-guide/S1-auth-projects/F02-auth.md).
+- iOS twin: [iOS F02](../../../../ios/guides/feature-guide/S1-auth-projects/F02-auth.md).
 
 </dd></dl>
 
@@ -31,7 +31,7 @@
 - **Goal:** sign in with Google, Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.
 - **Demo — offline:** Continue offline still works; Settings › Account offers sign-in.
 - **Demo — signed in:** A2 → Google → tabs; relaunch in airplane mode goes straight in; the same Apple ID signs in on the iPhone too.
-- **Spec:** [08.1](../../../../plans/android/02-upload-sync.md#i-offline-first-and-auth), [03-backend §E](../../../../plans/android/03-backend.md#e-auth-and-account).
+- **Spec:** [08.1](../../../plans/02-upload-sync.md#i-offline-first-and-auth), [03-backend §E](../../../plans/03-backend.md#e-auth-and-account).
 - **Starts from:** F01 (`SignInViewModel` with logging stubs) and the skeleton `settings/account/`.
 
 | Step | Layer | Hours | Status | What |
@@ -90,7 +90,7 @@ app/src/debug/google-services.json, app/src/release/google-services.json       #
 | `DeleteAccountDTO` | `deletedObjects`, `abortedUploads`, `deletedRows` |
 | Error body | `{ error: { code, message } }` → `ErrorBodyDTO` |
 
-- **Check:** DTOs decode the samples in [site-log-be 01-api §E](../../../../api/01-api.md).
+- **Check:** DTOs decode the samples in [site-log-be 01-api §E](../../../../backend/api/01-api.md).
 
 </dd></dl>
 
@@ -221,7 +221,7 @@ flowchart LR
 | Firebase `sitelog-dev`, `sitelog-prod` | Add Android app `com.dd.sitelog`; download `google-services.json` | Build picks it up |
 | SHA fingerprints | Add each developer's debug SHA-1/SHA-256 (`./gradlew signingReport`), the CI upload key, and Play App Signing's key (F07) | Google sign-in works on every machine |
 | Apple provider | Already enabled for iOS; add the Android package to the Apple Services ID return URL if Firebase asks | Apple sign-in completes |
-| `requireUser` on site-log-be | Shared, built by [site-log-be F02](../../../backend/feature-guide/S1-auth-projects/F02-auth.md) | A call without a token → `401` |
+| `requireUser` on site-log-be | Shared, built by [site-log-be F02](../../../../backend/guides/feature-guide/S1-auth-projects/F02-auth.md) | A call without a token → `401` |
 
 </dd></dl>
 
