@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Log of moving the HTML design pages ([design pages](..)) into Figma as editable layers, and the tools that do it.
-- Last run: 2026-12-03 (2 calls: session, wrap pages 01–03 in one page frame each). Before: 2026-11-21. Stopped again by the Figma MCP limit (Starter plan, View seat: 20 calls a month) after 3 calls; the first stop was on 2026-11-17. Figma does not say when the count resets: try again in December, or upgrade to a Full seat.
+- Last run: 2026-12-03: 11 calls, then stopped by the Figma MCP limit (Starter plan, View seat) while building page 04. Earlier stops: 2026-11-17, 2026-11-21. Figma does not say when the count resets: try again next month, or upgrade to a Full seat.
 
 </dd></dl>
 
@@ -23,17 +23,19 @@
 <dl><dd>
 
 - File 1: [Site Log iOS Design](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) (`uJZcCP6lzw8QTSkcu8uqvV`), plan `team::1667582086334207196` (Starter: 3 pages per file).
-- File 2 (pages 04–05): not created yet.
+- File 2: [Site Log Design 2 (Flows, System design)](https://www.figma.com/design/zu0NNl06WsGX87HMRLs9oh) (`zu0NNl06WsGX87HMRLs9oh`), same plan, created 2026-12-03.
 
-| Page | Figma page id | Built | State |
-|---|---|---|---|
-| 01 Foundations | `0:1` | 2026-11-21 | Up to date (rebuilt from commit `07512af`: new board spacing, rounded icons) |
-| 02 iOS | `54:2` | 2026-11-17 | Stale: old version (72 screens, old spacing, square app marks); the HTML now has 79 screens + 3 dark |
-| 03 Android | `54:3` | 2026-11-17 | Stale, same as 02; never checked by screenshot |
-| 04 Flows | — | — | Not started (file 2) |
-| 05 System design | — | — | Not started (file 2) |
+| Page | File | Figma page id | Built | State |
+|---|---|---|---|---|
+| 01 Foundations | 1 | `0:1` | 2026-11-21 | Up to date |
+| 02 iOS | 1 | `54:2` | 2026-12-03 | Up to date: 15 groups in page frame `78:4`; checked by screenshot (Team and roles) |
+| 03 Android | 1 | `54:3` | 2026-12-03 | Up to date: 15 groups in page frame `78:7263`; not checked by screenshot |
+| 04 Flows | 2 | `0:1` | 2026-12-03 | Partial: header and flows 1–36 (7 of 9 chunks) in page frame `04 Flows`; flows 37–46 waiting |
+| 05 System design | 2 | `1:80` | — | Empty page; all 29 carriers waiting |
 
-- Already uploaded and waiting on page 01 (small 8 × 8 frames, safe to leave): the builder `figx-builder` (`58:2`) and the carriers `figx-c-f1b-001…015` (page 02) and `figx-c-f1c-001…015` (page 03), exported from commit `07512af`. If the HTML changes before the next run, delete these carriers and export again.
+- Waiting on file 2's page `04 Flows` (small 8 × 8 frames, safe to leave): the builder carrier (`1:2`, has `args.wrap`), `figx-c-f2a-008…009` (flows 37–46) and `figx-c-f2b-001…029` (page 05), exported 2026-12-03. If the HTML changes before the next run, delete them and export again.
+- File 1 has no carriers left.
+- Page 04 exports one chunk per 6 flows (`div.flow-batch` wrapped around them before export, see §D), so 46 flows build in 4 calls; the batch frames are still named `flow-batch`: rename them `Flows 1–6` … `Flows 43–46` in the next call.
 - Removed from the old Page 1 (approved): the old `mockups/index.html` import and a stray text node.
 - Each group is a frame named after its heading, inside one page frame (`args.wrap`, e.g. `01 Foundations`) so the canvas shows one label; pages 01–03 were wrapped by hand on 2026-12-03 (frames `77:2`, `77:3`, `77:4`); each screen is a frame named by its id and title (e.g. `A1 Face ID lock`) with a `phone` frame inside.
 
@@ -45,16 +47,13 @@
 
 | # | Task | Calls (est.) |
 |---|---|---|
-| 1 | Page 02: build from the waiting carriers with `clear: true` (`page: '54:2', src: '0:1', prefix: 'figx-c-f1b'`, 8 then 7) | 2 |
-| 2 | Page 03: same with `page: '54:3', prefix: 'figx-c-f1c'` | 2 |
-| 3 | Screenshot check of one group on 02 and 03 | 1–2 |
-| 4 | File 2: `create_new_file` (exempt), `create_session`, one `use_figma` to name page 1 "04 Flows" and add "05 System design" | 2 |
-| 5 | Export 04 and 05 again (`f2a`, `f2b`; the local `out/` folder is not kept), build `builder.js` carrier, one `upload_assets` with all of them (26 + 29 + 1 = 56, under 60) | 1 |
-| 6 | Build 04 (26 small chunks, 2 calls) and 05 (29 chunks, 2 calls) with `src` = file 2's page 1 | 4 |
-| 7 | Remove the builder on both files; screenshot check of 04 and 05 | 2–3 |
-| 8 | Update the status in [00-design-plan §E](../00-design-plan.md#e-status-2026-11-17) and this log; put the file 2 page links in the README Design sections (iOS §4, Android §6), replacing "Not imported yet" | — |
+| 1 | `create_session` on file 2 | 1 |
+| 2 | Page 04: build the last 2 chunks (`page: '0:1', src: '0:1', prefix: 'figx-c-f2a', wrap: '04 Flows'`, builder `1:2`), then rename the `flow-batch` frames | 1 |
+| 3 | Page 05: build all 29 chunks (`page: '1:80', src: '0:1', prefix: 'figx-c-f2b', wrap: '05 System design'`, `max: 29`; split in two if it times out), then remove the builder carrier | 1–2 |
+| 4 | Screenshot check of one group on 03, 04 and 05 | 3 |
+| 5 | Put the file 2 page links in the iOS and Android plans' Design sections, replacing "Not imported yet" | — |
 
-- About 15 calls. Do the builds first and the read-only checks last.
+- About 7 calls. Do the builds first and the read-only checks last.
 - Any later change to the HTML pages makes the Figma copy stale: re-export the changed pages and rebuild them with `clear: true`.
 
 </dd></dl>
@@ -97,11 +96,13 @@ python3 -m http.server 8765 --directory docs/design
 node docs/design/figma-sync/server.mjs "$PWD/docs/design/figma-sync/out"
 ```
 
+- Run both from a terminal: the app's preview launcher cannot start `node` inside `Documents` (`EPERM uv_cwd`).
+
 2. In the browser, open the page at 1600 px wide, load `/figma-sync/figx.js`, then export (page 01 first runs `__FIGX.inlineImgs()`):
 
 | Page | Call |
 |---|---|
-| 04 Flows | `await __FIGX.exportPage('flo', 'header.page-head, #app .flow', '.flow-step, .phone')` — the cards are `transform: scale(0.5)`, and `figx.js` reads font sizes unscaled: first set `FLOW_SCALE` to 1 (or strip the transform) before export, then `rescale(0.5)` the cards in Figma, or teach `figx.js` the scale |
+| 04 Flows | First wrap every 6 `#app .flow` in a `div.flow-batch` (layout does not move), then `await __FIGX.exportPage('f2a', 'header.page-head, #app .flow-batch', '.flow-step, .phone')`: 9 chunks. `figx.js` reads the 50 % card scale from `getBoundingClientRect` / `offsetWidth` and scales text with it |
 | 05 System design | `await __FIGX.exportPage('sys', 'header.page-head, #app > section.cmp', '')` |
 
 3. `upload_assets` with `count` = number of chunks and the target `currentPageId`, then `OUT=out ./up.sh <page-id> figx-c-<prefix> <uuid…>`.
