@@ -3,7 +3,7 @@
 <dl><dd>
 
 - What the supervisor does on site: organize the walk, capture, log and verify issues, pin them on plans, mark up photos, run checklists, read measuring tools.
-- Architecture and data model: [00-overview.md](00-overview.md). Product rules are the same as iOS ([iOS 01-field-work](../ios/01-field-work.md)); this file changes the platform parts.
+- Architecture and data model: [00-overview.md](00-overview.md). Product rules are the same as iOS ([iOS 01-field-work](../../ios/plans/01-field-work.md)); this file changes the platform parts.
 - Code blocks are sketches of APIs and data shapes, not complete files.
 
 </dd></dl>
@@ -50,7 +50,7 @@
 
 | In | Out |
 |---|---|
-| CRUD for all three; 3-level tree (`floor → unit → room`); shared with project members by role ([site-log-be · 05-team-and-roles](../../architecture/backend/05-team-and-roles.md)) | Sharing outside the company |
+| CRUD for all three; 3-level tree (`floor → unit → room`); shared with project members by role ([site-log-be · 05-team-and-roles](../../backend/architecture/05-team-and-roles.md)) | Sharing outside the company |
 | Bulk generation from a template; cloning a tree from another project | Excel/CAD import |
 | Closing and reopening sessions | |
 
@@ -327,7 +327,7 @@ object IssueDefaults {
 
 <dl><dd>
 
-- Module: `:platformkit` `bluetooth/` · mock: a debug-only peripheral screen on a second Android phone ([F13](../../guides/android/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md))
+- Module: `:platformkit` `bluetooth/` · mock: a debug-only peripheral screen on a second Android phone ([F13](../guides/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md))
 
 **Goal:** scan → connect → read a laser distance or moisture meter (Bosch GLM, Leica DISTO) → attach the reading to a `Capture`.
 

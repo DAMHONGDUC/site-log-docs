@@ -3,7 +3,7 @@
 <dl><dd>
 
 - How bytes and metadata leave the phone and reach other devices (iOS or Android). What the app calls: [03-backend.md](03-backend.md).
-- Same protocol as iOS ([iOS 02-upload-sync](../ios/02-upload-sync.md)); this file covers the Android engine.
+- Same protocol as iOS ([iOS 02-upload-sync](../../ios/plans/02-upload-sync.md)); this file covers the Android engine.
 - Code blocks are contract sketches, not complete files.
 
 | Path | Carries | Spec |
@@ -272,7 +272,7 @@ POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
 - Server-assigned `rev` from the company counter, commit-ordered ([03-backend §F](03-backend.md#f-sync)).
 - Conflicts: `captures`, `issue_captures` insert-only; everything else LWW on `clientUpdatedAt`, tie-broken by `id`; `checklist_results` per `(run, item)`; **`sessions.state` monotonic**.
 - Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days.
-- The cursor is `{ nextRev, baseRev }`: `baseRev` comes from the pull at `0` and goes with every later pull. `{ resyncRequired: true }` (access changed, or the purge passed the cursor) wipes synced rows and the cursor, keeps the outbox, and pulls from 0 ([sync fixtures](../../api/sync-fixtures.md)).
+- The cursor is `{ nextRev, baseRev }`: `baseRev` comes from the pull at `0` and goes with every later pull. `{ resyncRequired: true }` (access changed, or the purge passed the cursor) wipes synced rows and the cursor, keeps the outbox, and pulls from 0 ([sync fixtures](../../backend/api/sync-fixtures.md)).
 - The outbox is ordered by dependency (`projects → locations → plan_sheets → sessions → captures → issues → issue_captures → annotations → checklist_*`), then by `clientUpdatedAt`.
 
 </dd></dl>

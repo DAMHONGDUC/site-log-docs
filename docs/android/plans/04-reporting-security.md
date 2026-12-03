@@ -3,7 +3,7 @@
 <dl><dd>
 
 - The paid deliverable and the protection of the evidence behind it.
-- Same product rules as iOS ([iOS 04-reporting-security](../ios/04-reporting-security.md)); this file covers Android rendering, storage and app lock.
+- Same product rules as iOS ([iOS 04-reporting-security](../../ios/plans/04-reporting-security.md)); this file covers Android rendering, storage and app lock.
 - Code blocks are sketches.
 
 </dd></dl>

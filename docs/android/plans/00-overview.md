@@ -3,10 +3,10 @@
 <dl><dd>
 
 - Product, data model, architecture, data flows, infrastructure, conventions and decisions for the Android app.
-- Same product and feature specs as iOS; spec numbers `01`–`19` are stable and used by [ROADMAP.md](../../status/android-roadmap.md).
+- Same product and feature specs as iOS; spec numbers `01`–`19` are stable and used by [ROADMAP.md](../status/android-roadmap.md).
 - This is the approved target design for `site-log-android`; nothing here is implemented yet.
-- **Reading order:** this overview → the feature spec → its guide in [feature-guide/](../../guides/android/feature-guide/README.md).
-- iOS original: [docs/feature-docs/00-overview.md](../ios/00-overview.md).
+- **Reading order:** this overview → the feature spec → its guide in [feature-guide/](../guides/feature-guide/README.md).
+- iOS original: [ios/plans/00-overview.md](../../ios/plans/00-overview.md).
 
 </dd></dl>
 
@@ -147,7 +147,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 <dl><dd>
 
-- Same research as iOS (September 2026): [iOS §C Market](../ios/00-overview.md#c-market).
+- Same research as iOS (September 2026): [iOS §C Market](../../ios/plans/00-overview.md#c-market).
 - Android adds one fact: site crews often carry mid-range Android phones (Samsung A-series, Xiaomi, Oppo), so memory and battery budgets are set on a 4 GB device ([05 §G](05-platform.md#g-performance-profiling)).
 - OEM battery savers (Xiaomi, Oppo, Samsung) kill background work harder than stock Android; Diagnostics shows the fix per maker ([09](05-platform.md#c-diagnostics-and-observability)).
 
@@ -567,10 +567,10 @@ sealed interface Outcome<out T, out E> {
 | Logging | Every action logs with data, successes included: `"Upload failed — {captureId, part: 3/12, status: 503}"` |
 | Errors | Log the throwable; no `println`, no `Log.*` outside `AppLogger`; which layer catches: [§E.VI](#vi-error-handling) |
 | Startup | Each step guarded; Crashlytics first |
-| Compose size | Extract a composable when one exceeds ~50 lines; see [compose rules](../../rules/compose-rules.md) |
+| Compose size | Extract a composable when one exceeds ~50 lines; see [compose rules](../rules/compose-rules.md) |
 | Screens | No business logic; view models orchestrate |
 | Style | Explicit types on public API, `val` by default, no `!!` |
-| Format | ktlint `android_studio` style via Spotless, max line 100; wrapped calls put one argument per line with a trailing comma; `class X @Inject constructor(` and explicit `return` kept ([F00 step 0](../../guides/android/feature-guide/S0-foundation-access/F00-foundation.md#c-gradle-project-and-entry-point)) |
+| Format | ktlint `android_studio` style via Spotless, max line 100; wrapped calls put one argument per line with a trailing comma; `class X @Inject constructor(` and explicit `return` kept ([F00 step 0](../guides/feature-guide/S0-foundation-access/F00-foundation.md#c-gradle-project-and-entry-point)) |
 
 | Kind | Pattern | Example |
 |---|---|---|
@@ -601,7 +601,7 @@ sealed interface Outcome<out T, out E> {
 
 **Adding a feature**
 
-- Steps and sprint order: [feature-guide/README.md](../../guides/android/feature-guide/README.md#b-how-every-feature-runs).
+- Steps and sprint order: [feature-guide/README.md](../guides/feature-guide/README.md#b-how-every-feature-runs).
 
 1. Contract: `@Serializable` DTOs that match the backend tables and endpoints.
 2. Domain: sync-ready entities (`UUID` id, `updatedAt`, `deletedAt`, `syncState`), repository interface, use cases.
@@ -711,7 +711,7 @@ sealed interface Outcome<out T, out E> {
 
 <dl><dd>
 
-- **Decision:** the Android app uses the same [site-log-be](https://github.com/DAMHONGDUC/site-log-be) API, sync protocol and Firebase projects as iOS ([iOS D03](../ios/00-overview.md#iii-d03--node--postgresql-backend-hand-written-sync)). One account works on both platforms.
+- **Decision:** the Android app uses the same [site-log-be](https://github.com/DAMHONGDUC/site-log-be) API, sync protocol and Firebase projects as iOS ([iOS D03](../../ios/plans/00-overview.md#iii-d03--node--postgresql-backend-hand-written-sync)). One account works on both platforms.
 - **Consequences:** a contract change is made in site-log-be first, then on both apps; push is shared too: both apps use FCM ([03 §J](03-backend.md#j-push-registration)).
 
 </dd></dl>

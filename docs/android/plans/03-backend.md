@@ -3,7 +3,7 @@
 <dl><dd>
 
 - What the Android app calls on the backend, what it sends and gets back, and what it must do with the answer.
-- The backend is shared with iOS: [site-log-be](https://github.com/DAMHONGDUC/site-log-be). Full contract: [site-log-be · 01-api](../../api/01-api.md). iOS client guide: [iOS 03-backend](../ios/03-backend.md).
+- The backend is shared with iOS: [site-log-be](https://github.com/DAMHONGDUC/site-log-be). Full contract: [site-log-be · 01-api](../../backend/api/01-api.md). iOS client guide: [iOS 03-backend](../../ios/plans/03-backend.md).
 - Client side of uploads, sync and realtime: [02-upload-sync.md](02-upload-sync.md).
 
 </dd></dl>
@@ -191,7 +191,7 @@ POST /sync/push { "mutations": [ { "table", "id", "op": "upsert" | "delete", "cl
 | `plan_sheets` | F11 | |
 | `checklist_templates`, `checklist_template_items`, `checklist_runs`, `checklist_results` | F12 | One live result per `(runId, templateItemId)` |
 
-- Exact fields: [site-log-be · 01-api §F.III](../../api/01-api.md#iii-synced-tables). DTOs in `:data` `models/remote/` mirror them one to one.
+- Exact fields: [site-log-be · 01-api §F.III](../../backend/api/01-api.md#iii-synced-tables). DTOs in `:data` `models/remote/` mirror them one to one.
 - Content types from Android: photos `image/jpeg` (`.jpg`), video `video/mp4` (`.mp4`), audio `audio/mp4` (`.m4a`); all already allowed by the key rules.
 
 </dd></dl>
@@ -294,7 +294,7 @@ GET /verify/K7M2QX9HTP      (no token)
 
 <dl><dd>
 
-- Shared contract: both apps push through Firebase Cloud Messaging ([site-log-be · 01-api §J](../../api/01-api.md#j-devices), [B09](../../architecture/backend/00-overview.md#ix-b09--firebase-cloud-messaging-for-push)); no Android-only server work.
+- Shared contract: both apps push through Firebase Cloud Messaging ([site-log-be · 01-api §J](../../backend/api/01-api.md#j-devices), [B09](../../backend/architecture/00-overview.md#ix-b09--firebase-cloud-messaging-for-push)); no Android-only server work.
 
 ```text
 POST /devices { "token": "<FCM registration token>", "platform": "android" }   → { "registered": true }
@@ -329,7 +329,7 @@ DELETE /devices/:token                                                       →
 
 <dl><dd>
 
-- Run the backend on the Mac: [site-log-be · local development](../../guides/backend/local-development.md) (`npm run dev:all`; §D covers the emulator).
+- Run the backend on the Mac: [site-log-be · local development](../../backend/guides/local-development.md) (`npm run dev:all`; §D covers the emulator).
 - Debug builds allow cleartext HTTP only to `localhost` and (when used) the Mac's LAN address through `app/src/debug/res/xml/network_security_config.xml`; release builds allow none.
 - Emulator, or a phone over USB: `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000`, then `http://localhost:3000`.
 - A phone on the same Wi-Fi: `http://<mac-ip>:3000`, with the backend's `S3_ENDPOINT` set to `http://<mac-ip>:9000` so upload URLs point at the Mac.
@@ -340,7 +340,7 @@ DELETE /devices/:token                                                       →
 
 <dl><dd>
 
-- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](../../architecture/backend/05-team-and-roles.md); calls: [site-log-be · 01-api §M](../../api/01-api.md#m-team).
+- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](../../backend/architecture/05-team-and-roles.md); calls: [site-log-be · 01-api §M](../../backend/api/01-api.md#m-team).
 
 | Client rule | Detail |
 |---|---|
@@ -349,7 +349,7 @@ DELETE /devices/:token                                                       →
 | Never trust only the UI | A `403 forbidden` from the API, or a push result `rejected` with `forbidden:<action>`, drops the action, shows "Not allowed for your role" and logs the code |
 | Sign-in only by invite | `403 not_invited` after sign-in → "Ask an Admin to invite you" screen; sign out locally |
 | Invite link | `https://app.<domain>/invite/<token>` opens the app (Android App Link); `GET /invitations/preview/:token` (no sign-in) fills the join screen; sign in, then `POST /invitations/accept { token }`; on success pull from `0` |
-| Team calls | Admin: invite `POST /invitations`, resend `POST /invitations/:id/resend`, cancel `DELETE /invitations/:id`, change role and / or projects `PATCH /members/:uid`, remove `DELETE /members/:uid`, activity `GET /member-events?before=&limit=` (paged, read live, never cached). Admin, Manager: list `GET /members`, set a project's members `PUT /projects/:id/members`. Bodies and errors: [01-api](../../api/01-api.md) |
+| Team calls | Admin: invite `POST /invitations`, resend `POST /invitations/:id/resend`, cancel `DELETE /invitations/:id`, change role and / or projects `PATCH /members/:uid`, remove `DELETE /members/:uid`, activity `GET /member-events?before=&limit=` (paged, read live, never cached). Admin, Manager: list `GET /members`, set a project's members `PUT /projects/:id/members`. Bodies and errors: [01-api](../../backend/api/01-api.md) |
 | Access changed | `resyncRequired` after a role or project change: wipe synced data, pull from `0`; projects no longer reachable disappear from the switcher |
 | Who made it | Rows carry `createdBy`; names come from `GET /members` (Admins and Managers) or `GET /me` for yourself; others show "Team member" |
 
