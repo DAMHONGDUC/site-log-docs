@@ -3,8 +3,8 @@
 <dl><dd>
 
 - Sprint [S10](README.md) · 30h · skeleton guide — parts, files, order, tests. Code is added when the feature starts.
-- Rules: [site-log-be · 05-team-and-roles](../../../../architecture/backend/05-team-and-roles.md) · calls: [site-log-be · 01-api §M](../../../../api/01-api.md#m-team) · client rules: [03-backend §M](../../../../plans/android/03-backend.md#m-team-and-roles) · backend: [site-log-be F19](../../../backend/feature-guide/S10-team-roles/F19-team-roles.md) · twin: [iOS F19](../../../ios/feature-guide/S10-team-roles/F19-team-roles.md).
-- Design: Team and roles screens T1–T8 on page 02 / 03 of the [design pages](../../../../plans/design/00-design-plan.md).
+- Rules: [site-log-be · 05-team-and-roles](../../../../backend/architecture/05-team-and-roles.md) · calls: [site-log-be · 01-api §M](../../../../backend/api/01-api.md#m-team) · client rules: [03-backend §M](../../../plans/03-backend.md#m-team-and-roles) · backend: [site-log-be F19](../../../../backend/guides/feature-guide/S10-team-roles/F19-team-roles.md) · twin: [iOS F19](../../../../ios/guides/feature-guide/S10-team-roles/F19-team-roles.md).
+- Design: Team and roles screens T1–T8 on page 02 / 03 of the [design pages](../../../../design/00-design-plan.md).
 
 </dd></dl>
 
@@ -61,7 +61,7 @@ flowchart LR
 
 - `:data` `models/remote/MemberDTO.kt`, `InvitationDTO.kt`, `InvitePreviewDTO.kt`, `MemberEventDTO.kt`, `MeDTO.kt`; `createdBy` on synced DTOs.
 - `role` is `admin` · `manager` · `inspector` · `viewer`; `projectIds` is a list or `"all"`.
-- **Check:** the DTOs decode the JSON samples of [01-api §M](../../../../api/01-api.md#m-team) byte for byte.
+- **Check:** the DTOs decode the JSON samples of [01-api §M](../../../../backend/api/01-api.md#m-team) byte for byte.
 
 </dd></dl>
 
@@ -70,7 +70,7 @@ flowchart LR
 <dl><dd>
 
 - `:domain` `entities/team/` (`Role`, `Member`, `Invitation`, `InvitePreview`, `MemberEvent`, `Action`), `usecases/team/`.
-- `Permissions.can(role, action, row)` is the table of [05 §C](../../../../architecture/backend/05-team-and-roles.md#c-permissions) as data, including "own, same day" (needs `createdBy` and the creation time).
+- `Permissions.can(role, action, row)` is the table of [05 §C](../../../../backend/architecture/05-team-and-roles.md#c-permissions) as data, including "own, same day" (needs `createdBy` and the creation time).
 - Use cases: `LoadMe`, `ListMembers`, `InviteMember`, `CancelInvitation`, `ChangeRole`, `RemoveMember`, `SetProjectMembers`, `AcceptInvitation`.
 - **Check:** a unit test walks the whole permission table for the four roles.
 

@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 10 · 2 weeks · 30h app + 16h backend · [all sprints](../README.md) · backend: [S10 backend](../../../backend/feature-guide/S10-team-roles/README.md)
+- Sprint 10 · 2 weeks · 30h app + 16h backend · [all sprints](../README.md) · backend: [S10 backend](../../../../backend/guides/feature-guide/S10-team-roles/README.md)
 
 </dd></dl>
 
@@ -48,7 +48,7 @@ flowchart LR
 | F19.5 | Team screens T1–T4 | UI | 8 | not start |
 | F19.6 | Invite App Link, T5 Join, T6 Not a member | Platform + UI | 4 | not start |
 | F19.7 | `403 forbidden`, rejected `forbidden:<action>`, resync | Data + UI | 2 | not start |
-| F19.8 | Shared backend: [site-log-be F19](../../../backend/feature-guide/S10-team-roles/F19-team-roles.md) | Backend | 16 | not start |
+| F19.8 | Shared backend: [site-log-be F19](../../../../backend/guides/feature-guide/S10-team-roles/F19-team-roles.md) | Backend | 16 | not start |
 
 </dd></dl>
 
