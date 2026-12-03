@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Everything around the features: dev tooling, diagnostics, testing, release pipeline, push and deep links, profiling.
-- iOS original: [iOS 05-platform](../ios/05-platform.md).
+- iOS original: [iOS 05-platform](../../ios/plans/05-platform.md).
 
 </dd></dl>
 
@@ -389,7 +389,7 @@ object DiagnosticsConstants {
 - Permission `POST_NOTIFICATIONS` (API 33+) is requested on first launch, right after sign-in or Continue offline: the N1 screen explains why, then the system dialog (N2). After two denials Android stops asking; You → Notifications (N4) then shows "Off" and opens the app's system settings.
 - Token: `FirebaseMessaging.getInstance().token`, re-sent in `onNewToken`, logged truncated.
 - Routing: `Intent.data` (from `onCreate` and `onNewIntent`) → parser → `DeepLinkRouter` (holds a pending link in a `StateFlow`) → tab + `<Feature>Route` pushed on that tab's `NavigationCoordinator` ([A19](00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack)). The router holds the destination until the root consumes it (after unlock), and a deleted target lands on a safe screen.
-- Manifest: `MainActivity` `launchMode="singleTop"` with an `<intent-filter>` for `VIEW` + `BROWSABLE` + `scheme="sitelog"`; `FirebaseMessagingService` declared `exported="false"`; one notification channel per push kind (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §J](../../api/01-api.md#j-devices)).
+- Manifest: `MainActivity` `launchMode="singleTop"` with an `<intent-filter>` for `VIEW` + `BROWSABLE` + `scheme="sitelog"`; `FirebaseMessagingService` declared `exported="false"`; one notification channel per push kind (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §J](../../backend/api/01-api.md#j-devices)).
 - You → Notifications (N4) has one switch per kind; the chosen list is sent as `kinds` with `POST /devices`, so each device keeps its own choices. F16 ships only `uploadsVerified` (one switch); the other kinds and `kinds` arrive with F19.
 
 **Risks**

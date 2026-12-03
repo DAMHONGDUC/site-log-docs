@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Where every screen lives, how it opens and which route reaches it. The rule behind it: [A19](00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack); screen ids and flows: [design page 04](../design/html/4-flows.html) (46 flows, every screen in at least one) and the [screen inventory](../design/00-design-plan.md#d-screen-inventory).
+- Where every screen lives, how it opens and which route reaches it. The rule behind it: [A19](00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack); screen ids and flows: [design page 04](../../design/flows/4-flows.html) (46 flows, every screen in at least one) and the [screen inventory](../../design/00-design-plan.md#d-screen-inventory).
 - Each tab owns one Navigation 3 back stack (`NavDisplay`) and one `NavigationCoordinator`; each feature owns its route type in `presentation/<feature>/<Feature>Route.kt` with `<feature>Entries()`.
 
 </dd></dl>
