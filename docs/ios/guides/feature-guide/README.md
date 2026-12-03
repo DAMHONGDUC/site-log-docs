@@ -3,8 +3,8 @@
 <dl><dd>
 
 - Step-by-step guides, grouped by sprint: one folder per sprint, one guide per feature.
-- 1 developer · 2-week sprints (~60h) · 10 sprints · ~520h. Progress is ticked in [ROADMAP.md](../../../status/ios-roadmap.md).
-- Specs live in [feature-docs/](../../../plans/ios/); a guide links the spec section it builds.
+- 1 developer · 2-week sprints (~60h) · 10 sprints · ~520h. Progress is ticked in [ROADMAP.md](../../status/ios-roadmap.md).
+- Specs live in [plans/](../../plans/); a guide links the spec section it builds.
 
 </dd></dl>
 
@@ -57,7 +57,7 @@ flowchart LR
 
 - Every sprint ends with a build that runs **offline** (Continue offline) and **signed in** (from S1 on).
 - Hours are dev-hours for one developer new to Swift, learning included; backend hours are estimates.
-- The backend has its own repository and guides, same sprints and feature numbers: [site-log-be guides](../../backend/feature-guide/README.md). What the app calls: [03-backend](../../../plans/ios/03-backend.md).
+- The backend has its own repository and guides, same sprints and feature numbers: [site-log-be guides](../../../backend/guides/feature-guide/README.md). What the app calls: [03-backend](../../plans/03-backend.md).
 
 </dd></dl>
 
@@ -83,7 +83,7 @@ flowchart LR
 | 3 Fake data | Real `<Feature>RepositoryImpl` over data source `Impl`s that hold in-memory values | Repository maps, catches, logs; dev menu seeds and resets |
 | 4 View models | One view model per screen, wired into the skeleton | The feature runs end to end with **Continue offline** |
 | 5 Local | Data source `Impl` insides → SwiftData, Keychain, files, PlatformKit | Relaunch keeps everything; nothing above the data source changed |
-| 6 Backend | Built in [site-log-be](../../backend/feature-guide/README.md) the same sprint: migration, route, tests | Its guide is done; the app reaches it locally or on staging |
+| 6 Backend | Built in [site-log-be](../../../backend/guides/feature-guide/README.md) the same sprint: migration, route, tests | Its guide is done; the app reaches it locally or on staging |
 | 7 Sync | The local data source adopts `SyncableLocalDataSource` and writes outbox rows; the table joins `/sync/pull` and `/sync/push` | Signed in: a second device sees the change |
 | Tests | Tests listed in the guide | `bundle exec fastlane test` green (site-log-be runs its own) |
 
@@ -119,7 +119,7 @@ flowchart LR
 4. **Task size 2–6h:** a step above 6h is split into tasks when you start it; ~12–20 tasks per sprint.
 5. **Tests after the feature works** end to end, never while a step is half built.
 6. **Visual finish waits for F18:** until then a step changes layout only when a view model needs it.
-7. **Tick the box** in [ROADMAP.md](../../../status/ios-roadmap.md) and the guide's status in the commit that finishes the step.
+7. **Tick the box** in [ROADMAP.md](../../status/ios-roadmap.md) and the guide's status in the commit that finishes the step.
 
 </dd></dl>
 
