@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S7](README.md) · 17h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F14](../../../ios/feature-guide/S7-checklists-devices-diagnostics/F14-diagnostics.md).
+- iOS twin: [iOS F14](../../../../ios/guides/feature-guide/S7-checklists-devices-diagnostics/F14-diagnostics.md).
 
 </dd></dl>
 
@@ -30,7 +30,7 @@
 - **Goal:** integrity checks, synced-only cleanup, a redacted diagnostic bundle, background-restriction hints, crash reports; second internal testing build.
 - **Demo — offline:** U3 says “All 1,284 photos check out”, shows storage, exports a redacted bundle; cleanup frees only synced files.
 - **Demo — signed in:** a test non-fatal shows in Crashlytics; internal testing #2 installs.
-- **Spec:** [09](../../../../plans/android/05-platform.md#c-diagnostics-and-observability), [19](../../../../plans/android/05-platform.md#g-performance-profiling).
+- **Spec:** [09](../../../plans/05-platform.md#c-diagnostics-and-observability), [19](../../../plans/05-platform.md#g-performance-profiling).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ app/…/diagnostics/IntegrityCheckWorker.kt
 
 <dl><dd>
 
-- Run [19](../../../../plans/android/05-platform.md#g-performance-profiling) scenarios 1–5 on a mid-range phone, save Perfetto traces; tag `v*`.
+- Run [19](../../../plans/05-platform.md#g-performance-profiling) scenarios 1–5 on a mid-range phone, save Perfetto traces; tag `v*`.
 
 </dd></dl>
 

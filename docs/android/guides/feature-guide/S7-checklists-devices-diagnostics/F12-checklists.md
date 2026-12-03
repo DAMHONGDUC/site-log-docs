@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S7](README.md) · 12h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F12](../../../ios/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md).
+- iOS twin: [iOS F12](../../../../ios/guides/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** pick a template, answer one tap per item, and every Fail opens one prefilled issue.
 - **Demo — offline:** “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence.
 - **Demo — signed in:** the run and its results appear on the second device.
-- **Spec:** [13](../../../../plans/android/01-field-work.md#h-checklist-templates).
+- **Spec:** [13](../../../plans/01-field-work.md#h-checklist-templates).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@ app/…/presentation/checklists/ picker/ run/ done/ templateeditor/
 
 <dl><dd>
 
-- Four tables per [03-backend §F.III](../../../../plans/android/03-backend.md#iii-synced-tables); one live result per `(runId, templateItemId)`.
+- Four tables per [03-backend §F.III](../../../plans/03-backend.md#iii-synced-tables); one live result per `(runId, templateItemId)`.
 
 </dd></dl>
 
@@ -106,7 +106,7 @@ app/…/presentation/checklists/ picker/ run/ done/ templateeditor/
 
 <dl><dd>
 
-- Room tables from [13](../../../../plans/android/01-field-work.md#h-checklist-templates); built-ins copied from `assets/` on first database open (a `RoomDatabase.Callback`), flagged `isBuiltIn`; editing a built-in forks a copy.
+- Room tables from [13](../../../plans/01-field-work.md#h-checklist-templates); built-ins copied from `assets/` on first database open (a `RoomDatabase.Callback`), flagged `isBuiltIn`; editing a built-in forks a copy.
 
 </dd></dl>
 
@@ -114,7 +114,7 @@ app/…/presentation/checklists/ picker/ run/ done/ templateeditor/
 
 <dl><dd>
 
-- [site-log-be F12](../../../backend/feature-guide/S7-checklists/F12-checklists.md).
+- [site-log-be F12](../../../../backend/guides/feature-guide/S7-checklists/F12-checklists.md).
 
 </dd></dl>
 

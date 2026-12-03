@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S7](README.md) · 18h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F13](../../../ios/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md).
+- iOS twin: [iOS F13](../../../../ios/guides/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md).
 
 </dd></dl>
 
@@ -33,7 +33,7 @@
 - **Demo — offline:** phone B runs the debug mock meter; phone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it.
 - **Demo — signed in:** the reading travels with the capture row; nothing else syncs.
 - **Test hardware:** two Android phones with BLE peripheral support (`BluetoothAdapter.isMultipleAdvertisementSupported`). An iPhone running the iOS mock works as phone B too: the profile is the same.
-- **Spec:** [06](../../../../plans/android/01-field-work.md#e-devicelink-ble-measuring-tools).
+- **Spec:** [06](../../../plans/01-field-work.md#e-devicelink-ble-measuring-tools).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 <dl><dd>
 
-- Reuse the iOS mock's service UUID, characteristic UUID and byte layout exactly ([iOS F13 step 1](../../../ios/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md#c-contract--mock-meter-profile)).
+- Reuse the iOS mock's service UUID, characteristic UUID and byte layout exactly ([iOS F13 step 1](../../../../ios/guides/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md#c-contract--mock-meter-profile)).
 
 </dd></dl>
 
