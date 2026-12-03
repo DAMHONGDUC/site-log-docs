@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S6](README.md) · 33h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F10](../../../ios/feature-guide/S6-reports-plans/F10-reports.md).
+- iOS twin: [iOS F10](../../../../ios/guides/feature-guide/S6-reports-plans/F10-reports.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** a signed, branded PDF and a CSV from one session snapshot; every sensitive action written to an HMAC-chained audit log.
 - **Demo — offline:** session → report builder → branding → two signatures → PDF + CSV shared in airplane mode; the audit chain verifies at launch.
 - **Demo — signed in:** branding appears on the second device; a code printed in the PDF resolves at `GET /verify/:code`.
-- **Spec:** [05](../../../../plans/android/04-reporting-security.md#b-pdf-and-spreadsheet-export), [07.3](../../../../plans/android/04-reporting-security.md#iii-audit-log), [03-backend §H](../../../../plans/android/03-backend.md#h-verify).
+- **Spec:** [05](../../../plans/04-reporting-security.md#b-pdf-and-spreadsheet-export), [07.3](../../../plans/04-reporting-security.md#iii-audit-log), [03-backend §H](../../../plans/03-backend.md#h-verify).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@ flowchart LR
 
 <dl><dd>
 
-- Branding table and `GET /verify/:code`: [site-log-be F10](../../../backend/feature-guide/S6-reports-plans/F10-reports-verify.md).
+- Branding table and `GET /verify/:code`: [site-log-be F10](../../../../backend/guides/feature-guide/S6-reports-plans/F10-reports-verify.md).
 
 </dd></dl>
 

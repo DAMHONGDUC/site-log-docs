@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S6](README.md) · 19h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F11](../../../ios/feature-guide/S6-reports-plans/F11-plans.md).
+- iOS twin: [iOS F11](../../../../ios/guides/feature-guide/S6-reports-plans/F11-plans.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** import PDF or image plans, view them tiled, pin each issue at one 0…1 point.
 - **Demo — offline:** import a real PDF plan from Files, long-press to pin issues; pins survive relaunch.
 - **Demo — signed in:** the sheet and its pins appear on the second device; the plan file uploads through F06.
-- **Spec:** [11](../../../../plans/android/01-field-work.md#f-floor-plans-and-issue-pins).
+- **Spec:** [11](../../../plans/01-field-work.md#f-floor-plans-and-issue-pins).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 <dl><dd>
 
-- Fields per [03-backend §F.III](../../../../plans/android/03-backend.md#iii-synced-tables); key `{uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}`.
+- Fields per [03-backend §F.III](../../../plans/03-backend.md#iii-synced-tables); key `{uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}`.
 
 </dd></dl>
 
@@ -127,7 +127,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 <dl><dd>
 
-- [site-log-be F11](../../../backend/feature-guide/S6-reports-plans/F11-plans.md).
+- [site-log-be F11](../../../../backend/guides/feature-guide/S6-reports-plans/F11-plans.md).
 
 </dd></dl>
 
