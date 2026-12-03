@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 8h · the app learns upload state over a WebSocket; a worker re-reads every stored file and proves its hash; abandoned uploads are closed.
-- iOS side: [F15 Realtime](../../../ios/feature-guide/S8-realtime-push-quality/F15-realtime.md). Contract: [01-api §K](../../../../api/01-api.md#k-websocket). Inside: [03 §C–E](../../../../architecture/backend/03-sync-uploads-realtime.md#c-integrity).
+- iOS side: [F15 Realtime](../../../../ios/guides/feature-guide/S8-realtime-push-quality/F15-realtime.md). Contract: [01-api §K](../../../api/01-api.md#k-websocket). Inside: [03 §C–E](../../../architecture/03-sync-uploads-realtime.md#c-integrity).
 
 </dd></dl>
 

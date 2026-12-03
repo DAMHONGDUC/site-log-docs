@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 8 · 2 weeks · backend 11h of the sprint's 49h · [all sprints](../README.md) · iOS side: [S8 iOS](../../../ios/feature-guide/S8-realtime-push-quality/README.md)
+- Sprint 8 · 2 weeks · backend 11h of the sprint's 49h · [all sprints](../README.md) · iOS side: [S8 iOS](../../../../ios/guides/feature-guide/S8-realtime-push-quality/README.md)
 
 </dd></dl>
 
