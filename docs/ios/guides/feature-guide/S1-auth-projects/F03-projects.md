@@ -31,7 +31,7 @@
 - **Goal:** projects, sessions and locations end to end on the device, with every field the sync engine (F04) needs.
 - **Demo — offline:** project → 80 generated locations → walkthrough, all in airplane mode and kept after relaunch.
 - **Demo — signed in:** the same flow; the backend has the tables. Data starts moving between devices in F04.
-- **Spec:** [01](../../../../plans/ios/01-field-work.md#b-projects-sessions-locations), [00 §D Data model](../../../../plans/ios/00-overview.md#d-data-model), [03-backend §F.III](../../../../plans/ios/03-backend.md#iii-synced-tables)
+- **Spec:** [01](../../../plans/01-field-work.md#b-projects-sessions-locations), [00 §D Data model](../../../plans/00-overview.md#d-data-model), [03-backend §F.III](../../../plans/03-backend.md#iii-synced-tables)
 - **Starts from:** the skeleton screens (~30% of Figma) that read `App/Fakes/FakeData.swift`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Sync is done in F04: these are its first tables.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -223,7 +223,7 @@ flowchart LR
 <dl><dd>
 
 1. `<Screen>ViewModel.swift` next to the view: `@MainActor @Observable`, use cases through `init`; the view builds it with `Container.shared.<useCase>()`.
-2. Pushes go through `coordinator.push(ProjectsRoute…)` ([D19](../../../../plans/ios/00-overview.md#xix-d19--feature-routes-and-a-coordinator-per-stack)).
+2. Pushes go through `coordinator.push(ProjectsRoute…)` ([D19](../../../plans/00-overview.md#xix-d19--feature-routes-and-a-coordinator-per-stack)).
 3. Replace `FakeData…` with view-model state; keep the layout (visual finish is F18).
 4. Loading, empty (`DSEmptyState`) and error states; previews for each.
 5. Delete this feature's `Fake*` types from `App/Fakes/FakeData.swift` once nothing uses them.
@@ -242,7 +242,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types and methods; inside they read and write SwiftData. Repositories and screens do not change.
-- **Spec:** [00 §D.IV](../../../../plans/ios/00-overview.md#iv-schema-versioning)
+- **Spec:** [00 §D.IV](../../../plans/00-overview.md#iv-schema-versioning)
 
 | Action | File | Holds |
 |---|---|---|
@@ -284,13 +284,13 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the server tables for projects, locations and sessions exist before F04 syncs them.
-- **Built in:** [F03 Projects](../../../backend/feature-guide/S1-auth-projects/F03-projects.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§F.III Synced tables](../../../../plans/ios/03-backend.md#iii-synced-tables).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F03 Projects](../../../../backend/guides/feature-guide/S1-auth-projects/F03-projects.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§F.III Synced tables](../../../plans/03-backend.md#iii-synced-tables).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
-| Tables `projects`, `locations`, `sessions` | DTOs in `DataLayer/Models/Remote/` with the same fields | Field names match [site-log-be 01-api §F.III](../../../../api/01-api.md#iii-synced-tables) |
+| Tables `projects`, `locations`, `sessions` | DTOs in `DataLayer/Models/Remote/` with the same fields | Field names match [site-log-be 01-api §F.III](../../../../backend/api/01-api.md#iii-synced-tables) |
 | Foreign keys include `uid`; codes unique per project while live | Ids made by the app (`UUID`) | Nothing to call yet: sync is F04 |
 
 ```mermaid
@@ -330,7 +330,7 @@ erDiagram
 
 **6. Backend**
 
-- In site-log-be: `test/projects.test.ts` ([its tests](../../../backend/feature-guide/S1-auth-projects/F03-projects.md#d-tests))
+- In site-log-be: `test/projects.test.ts` ([its tests](../../../../backend/guides/feature-guide/S1-auth-projects/F03-projects.md#d-tests))
 
 </dd></dl>
 

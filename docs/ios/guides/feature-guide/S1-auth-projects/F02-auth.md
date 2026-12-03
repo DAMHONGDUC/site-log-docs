@@ -31,7 +31,7 @@
 - **Goal:** Sign in with Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.
 - **Demo — offline:** Continue offline still works; Settings › Account offers sign-in.
 - **Demo — signed in:** A2 → Sign in with Apple → tabs; relaunch in airplane mode goes straight in; a call without a token gets `401`.
-- **Spec:** [08.1 Offline-first and auth](../../../../plans/ios/02-upload-sync.md#i-offline-first-and-auth), [03-backend §E Auth and account](../../../../plans/ios/03-backend.md#e-auth-and-account)
+- **Spec:** [08.1 Offline-first and auth](../../../plans/02-upload-sync.md#i-offline-first-and-auth), [03-backend §E Auth and account](../../../plans/03-backend.md#e-auth-and-account)
 - **Starts from:** F01 (`SignInViewModel` with logging stubs) and the skeleton `Settings/Account/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Sync is `—`: auth has no synced table.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -110,7 +110,7 @@ sequenceDiagram
     BE-->>App: 200 or 401
 ```
 
-- **Check:** both shapes are written down before step 3; the error body matches the [error contract](../../../../plans/ios/03-backend.md#c-errors-and-retries).
+- **Check:** both shapes are written down before step 3; the error body matches the [error contract](../../../plans/03-backend.md#c-errors-and-retries).
 
 </dd></dl>
 
@@ -273,9 +273,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** every call carries a fresh ID token; the backend answers `401` without one and can delete the whole account.
-- **Built in:** [F02 Auth](../../../backend/feature-guide/S1-auth-projects/F02-auth.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§B Calling](../../../../plans/ios/03-backend.md#b-calling-the-api) · [§C Errors](../../../../plans/ios/03-backend.md#c-errors-and-retries) · [§E Auth and account](../../../../plans/ios/03-backend.md#e-auth-and-account).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F02 Auth](../../../../backend/guides/feature-guide/S1-auth-projects/F02-auth.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§B Calling](../../../plans/03-backend.md#b-calling-the-api) · [§C Errors](../../../plans/03-backend.md#c-errors-and-retries) · [§E Auth and account](../../../plans/03-backend.md#e-auth-and-account).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
@@ -317,7 +317,7 @@ sequenceDiagram
 
 **6. Backend**
 
-- In site-log-be: `test/auth.test.ts`, `test/account.test.ts` ([its tests](../../../backend/feature-guide/S1-auth-projects/F02-auth.md#f-tests))
+- In site-log-be: `test/auth.test.ts`, `test/account.test.ts` ([its tests](../../../../backend/guides/feature-guide/S1-auth-projects/F02-auth.md#f-tests))
 
 </dd></dl>
 
