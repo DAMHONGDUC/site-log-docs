@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 3 · 2 weeks · backend 10h of the sprint's 60h · [all sprints](../README.md) · iOS side: [S3 iOS](../../../ios/feature-guide/S3-capture-upload/README.md)
+- Sprint 3 · 2 weeks · backend 10h of the sprint's 60h · [all sprints](../README.md) · iOS side: [S3 iOS](../../../../ios/guides/feature-guide/S3-capture-upload/README.md)
 
 </dd></dl>
 
