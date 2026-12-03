@@ -31,7 +31,7 @@
 - **Goal:** an observation-only channel tells the app what the server has confirmed; a worker re-reads every object and flips it to `verified` or `mismatch`.
 - **Demo — offline:** no channel: the Sync tab is only slower, never red.
 - **Demo — signed in:** uploads turn “verified” as events arrive; a tampered object shows as a mismatch; `/verify` shows the new state.
-- **Spec:** [10 Realtime channel](../../../../plans/ios/02-upload-sync.md#d-realtime-progress-channel), [03-backend §I](../../../../plans/ios/03-backend.md#i-realtime-channel)
+- **Spec:** [10 Realtime channel](../../../plans/02-upload-sync.md#d-realtime-progress-channel), [03-backend §I](../../../plans/03-backend.md#i-realtime-channel)
 - **Starts from:** F06–F07 (upload store) and F10 (`/verify`).
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Local is `—`: events only move existing upload jobs forward.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -171,7 +171,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** U1 shows server-confirmed state as events arrive.
-- **Spec:** [09.1](../../../../plans/ios/05-platform.md#i-upload-status-screen)
+- **Spec:** [09.1](../../../plans/05-platform.md#i-upload-status-screen)
 
 | Action | Skeleton folder | View model work |
 |---|---|---|
@@ -197,9 +197,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the server pushes upload state; a worker proves every stored file's hash.
-- **Built in:** [F15 Realtime](../../../backend/feature-guide/S8-realtime-push/F15-realtime.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§I Realtime channel](../../../../plans/ios/03-backend.md#i-realtime-channel).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F15 Realtime](../../../../backend/guides/feature-guide/S8-realtime-push/F15-realtime.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§I Realtime channel](../../../plans/03-backend.md#i-realtime-channel).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
@@ -268,7 +268,7 @@ stateDiagram-v2
 
 **5. Backend**
 
-- In site-log-be: `test/ws.test.ts`, `test/worker.test.ts` ([its tests](../../../backend/feature-guide/S8-realtime-push/F15-realtime.md#f-tests))
+- In site-log-be: `test/ws.test.ts`, `test/worker.test.ts` ([its tests](../../../../backend/guides/feature-guide/S8-realtime-push/F15-realtime.md#f-tests))
 
 **6. Sync**
 

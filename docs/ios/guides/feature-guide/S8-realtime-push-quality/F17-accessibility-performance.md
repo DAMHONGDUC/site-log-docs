@@ -27,7 +27,7 @@
 - **Goal:** every screen works with Dynamic Type, VoiceOver and high contrast; every Instruments budget is met with a saved trace; TestFlight feedback is closed. Submission is F18.
 - **Demo — offline:** VoiceOver walk unlock → projects → capture → report.
 - **Demo — signed in:** the same walk with sync running; Instruments scenarios on a Release build.
-- **Spec:** [19 Instruments](../../../../plans/ios/05-platform.md#g-performance-profiling-with-instruments)
+- **Spec:** [19 Instruments](../../../plans/05-platform.md#g-performance-profiling-with-instruments)
 - **Steps:** a cross-cutting pass, not the feature template; each step still opens with an overview.
 
 | Step | Layer | Hours | Status | What |

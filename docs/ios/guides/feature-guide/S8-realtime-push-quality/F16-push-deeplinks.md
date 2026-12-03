@@ -32,8 +32,8 @@
 - **Goal:** a push carries only a destination; `sitelog://<route>/<id>` is parsed once and routed, even after a cold launch; the app works fully with push denied.
 - **Demo — offline:** `xcrun simctl openurl booted sitelog://session/42` opens the session; push denied changes nothing else.
 - **Demo — signed in:** a verified upload sends a push through Firebase Cloud Messaging; tapping it opens the session.
-- **Why FCM:** [D21](../../../../plans/ios/00-overview.md#xxi-d21--firebase-cloud-messaging-for-push).
-- **Spec:** [18 Push and deep links](../../../../plans/ios/05-platform.md#f-push-notifications-and-deep-links)
+- **Why FCM:** [D21](../../../plans/00-overview.md#xxi-d21--firebase-cloud-messaging-for-push).
+- **Spec:** [18 Push and deep links](../../../plans/05-platform.md#f-push-notifications-and-deep-links)
 - **Starts from:** F15 (worker events) and the skeleton `Notifications/`, `DeepLinks/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -229,9 +229,9 @@ sequenceDiagram
 <dl><dd>
 
 - **Goal:** the app registers its FCM token; the server pushes through FCM once when a session is fully verified.
-- **Built in:** [F16 Push](../../../backend/feature-guide/S8-realtime-push/F16-push.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§J Push registration](../../../../plans/ios/03-backend.md#j-push-registration).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F16 Push](../../../../backend/guides/feature-guide/S8-realtime-push/F16-push.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§J Push registration](../../../plans/03-backend.md#j-push-registration).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
