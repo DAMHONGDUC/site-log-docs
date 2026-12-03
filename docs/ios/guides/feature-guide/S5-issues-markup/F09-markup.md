@@ -32,7 +32,7 @@
 - **Goal:** markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.
 - **Demo — offline:** mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence.
 - **Demo — signed in:** the markup appears on the second device; the stamp uses the server clock offset.
-- **Spec:** [12 Annotation and stamps](../../../../plans/ios/01-field-work.md#g-annotation-and-verifiable-stamps)
+- **Spec:** [12 Annotation and stamps](../../../plans/01-field-work.md#g-annotation-and-verifiable-stamps)
 - **Starts from:** F05 (captures) and the skeleton `Presentation/Annotation/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -197,7 +197,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** `ImageRenderLocalDataSourceImpl` keeps its type; inside it draws the layer and the stamp. `AnnotationLocalDataSourceImpl` moves to SwiftData. Split into tasks: layer · stamp.
-- **Spec:** [12.1](../../../../plans/ios/01-field-work.md#i-annotation-layer)
+- **Spec:** [12.1](../../../plans/01-field-work.md#i-annotation-layer)
 
 | Action | File | Holds |
 |---|---|---|
@@ -227,9 +227,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the markup layer of a photo syncs as JSON.
-- **Built in:** [F09 Annotations](../../../backend/feature-guide/S5-issues-markup/F09-annotations.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§F.III Synced tables](../../../../plans/ios/03-backend.md#iii-synced-tables).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F09 Annotations](../../../../backend/guides/feature-guide/S5-issues-markup/F09-annotations.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§F.III Synced tables](../../../plans/03-backend.md#iii-synced-tables).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
@@ -255,7 +255,7 @@ erDiagram
 <dl><dd>
 
 - **Goal:** layers sync; `TrustedTimeRemoteDataSourceImpl` keeps its type and reads the clock offset from the backend's `Date` header.
-- **Spec:** [12.2, 12.4](../../../../plans/ios/01-field-work.md#iv-trusted-time)
+- **Spec:** [12.2, 12.4](../../../plans/01-field-work.md#iv-trusted-time)
 
 | Action | File | Holds |
 |---|---|---|

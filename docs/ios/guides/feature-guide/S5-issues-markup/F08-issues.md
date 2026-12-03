@@ -32,7 +32,7 @@
 - **Goal:** log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.
 - **Demo — offline:** issue logged by voice → re-checked next session → closed; the pair shows on the issue.
 - **Demo — signed in:** the issue and its pair appear on the second device.
-- **Spec:** [03](../../../../plans/ios/01-field-work.md#d-issues-and-before-after-pairing), [12.3 dictation](../../../../plans/ios/01-field-work.md#iii-dictation-and-voice-notes)
+- **Spec:** [03](../../../plans/01-field-work.md#d-issues-and-before-after-pairing), [12.3 dictation](../../../plans/01-field-work.md#iii-dictation-and-voice-notes)
 - **Starts from:** F05 (captures) and the skeleton `Presentation/Issues/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -232,7 +232,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types; inside, SwiftData and on-device speech. Split into tasks: storage · dictation.
-- **Spec:** [03.1–03.2](../../../../plans/ios/01-field-work.md#i-flows), [12.3](../../../../plans/ios/01-field-work.md#iii-dictation-and-voice-notes)
+- **Spec:** [03.1–03.2](../../../plans/01-field-work.md#i-flows), [12.3](../../../plans/01-field-work.md#iii-dictation-and-voice-notes)
 
 | Action | File | Holds |
 |---|---|---|
@@ -271,9 +271,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** issues, their photos and phrases sync; pins are all-or-nothing.
-- **Built in:** [F08 Issues](../../../backend/feature-guide/S5-issues-markup/F08-issues.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§F.III Synced tables](../../../../plans/ios/03-backend.md#iii-synced-tables).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F08 Issues](../../../../backend/guides/feature-guide/S5-issues-markup/F08-issues.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§F.III Synced tables](../../../plans/03-backend.md#iii-synced-tables).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
