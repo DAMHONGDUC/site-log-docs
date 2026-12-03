@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S9](README.md) · 48h · skeleton guide — parts, files, order, tests. Filled in when this feature starts.
-- iOS twin: [iOS F18](../../../ios/feature-guide/S9-release/F18-ui-finish.md).
+- iOS twin: [iOS F18](../../../../ios/guides/feature-guide/S9-release/F18-ui-finish.md).
 
 </dd></dl>
 
@@ -28,7 +28,7 @@
 
 - **Goal:** take every screen from the ~30% skeleton to Figma, on real logic, then release on Google Play.
 - **Demo:** every screen matches Figma side by side in light and dark; the release is rolled out to production.
-- **Specs:** [design plan](../../../../plans/design/00-design-plan.md), [Android screens](../../../../plans/design/html/3-android.html), [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) (page 03 Android), [compose rules §E](../../../../rules/compose-rules.md#e-design-system).
+- **Specs:** [design plan](../../../../design/00-design-plan.md), [Android screens](../../../../design/android/3-android.html), [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) (page 03 Android), [compose rules §E](../../../rules/compose-rules.md#e-design-system).
 - F18 changes how screens look, never what they do. Figma board ids (S1–S11) name design boards, not sprints.
 
 | Step | Layer | Hours | Status | What |
@@ -107,7 +107,7 @@ flowchart LR
 
 <dl><dd>
 
-- Production backend and operations are done in [site-log-be F18](../../../backend/feature-guide/S9-release/F18-production.md).
+- Production backend and operations are done in [site-log-be F18](../../../../backend/guides/feature-guide/S9-release/F18-production.md).
 
 </dd></dl>
 
