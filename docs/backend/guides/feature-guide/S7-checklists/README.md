@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 7 · 2 weeks · backend 2h of the sprint's 49h · [all sprints](../README.md) · iOS side: [S7 iOS](../../../ios/feature-guide/S7-checklists-devices-diagnostics/README.md)
+- Sprint 7 · 2 weeks · backend 2h of the sprint's 49h · [all sprints](../README.md) · iOS side: [S7 iOS](../../../../ios/guides/feature-guide/S7-checklists-devices-diagnostics/README.md)
 
 </dd></dl>
 

@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S7](README.md) · 2h · templates, items, runs and one answer per item sync.
-- iOS side: [F12 Checklists](../../../ios/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md). Contract: [01-api §F.III](../../../../api/01-api.md#iii-synced-tables).
+- iOS side: [F12 Checklists](../../../../ios/guides/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md). Contract: [01-api §F.III](../../../api/01-api.md#iii-synced-tables).
 
 </dd></dl>
 
