@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 10 · 2 weeks · 26h · [all sprints](../README.md) · app side: [S10 iOS](../../../ios/feature-guide/S10-team-roles/README.md) · [S10 Android](../../../android/feature-guide/S10-team-roles/README.md)
+- Sprint 10 · 2 weeks · 26h · [all sprints](../README.md) · app side: [S10 iOS](../../../../ios/guides/feature-guide/S10-team-roles/README.md) · [S10 Android](../../../../android/guides/feature-guide/S10-team-roles/README.md)
 
 </dd></dl>
 

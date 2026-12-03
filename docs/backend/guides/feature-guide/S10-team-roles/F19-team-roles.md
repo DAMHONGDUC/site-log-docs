@@ -3,8 +3,8 @@
 <dl><dd>
 
 - Sprint [S10](README.md) · 26h · built: the code is in the repository (files below), checked by `test/team.test.ts` and the updated S1–S8 tests. This guide lists the parts, files and order; read the files for the code.
-- Rules: [05-team-and-roles](../../../../architecture/backend/05-team-and-roles.md) · contract: [01-api §M](../../../../api/01-api.md#m-team) · tables: [02-database](../../../../architecture/backend/02-database.md) · why: [B10](../../../../architecture/backend/00-overview.md#x-b10--one-company-four-roles-shared-projects).
-- App side: [iOS F19](../../../ios/feature-guide/S10-team-roles/F19-team-roles.md) · [Android F19](../../../android/feature-guide/S10-team-roles/F19-team-roles.md).
+- Rules: [05-team-and-roles](../../../architecture/05-team-and-roles.md) · contract: [01-api §M](../../../api/01-api.md#m-team) · tables: [02-database](../../../architecture/02-database.md) · why: [B10](../../../architecture/00-overview.md#x-b10--one-company-four-roles-shared-projects).
+- App side: [iOS F19](../../../../ios/guides/feature-guide/S10-team-roles/F19-team-roles.md) · [Android F19](../../../../android/guides/feature-guide/S10-team-roles/F19-team-roles.md).
 
 </dd></dl>
 
@@ -85,7 +85,7 @@ flowchart LR
 | File | Holds |
 |---|---|
 | `src/modules/team/access/access-service.ts` | `lookup(uid)`, `reach(member)` (all for `ROLES_REACHING_ALL`, `project_members` otherwise), `membersReaching(projectId)` |
-| `src/constants/domain/roles.ts` | The table of [05 §C](../../../../architecture/backend/05-team-and-roles.md#c-permissions) as data: `ROLE_PERMISSIONS`, `OWN_SAME_DAY_ONLY` |
+| `src/constants/domain/roles.ts` | The table of [05 §C](../../../architecture/05-team-and-roles.md#c-permissions) as data: `ROLE_PERMISSIONS`, `OWN_SAME_DAY_ONLY` |
 | `src/modules/team/access/permissions.ts` | `can(role, action, { ownSameDay })` over that table |
 | `src/core/auth.ts`, `src/core/http/guards.ts` | After the token: no member → `403 not_invited`; removed member → `401`; `requireAction(action)` for team routes |
 | `scripts/seed-admin.ts` | `npm run seed:admin -- <email> <firebase-uid>`: the first Admin, once |
@@ -119,7 +119,7 @@ flowchart LR
 
 | Part | Rule |
 |---|---|
-| Keys | `projects/{projectId}/…`, `company/branding/…` ([01-api §G.I](../../../../api/01-api.md#i-keys)) |
+| Keys | `projects/{projectId}/…`, `company/branding/…` ([01-api §G.I](../../../api/01-api.md#i-keys)) |
 | Begin upload | The caller may write that project, else `403 forbidden` |
 | Media URLs | Every key in a reachable project |
 | Old objects | `scripts/move-keys.ts`: copy `{uid}/{projectId}/…` → `projects/{projectId}/…`, update `remote_key`, delete the old object after a check; resumable, logs counts |
@@ -132,7 +132,7 @@ flowchart LR
 
 <dl><dd>
 
-- **Goal:** the ten calls of [01-api §M](../../../../api/01-api.md#m-team) and the invite email.
+- **Goal:** the ten calls of [01-api §M](../../../api/01-api.md#m-team) and the invite email.
 
 | Part | Rule |
 |---|---|
@@ -156,8 +156,8 @@ flowchart LR
 
 - **Goal:** live events and pushes reach the project's members, nobody else.
 - WebSocket `subscribe`: the session's project must be reachable, else close `4003`.
-- Push "uploads verified": every member who reaches the project and has a device; every push now carries `kind`, skips devices whose `kinds` leave it out, and uses the titles of [01-api §J](../../../../api/01-api.md#j-devices) (F16 sent "Uploads verified").
-- New push kinds ([01-api §J](../../../../api/01-api.md#j-devices)), each sent only to devices whose `kinds` include it, never to the member who caused it:
+- Push "uploads verified": every member who reaches the project and has a device; every push now carries `kind`, skips devices whose `kinds` leave it out, and uses the titles of [01-api §J](../../../api/01-api.md#j-devices) (F16 sent "Uploads verified").
+- New push kinds ([01-api §J](../../../api/01-api.md#j-devices)), each sent only to devices whose `kinds` include it, never to the member who caused it:
 
 | Kind | Sent from |
 |---|---|
