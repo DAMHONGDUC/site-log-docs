@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S2](README.md) · 37h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F04](../../../ios/feature-guide/S2-sync-engine/F04-sync-engine.md).
+- iOS twin: [iOS F04](../../../../ios/guides/feature-guide/S2-sync-engine/F04-sync-engine.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** one engine that moves every synced table between devices (Android and iOS); projects, sessions and locations go first.
 - **Demo — offline:** edits queue in the outbox; the Sync tab says how many are waiting; process death keeps them.
 - **Demo — signed in:** an Android phone and an iPhone on one account converge within one interval; deletes propagate; an exported session never reopens.
-- **Spec:** [08.2](../../../../plans/android/02-upload-sync.md#ii-protocol-1), [08.3](../../../../plans/android/02-upload-sync.md#iii-client-engine), [03-backend §F](../../../../plans/android/03-backend.md#f-sync).
+- **Spec:** [08.2](../../../plans/02-upload-sync.md#ii-protocol-1), [08.3](../../../plans/02-upload-sync.md#iii-client-engine), [03-backend §F](../../../plans/03-backend.md#f-sync).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 | Backend piece | Check from Android |
 |---|---|
-| `sync_counter`, `/sync/pull`, `/sync/push` ([site-log-be F04](../../../backend/feature-guide/S2-sync-engine/F04-sync.md), [01-api](../../../../api/01-api.md#i-pull)) | `MockWebServer` replays the [sync fixtures](../../../../api/sync-fixtures.md); staging pull returns `nextRev` and `baseRev` |
+| `sync_counter`, `/sync/pull`, `/sync/push` ([site-log-be F04](../../../../backend/guides/feature-guide/S2-sync-engine/F04-sync.md), [01-api](../../../../backend/api/01-api.md#i-pull)) | `MockWebServer` replays the [sync fixtures](../../../../backend/api/sync-fixtures.md); staging pull returns `nextRev` and `baseRev` |
 
 </dd></dl>
 
@@ -189,7 +189,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 - Stale cursor → resync; outbox order survives a new database instance
 - `superseded` adoption; 200 mutations = one request; 201 = two
 - `SyncRepositoryImpl` against the in-memory server and against `MockWebServer`
-- Every case in [sync fixtures](../../../../api/sync-fixtures.md) passes
+- Every case in [sync fixtures](../../../../backend/api/sync-fixtures.md) passes
 
 </dd></dl>
 
