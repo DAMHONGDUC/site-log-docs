@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S2](README.md) · 8h · `/sync/pull` and `/sync/push`: gap-free per-user revisions, last write wins in SQL, tombstones, monotonic session state.
-- iOS side: [F04 Sync engine](../../../ios/feature-guide/S2-sync-engine/F04-sync-engine.md). Contract: [01-api §F](../../../../api/01-api.md#f-sync). Inside: [03 §A](../../../../architecture/backend/03-sync-uploads-realtime.md#a-sync).
+- iOS side: [F04 Sync engine](../../../../ios/guides/feature-guide/S2-sync-engine/F04-sync-engine.md). Contract: [01-api §F](../../../api/01-api.md#f-sync). Inside: [03 §A](../../../architecture/03-sync-uploads-realtime.md#a-sync).
 
 </dd></dl>
 
@@ -83,7 +83,7 @@ sequenceDiagram
 
 <b>Think</b>
 
-- Read [03 §A.I](../../../../architecture/backend/03-sync-uploads-realtime.md#i-revisions). In your own words: why would a `nextval()` sequence lose a row for a device that pulls often?
+- Read [03 §A.I](../../../architecture/03-sync-uploads-realtime.md#i-revisions). In your own words: why would a `nextval()` sequence lose a row for a device that pulls often?
 
 <details>
 <summary><b>Code</b></summary>

@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 2 · 2 weeks · backend 8h of the sprint's 45h · [all sprints](../README.md) · iOS side: [S2 iOS](../../../ios/feature-guide/S2-sync-engine/README.md)
+- Sprint 2 · 2 weeks · backend 8h of the sprint's 45h · [all sprints](../README.md) · iOS side: [S2 iOS](../../../../ios/guides/feature-guide/S2-sync-engine/README.md)
 
 </dd></dl>
 
