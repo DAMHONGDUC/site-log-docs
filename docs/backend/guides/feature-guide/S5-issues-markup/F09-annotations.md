@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S5](README.md) · 1h · the vector markup layer of a photo syncs as JSON.
-- iOS side: [F09 Markup](../../../ios/feature-guide/S5-issues-markup/F09-markup.md). Contract: [01-api §F.III](../../../../api/01-api.md#iii-synced-tables).
+- iOS side: [F09 Markup](../../../../ios/guides/feature-guide/S5-issues-markup/F09-markup.md). Contract: [01-api §F.III](../../../api/01-api.md#iii-synced-tables).
 
 </dd></dl>
 

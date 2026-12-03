@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 5 · 2 weeks · backend 3h of the sprint's 48h · [all sprints](../README.md) · iOS side: [S5 iOS](../../../ios/feature-guide/S5-issues-markup/README.md)
+- Sprint 5 · 2 weeks · backend 3h of the sprint's 48h · [all sprints](../README.md) · iOS side: [S5 iOS](../../../../ios/guides/feature-guide/S5-issues-markup/README.md)
 
 </dd></dl>
 

@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S5](README.md) · 2h · issues, the photos attached to them, and saved phrases sync.
-- iOS side: [F08 Issues](../../../ios/feature-guide/S5-issues-markup/F08-issues.md). Contract: [01-api §F.III](../../../../api/01-api.md#iii-synced-tables).
+- iOS side: [F08 Issues](../../../../ios/guides/feature-guide/S5-issues-markup/F08-issues.md). Contract: [01-api §F.III](../../../api/01-api.md#iii-synced-tables).
 
 </dd></dl>
 
