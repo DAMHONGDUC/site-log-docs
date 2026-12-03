@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 13h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F15](../../../ios/feature-guide/S8-realtime-push-quality/F15-realtime.md).
+- iOS twin: [iOS F15](../../../../ios/guides/feature-guide/S8-realtime-push-quality/F15-realtime.md).
 
 </dd></dl>
 
@@ -31,7 +31,7 @@
 - **Goal:** an observation-only channel tells the app what the server has confirmed; uploads turn `verified` or `mismatch` live.
 - **Demo — offline:** no channel: the Sync tab is only slower, never red.
 - **Demo — signed in:** uploads turn “verified” as events arrive; a tampered object shows as a mismatch.
-- **Spec:** [10](../../../../plans/android/02-upload-sync.md#d-realtime-progress-channel), [03-backend §I](../../../../plans/android/03-backend.md#i-realtime-channel).
+- **Spec:** [10](../../../plans/02-upload-sync.md#d-realtime-progress-channel), [03-backend §I](../../../plans/03-backend.md#i-realtime-channel).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 <dl><dd>
 
-- [site-log-be F15](../../../backend/feature-guide/S8-realtime-push/F15-realtime.md).
+- [site-log-be F15](../../../../backend/guides/feature-guide/S8-realtime-push/F15-realtime.md).
 
 </dd></dl>
 

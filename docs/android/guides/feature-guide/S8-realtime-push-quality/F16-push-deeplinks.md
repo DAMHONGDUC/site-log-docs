@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 11h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F16](../../../ios/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md).
+- iOS twin: [iOS F16](../../../../ios/guides/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** a push carries only a destination; `sitelog://<route>/<id>` is parsed once and routed, even after a cold start; the app works fully with notifications denied.
 - **Demo — offline:** `adb shell am start -W -a android.intent.action.VIEW -d "sitelog://session/42" com.dd.sitelog` opens the session; denying notifications changes nothing else.
 - **Demo — signed in:** a verified upload sends an FCM message; tapping the notification opens the session.
-- **Spec:** [18](../../../../plans/android/05-platform.md#f-push-notifications-and-deep-links), [03-backend §J](../../../../plans/android/03-backend.md#j-push-registration).
+- **Spec:** [18](../../../plans/05-platform.md#f-push-notifications-and-deep-links), [03-backend §J](../../../plans/03-backend.md#j-push-registration).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 <dl><dd>
 
-- Built once for both apps in [site-log-be F16](../../../backend/feature-guide/S8-realtime-push/F16-push.md): `devices.platform`, `firebase-admin/messaging`, tokens removed on `messaging/registration-token-not-registered`.
+- Built once for both apps in [site-log-be F16](../../../../backend/guides/feature-guide/S8-realtime-push/F16-push.md): `devices.platform`, `firebase-admin/messaging`, tokens removed on `messaging/registration-token-not-registered`.
 - **Check:** register an Android token; a verified session sends a data message that opens the session.
 
 </dd></dl>

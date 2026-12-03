@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 14h · skeleton guide.
-- iOS twin: [iOS F17](../../../ios/feature-guide/S8-realtime-push-quality/F17-accessibility-performance.md).
+- iOS twin: [iOS F17](../../../../ios/guides/feature-guide/S8-realtime-push-quality/F17-accessibility-performance.md).
 
 </dd></dl>
 
@@ -25,7 +25,7 @@
 - **Goal:** every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.
 - **Demo — offline:** TalkBack walk unlock → projects → capture → report.
 - **Demo — signed in:** the same walk with sync running; profiling scenarios on a release build.
-- **Spec:** [19](../../../../plans/android/05-platform.md#g-performance-profiling), [compose rules §G](../../../../rules/compose-rules.md#g-quality).
+- **Spec:** [19](../../../plans/05-platform.md#g-performance-profiling), [compose rules §G](../../../rules/compose-rules.md#g-quality).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ flowchart LR
 
 | Task | Holds |
 |---|---|
-| Budgets | Scenarios 1–6 of [19](../../../../plans/android/05-platform.md#g-performance-profiling) on a mid-range phone; traces saved under `docs/perf/` with device and API level |
+| Budgets | Scenarios 1–6 of [19](../../../plans/05-platform.md#g-performance-profiling) on a mid-range phone; traces saved under `docs/perf/` with device and API level |
 | Baseline Profile | `:benchmark` module with Macrobenchmark; `BaselineProfileRule` for cold start and the survey list; profile shipped in the AAB |
 | Data safety | Draft in Play Console: location (optional, on device and synced), photos/videos (user content, synced), crash logs, device IDs; encryption in transit; deletion request link |
 | Feedback | Close or ticket every internal-testing report |
