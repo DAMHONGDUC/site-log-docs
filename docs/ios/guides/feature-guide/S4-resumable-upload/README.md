@@ -48,7 +48,7 @@ flowchart LR
 | Task | Step | Layer | Hours | Status |
 |---|---|---|---|---|
 | F07.1 | Multipart plan, refresh, abort payloads | Contract | 1 | not start |
-| F07.2 | [site-log-be F07](../../../backend/feature-guide/S4-resumable-upload/F07-multipart.md): multipart begin, `/parts/refresh`, abort | Backend | 6 | not start |
+| F07.2 | [site-log-be F07](../../../../backend/guides/feature-guide/S4-resumable-upload/F07-multipart.md): multipart begin, `/parts/refresh`, abort | Backend | 6 | not start |
 | F07.3 | Multipart and resume (split: planner · upload · complete) | Sync | 14 | not start |
 | F07.4 | Kill and relaunch reconciliation | Sync | 8 | not start |
 | F07.5 | Wi-Fi only, dedupe by hash, URL refresh | Sync | 5 | not start |

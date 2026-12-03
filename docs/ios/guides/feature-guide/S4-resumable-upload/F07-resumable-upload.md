@@ -32,7 +32,7 @@
 - **Goal:** files from 5 MiB upload in 8 MiB parts and resume part by part after a kill, an expired URL or airplane mode; the first TestFlight build ships.
 - **Demo — offline:** 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on cellular sends zero bytes.
 - **Demo — signed in:** 200 files / 2 GB finish with a kill in the middle; TestFlight installs on a real device.
-- **Spec:** [04.2](../../../../plans/ios/02-upload-sync.md#ii-protocol), [04.5](../../../../plans/ios/02-upload-sync.md#v-policy), [03-backend §G](../../../../plans/ios/03-backend.md#g-uploads), [17 CI/CD](../../../../plans/ios/05-platform.md#e-cicd-and-testflight)
+- **Spec:** [04.2](../../../plans/02-upload-sync.md#ii-protocol), [04.5](../../../plans/02-upload-sync.md#v-policy), [03-backend §G](../../../plans/03-backend.md#g-uploads), [17 CI/CD](../../../plans/05-platform.md#e-cicd-and-testflight)
 - **Starts from:** F06. Domain, fake data, view models and the store are already built, so this feature starts at the contract and goes straight to the backend and transport.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown.
 
@@ -117,9 +117,9 @@ sequenceDiagram
 <dl><dd>
 
 - **Goal:** files from 5 MiB upload in 8 MiB parts that survive a kill; expired part URLs are refreshed.
-- **Built in:** [F07 Multipart](../../../backend/feature-guide/S4-resumable-upload/F07-multipart.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§G.II Begin](../../../../plans/ios/03-backend.md#ii-begin-and-put) · [§G.III Complete](../../../../plans/ios/03-backend.md#iii-complete) · [§G.IV Refresh, abort](../../../../plans/ios/03-backend.md#iv-refresh-abort-media).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F07 Multipart](../../../../backend/guides/feature-guide/S4-resumable-upload/F07-multipart.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§G.II Begin](../../../plans/03-backend.md#ii-begin-and-put) · [§G.III Complete](../../../plans/03-backend.md#iii-complete) · [§G.IV Refresh, abort](../../../plans/03-backend.md#iv-refresh-abort-media).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
@@ -183,7 +183,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** after a cold launch nothing sticks at 60%.
-- **Spec:** [04.3](../../../../plans/ios/02-upload-sync.md#iii-ios-background-constraints)
+- **Spec:** [04.3](../../../plans/02-upload-sync.md#iii-ios-background-constraints)
 
 | Action | File | Holds |
 |---|---|---|
@@ -214,7 +214,7 @@ flowchart TD
 <dl><dd>
 
 - **Goal:** respect Wi-Fi only (default on), never upload the same bytes twice, refresh URLs before they expire.
-- **Spec:** [04.5](../../../../plans/ios/02-upload-sync.md#v-policy)
+- **Spec:** [04.5](../../../plans/02-upload-sync.md#v-policy)
 
 | Rule | Where |
 |---|---|
@@ -271,9 +271,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** a `v*` tag becomes a TestFlight build with no local step.
-- **Spec:** [17](../../../../plans/ios/05-platform.md#e-cicd-and-testflight)
+- **Spec:** [17](../../../plans/05-platform.md#e-cicd-and-testflight)
 
-![CI/CD pipeline: guards and lint, then build, then fastlane test; a v* tag runs fastlane beta](../../../../release/ios-ci-cd-pipeline.svg)
+![CI/CD pipeline: guards and lint, then build, then fastlane test; a v* tag runs fastlane beta](../../../release/ios-ci-cd-pipeline.svg)
 
 | Action | File | Holds |
 |---|---|---|
@@ -306,7 +306,7 @@ flowchart LR
 
 **2. Backend**
 
-- In site-log-be: `test/multipart.test.ts` ([its tests](../../../backend/feature-guide/S4-resumable-upload/F07-multipart.md#e-tests))
+- In site-log-be: `test/multipart.test.ts` ([its tests](../../../../backend/guides/feature-guide/S4-resumable-upload/F07-multipart.md#e-tests))
 
 **3–6. Sync**
 
