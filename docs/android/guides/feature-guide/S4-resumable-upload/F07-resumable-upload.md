@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S4](README.md) · 39h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F07](../../../ios/feature-guide/S4-resumable-upload/F07-resumable-upload.md).
+- iOS twin: [iOS F07](../../../../ios/guides/feature-guide/S4-resumable-upload/F07-resumable-upload.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** files over 5 MiB upload in 8 MiB parts and resume part by part after process death, reboot, an expired URL or airplane mode; the first Play internal testing build ships.
 - **Demo — offline:** 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on mobile data sends zero bytes.
 - **Demo — signed in:** 200 files / 2 GB finish with a kill and a reboot in the middle; internal testing installs from the Play Store.
-- **Spec:** [04.2](../../../../plans/android/02-upload-sync.md#ii-protocol), [04.3](../../../../plans/android/02-upload-sync.md#iii-android-background-constraints), [04.5](../../../../plans/android/02-upload-sync.md#v-policy), [17](../../../../plans/android/05-platform.md#e-cicd-and-play-internal-testing).
+- **Spec:** [04.2](../../../plans/02-upload-sync.md#ii-protocol), [04.3](../../../plans/02-upload-sync.md#iii-android-background-constraints), [04.5](../../../plans/02-upload-sync.md#v-policy), [17](../../../plans/05-platform.md#e-cicd-and-play-internal-testing).
 - **Starts from:** F06 (store, worker, state machine, Sync tab).
 
 | Step | Layer | Hours | Status | What |
@@ -81,7 +81,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 <dl><dd>
 
-- [site-log-be F07](../../../backend/feature-guide/S4-resumable-upload/F07-multipart.md).
+- [site-log-be F07](../../../../backend/guides/feature-guide/S4-resumable-upload/F07-multipart.md).
 
 </dd></dl>
 
