@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Every AWS resource, setting and secret of the backend, how a deploy works, and how to run it day to day.
-- All resources come from the CDK app in `infra/` ([B03](../architecture/backend/00-overview.md#iii-b03--aws-cdk-for-every-aws-resource)). Region: `ap-southeast-1`.
+- All resources come from the CDK app in `infra/` ([B03](../architecture/00-overview.md#iii-b03--aws-cdk-for-every-aws-resource)). Region: `ap-southeast-1`.
 
 </dd></dl>
 
@@ -90,7 +90,7 @@ flowchart TB
 | `VERIFY_MIN_DELAY_MS` · `VERIFY_RATE_LIMIT_PER_MINUTE` | `300` · `30` | — | `/verify` timing and limit |
 | `UPLOAD_RATE_LIMIT_PER_MINUTE` | `600` | — | Begins per user |
 | `MAX_SOCKETS_PER_USER` | `5` | — | WebSocket cap |
-| `INVITE_FROM_EMAIL` · `INVITE_BASE_URL` | — | `instance.env` | Sender (an Amazon SES verified identity) and link base for member invitations ([05 §E](../architecture/backend/05-team-and-roles.md#e-invitations-and-sign-in)) |
+| `INVITE_FROM_EMAIL` · `INVITE_BASE_URL` | — | `instance.env` | Sender (an Amazon SES verified identity) and link base for member invitations ([05 §E](../architecture/05-team-and-roles.md#e-invitations-and-sign-in)) |
 | `INVITE_TTL_DAYS` | `7` | — | Invitation lifetime |
 | `ENV_NAME`, `API_DOMAIN`, `ECR_REPOSITORY`, `DB_SECRET_ARN` | — | `instance.env` | Used by `deploy.sh` and Caddy |
 
@@ -105,7 +105,7 @@ flowchart TB
 | Secret | Store | Path or name | Created by |
 |---|---|---|---|
 | Database password | Secrets Manager | `SiteLog-Staging…DatabaseSecret…` (generated) | CDK |
-| Firebase service account | SSM Parameter Store, `SecureString` | `/sitelog/<env>/FIREBASE_SERVICE_ACCOUNT_BASE64` | You, once ([F00c](../guides/backend/feature-guide/S0-foundation/F00c-aws-staging.md)) |
+| Firebase service account | SSM Parameter Store, `SecureString` | `/sitelog/<env>/FIREBASE_SERVICE_ACCOUNT_BASE64` | You, once ([F00c](../guides/feature-guide/S0-foundation/F00c-aws-staging.md)) |
 | APNs key (`.p8`) | Firebase project → Cloud Messaging, never on the server | `sitelog-dev`, `sitelog-prod` | You, in F16 / F18 |
 
 - `deploy.sh` turns every parameter under `/sitelog/<env>/` into `NAME=value` in `/opt/sitelog/secrets.env` (root-only). Adding a secret = one `put-parameter` + a deploy.
@@ -182,7 +182,7 @@ fields @timestamp, msg, uid, uploadId, res.statusCode, err.message
 | Files | S3 (11 nines durability); no versioning — deletes are user actions | — |
 | Infrastructure | `infra/` in git | — |
 
-- Restore test, once per release ([F18](../guides/backend/feature-guide/S9-release/F18-production.md)): restore to a new instance at a point in time, connect, count rows, delete it.
+- Restore test, once per release ([F18](../guides/feature-guide/S9-release/F18-production.md)): restore to a new instance at a point in time, connect, count rows, delete it.
 
 </dd></dl>
 
