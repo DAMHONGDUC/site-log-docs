@@ -2,9 +2,9 @@
 
 <dl><dd>
 
-- Step-by-step guides, grouped by sprint: one folder per sprint, one guide per feature — same numbers as the [iOS guides](../../ios/feature-guide/README.md).
-- 1 developer · 2-week sprints · 10 sprints · ~464h. Progress is ticked in [ROADMAP.md](../../../status/android-roadmap.md).
-- Specs live in [feature-docs/](../../../plans/android/); a guide links the spec section it builds.
+- Step-by-step guides, grouped by sprint: one folder per sprint, one guide per feature — same numbers as the [iOS guides](../../../ios/guides/feature-guide/README.md).
+- 1 developer · 2-week sprints · 10 sprints · ~464h. Progress is ticked in [ROADMAP.md](../../status/android-roadmap.md).
+- Specs live in [plans/](../../plans/); a guide links the spec section it builds.
 
 </dd></dl>
 
@@ -78,7 +78,7 @@ flowchart LR
 
 | Step | Builds | Done when |
 |---|---|---|
-| 1 Contract | `@Serializable` DTOs that match the backend fields | DTO field names match [site-log-be 01-api](../../../api/01-api.md) |
+| 1 Contract | `@Serializable` DTOs that match the backend fields | DTO field names match [site-log-be 01-api](../../../backend/api/01-api.md) |
 | 2 Domain | Entities (`UUID` id, `updatedAt`, `deletedAt`, `syncState`), repository interface, use cases in `:domain` | `./gradlew :domain:build`; nothing uses them yet |
 | 3 Fake data | Real `<Feature>RepositoryImpl` over data source `Impl`s holding in-memory values | Repository maps, catches, logs; dev menu seeds and resets |
 | 4 View models | One `@HiltViewModel` per screen, wired into the skeleton | The feature runs end to end with **Continue offline** |
@@ -116,7 +116,7 @@ flowchart LR
 4. **Task size 2–6h.**
 5. **Tests after the feature works.**
 6. **Visual finish waits for F18.**
-7. **Tick the box** in [ROADMAP.md](../../../status/android-roadmap.md) in the commit that finishes the step.
+7. **Tick the box** in [ROADMAP.md](../../status/android-roadmap.md) in the commit that finishes the step.
 
 </dd></dl>
 
