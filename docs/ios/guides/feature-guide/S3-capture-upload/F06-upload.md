@@ -32,7 +32,7 @@
 - **Goal:** files under 5 MiB reach storage through a background `URLSession`, survive suspension, and get a server-confirmed hash. Large files and resume are F07.
 - **Demo — offline:** airplane mode → captures wait on the Sync tab with a plain reason; nothing is red.
 - **Demo — signed in:** network back → photos upload; kill the app mid-way → they still finish; the server's hash matches.
-- **Spec:** [04 Upload engine](../../../../plans/ios/02-upload-sync.md#b-upload-engine), [03-backend §G](../../../../plans/ios/03-backend.md#g-uploads)
+- **Spec:** [04 Upload engine](../../../plans/02-upload-sync.md#b-upload-engine), [03-backend §G](../../../plans/03-backend.md#g-uploads)
 - **Starts from:** F02 (`HTTPClient`, token) and F05 (hashed media files).
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Upload talks to its own endpoints, so step 7 swaps the transport, not a sync table.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -122,7 +122,7 @@ sequenceDiagram
 <dl><dd>
 
 - **Goal:** UploadKit's public API — a job record, its states, the store protocol — in PlatformKit, knowing nothing about SiteLog.
-- **Spec:** [04.1](../../../../plans/ios/02-upload-sync.md#i-boundary)
+- **Spec:** [04.1](../../../plans/02-upload-sync.md#i-boundary)
 
 | Action | File | Holds |
 |---|---|---|
@@ -231,9 +231,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** files go straight to S3 with presigned URLs; `complete` returns a verification code and can be retried safely.
-- **Built in:** [F06 Upload](../../../backend/feature-guide/S3-capture-upload/F06-upload.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§G Uploads](../../../../plans/ios/03-backend.md#g-uploads).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F06 Upload](../../../../backend/guides/feature-guide/S3-capture-upload/F06-upload.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§G Uploads](../../../plans/03-backend.md#g-uploads).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
@@ -269,7 +269,7 @@ sequenceDiagram
 <dl><dd>
 
 - **Goal:** the coordinator's transport becomes a background `URLSession`; a pure state machine decides every retry. Split into tasks: session · state machine · backoff.
-- **Spec:** [04.3](../../../../plans/ios/02-upload-sync.md#iii-ios-background-constraints), [04.4](../../../../plans/ios/02-upload-sync.md#iv-state-machine)
+- **Spec:** [04.3](../../../plans/02-upload-sync.md#iii-ios-background-constraints), [04.4](../../../plans/02-upload-sync.md#iv-state-machine)
 
 | Action | File | Holds |
 |---|---|---|
@@ -321,7 +321,7 @@ stateDiagram-v2
 
 **6. Backend**
 
-- In site-log-be: `test/uploads.test.ts` ([its tests](../../../backend/feature-guide/S3-capture-upload/F06-upload.md#h-tests))
+- In site-log-be: `test/uploads.test.ts` ([its tests](../../../../backend/guides/feature-guide/S3-capture-upload/F06-upload.md#h-tests))
 
 **7. Sync**
 

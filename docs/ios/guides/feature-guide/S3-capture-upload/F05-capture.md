@@ -32,7 +32,7 @@
 - **Goal:** a photo is captured, written, hashed and linked to a location — offline, before any upload exists.
 - **Demo — offline:** airplane mode → project → location → photo with its hash; relaunch shows it.
 - **Demo — signed in:** the capture row (not the bytes) appears on the second device; bytes come with F06.
-- **Spec:** [02 Capture pipeline](../../../../plans/ios/01-field-work.md#c-capture-pipeline)
+- **Spec:** [02 Capture pipeline](../../../plans/01-field-work.md#c-capture-pipeline)
 - **Starts from:** F03 (`Capture` entity, `CaptureRepository`) and F04 (sync engine).
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -104,7 +104,7 @@ flowchart LR
     Contract --> SQL["0004_captures.sql"]
 ```
 
-- **Check:** DTO fields match the [captures columns](../../../../plans/ios/03-backend.md#iii-synced-tables).
+- **Check:** DTO fields match the [captures columns](../../../plans/03-backend.md#iii-synced-tables).
 
 </dd></dl>
 
@@ -215,7 +215,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the two data source `Impl`s keep their types; inside, the real camera and the real disk. Split into tasks: camera · files and hash · demo.
-- **Spec:** [02.1](../../../../plans/ios/01-field-work.md#i-session-and-state), [02.2](../../../../plans/ios/01-field-work.md#ii-metadata-and-hashing)
+- **Spec:** [02.1](../../../plans/01-field-work.md#i-session-and-state), [02.2](../../../plans/01-field-work.md#ii-metadata-and-hashing)
 
 | Action | File | Holds |
 |---|---|---|
@@ -257,9 +257,9 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** capture rows sync; evidence fields can never change on the server.
-- **Built in:** [F05 Captures](../../../backend/feature-guide/S3-capture-upload/F05-captures.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§F.III Synced tables](../../../../plans/ios/03-backend.md#iii-synced-tables).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F05 Captures](../../../../backend/guides/feature-guide/S3-capture-upload/F05-captures.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§F.III Synced tables](../../../plans/03-backend.md#iii-synced-tables).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
