@@ -4,11 +4,11 @@
 
 - Product, market, data model, architecture, data flows, infrastructure, conventions.
 - Feature specs live in five files ([§I](#i-feature-specs)); spec numbers `01`–`19` are stable and
-  used by [ROADMAP.md](../../status/ios-roadmap.md), which also owns the build order.
+  used by [ROADMAP.md](../status/ios-roadmap.md), which also owns the build order.
 - This is the approved target design, not a claim that every feature or dependency is implemented.
   `project.yml` and source files show the current implementation; feature guides show the build steps.
 - **Suggested reading order:** read this overview first, then the feature spec you need, then its
-  matching guide in `docs/feature-guide/`. A *specification* describes intended behavior; a *guide*
+  matching guide in `docs/ios/guides/feature-guide/`. A *specification* describes intended behavior; a *guide*
   walks through implementation steps.
 
 </dd></dl>
@@ -590,7 +590,7 @@ struct SplashScreen: View {
 | Logging | Every action logs with data, successes included: `"Upload failed — {captureId, part: 3/12, status: 503}"` |
 | Errors | Log `String(reflecting:)`; catch broad; **no `print`**; which layer catches: [§E.VI](#vi-error-handling) |
 | Startup | Each step guarded; crash reporting first |
-| SwiftUI body size | Extract subviews when `body` exceeds ~50 lines; see [SwiftUI rules](../../rules/swiftui-rules.md) |
+| SwiftUI body size | Extract subviews when `body` exceeds ~50 lines; see [SwiftUI rules](../rules/swiftui-rules.md) |
 | Views | No business logic; view models orchestrate |
 | Style | Explicit types, `let` by default |
 | Existentials | A protocol used as a type is written `any P` (`any AccessRepository`); `some P` or a generic when one concrete type is fixed at build |
@@ -628,7 +628,7 @@ struct SplashScreen: View {
 
 **Adding a feature**
 
-- Steps and sprint order: [feature-guide/README.md](../../guides/ios/feature-guide/README.md#b-how-every-feature-runs).
+- Steps and sprint order: [feature-guide/README.md](../guides/feature-guide/README.md#b-how-every-feature-runs).
 
 1. Contract: DTOs, sync table columns and endpoint shapes, shared by app and backend.
 2. Domain: sync-ready entities (`UUID` id, `updatedAt`, `deletedAt`, `syncState`), repository protocol, use cases.
@@ -767,7 +767,7 @@ struct SplashScreen: View {
 - **Consequences:**
   - Offline persistence, delete propagation, listener fan-out are ours (tombstones, `pg_notify`).
   - ~1800–2500 lines of TypeScript; a two-device convergence test.
-  - Hosting, migrations, backups operated by us: [site-log-be · AWS and operations](../../release/04-aws-operations.md).
+  - Hosting, migrations, backups operated by us: [site-log-be · AWS and operations](../../backend/release/04-aws-operations.md).
 
 </dd></dl>
 
@@ -1175,7 +1175,7 @@ struct SplashScreen: View {
 
 - **Consequences:**
   - The app links one more Firebase product; push still lives in `PlatformKit/Push/`, wrapped by `PushRemoteDataSourceImpl`.
-  - Backend: [site-log-be B09](../../architecture/backend/00-overview.md#ix-b09--firebase-cloud-messaging-for-push).
+  - Backend: [site-log-be B09](../../backend/architecture/00-overview.md#ix-b09--firebase-cloud-messaging-for-push).
 
 </dd></dl>
 

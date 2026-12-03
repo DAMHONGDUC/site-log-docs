@@ -294,7 +294,7 @@ POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
 - Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days.
 - The cursor is `{ nextRev, baseRev }`: `baseRev` comes from the pull at `0` and goes with every
   later pull. `{ resyncRequired: true }` (access changed, or the purge passed the cursor) wipes synced
-  rows and the cursor, keeps the outbox, and pulls from 0 ([sync fixtures](../../api/sync-fixtures.md)).
+  rows and the cursor, keeps the outbox, and pulls from 0 ([sync fixtures](../../backend/api/sync-fixtures.md)).
 - The client queues mutations in dependency order (`projects → locations → plan_sheets → sessions →
   captures → issues → issue_captures → annotations → checklist_*`); the server applies a batch in one
   transaction with deferred constraints.

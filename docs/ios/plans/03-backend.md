@@ -3,7 +3,7 @@
 <dl><dd>
 
 - What the app calls on the backend, what it sends and gets back, how each call works on the server, and what the app must do with the answer.
-- The backend lives in its own repository: [site-log-be](https://github.com/DAMHONGDUC/site-log-be). Full contract with every field and example: [site-log-be · 01-api](../../api/01-api.md). Server internals, AWS and the backend guides: [site-log-be docs](https://github.com/DAMHONGDUC/site-log-be/blob/main/README.md#c-docs).
+- The backend lives in its own repository: [site-log-be](https://github.com/DAMHONGDUC/site-log-be). Full contract with every field and example: [site-log-be · 01-api](../../backend/api/01-api.md). Server internals, AWS and the backend guides: [site-log-be docs](https://github.com/DAMHONGDUC/site-log-be/blob/main/README.md#c-docs).
 - Client side of uploads, sync and realtime: [02-upload-sync.md](02-upload-sync.md).
 
 </dd></dl>
@@ -38,7 +38,7 @@
 | Staging | `https://api-staging.<domain>` | Debug and TestFlight | `sitelog-dev` |
 | Production | `https://api.<domain>` | App Store | `sitelog-prod` |
 
-- Stack (for reading logs and errors): Node + Fastify + PostgreSQL on AWS (EC2, RDS, S3), Firebase only checks identity ([site-log-be · 00-overview](../../architecture/backend/00-overview.md)).
+- Stack (for reading logs and errors): Node + Fastify + PostgreSQL on AWS (EC2, RDS, S3), Firebase only checks identity ([site-log-be · 00-overview](../../backend/architecture/00-overview.md)).
 - Files live in Amazon S3. The app uploads and downloads them **directly** with presigned URLs; the API never carries bytes.
 
 ```mermaid
@@ -185,7 +185,7 @@ POST /sync/push { "mutations": [ { "table", "id", "op": "upsert" or "delete", "c
 | `plan_sheets` | F11 | |
 | `checklist_templates`, `checklist_template_items`, `checklist_runs`, `checklist_results` | F12 | One live result per `(runId, templateItemId)` |
 
-- Exact field lists: [site-log-be · 01-api §F.III](../../api/01-api.md#iii-synced-tables). DTOs in `DataLayer/Models/Remote/` mirror them one to one.
+- Exact field lists: [site-log-be · 01-api §F.III](../../backend/api/01-api.md#iii-synced-tables). DTOs in `DataLayer/Models/Remote/` mirror them one to one.
 
 </dd></dl>
 
@@ -323,7 +323,7 @@ DELETE /devices/:token                                                   → { "
 | Tombstone retention | 90 days | `SyncConstants.tombstoneRetentionDays` |
 | WS auth timeout · max message | 5 s · 64 KiB | `RealtimeConstants.authTimeout` · `maxMessageBytes` |
 
-- A change to any of these is made in [site-log-be · 01-api §L](../../api/01-api.md#l-shared-constants) first, then on both sides.
+- A change to any of these is made in [site-log-be · 01-api §L](../../backend/api/01-api.md#l-shared-constants) first, then on both sides.
 
 </dd></dl>
 
@@ -331,7 +331,7 @@ DELETE /devices/:token                                                   → { "
 
 <dl><dd>
 
-- Run the backend on the Mac and point a Debug build at it: [site-log-be · local testing with iOS](../../guides/backend/local-testing-with-ios.md).
+- Run the backend on the Mac and point a Debug build at it: [site-log-be · local testing with iOS](../../backend/guides/local-testing-with-ios.md).
 - Debug builds need `NSAllowsLocalNetworking = YES` (and `NSLocalNetworkUsageDescription` for an iPhone) to reach `http://localhost:3000` or `http://<mac>.local:3000`; Release builds never have them.
 
 </dd></dl>
@@ -340,7 +340,7 @@ DELETE /devices/:token                                                   → { "
 
 <dl><dd>
 
-- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](../../architecture/backend/05-team-and-roles.md); calls: [site-log-be · 01-api §M](../../api/01-api.md#m-team).
+- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](../../backend/architecture/05-team-and-roles.md); calls: [site-log-be · 01-api §M](../../backend/api/01-api.md#m-team).
 
 | Client rule | Detail |
 |---|---|
@@ -349,7 +349,7 @@ DELETE /devices/:token                                                   → { "
 | Never trust only the UI | A `403 forbidden` from the API, or a push result `rejected` with `forbidden:<action>`, drops the action, shows "Not allowed for your role" and logs the code |
 | Sign-in only by invite | `403 not_invited` after sign-in → "Ask an Admin to invite you" screen; sign out locally |
 | Invite link | `https://app.<domain>/invite/<token>` opens the app (universal link); `GET /invitations/preview/:token` (no sign-in) fills the join screen; sign in, then `POST /invitations/accept { token }`; on success pull from `0` |
-| Team calls | Admin: invite `POST /invitations`, resend `POST /invitations/:id/resend`, cancel `DELETE /invitations/:id`, change role and / or projects `PATCH /members/:uid`, remove `DELETE /members/:uid`, activity `GET /member-events?before=&limit=` (paged, read live, never cached). Admin, Manager: list `GET /members`, set a project's members `PUT /projects/:id/members`. Bodies and errors: [01-api](../../api/01-api.md) |
+| Team calls | Admin: invite `POST /invitations`, resend `POST /invitations/:id/resend`, cancel `DELETE /invitations/:id`, change role and / or projects `PATCH /members/:uid`, remove `DELETE /members/:uid`, activity `GET /member-events?before=&limit=` (paged, read live, never cached). Admin, Manager: list `GET /members`, set a project's members `PUT /projects/:id/members`. Bodies and errors: [01-api](../../backend/api/01-api.md) |
 | Access changed | `resyncRequired` after a role or project change: wipe synced data, pull from `0`; projects no longer reachable disappear from the switcher |
 | Who made it | Rows carry `createdBy`; names come from `GET /members` (Admins and Managers) or `GET /me` for yourself; others show "Team member" |
 

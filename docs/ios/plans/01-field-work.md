@@ -53,7 +53,7 @@ one-handed.
 
 | In | Out |
 |---|---|
-| CRUD for all three; 3-level tree (`floor → unit → room`); shared with project members by role ([site-log-be · 05-team-and-roles](../../architecture/backend/05-team-and-roles.md)) | Sharing outside the company |
+| CRUD for all three; 3-level tree (`floor → unit → room`); shared with project members by role ([site-log-be · 05-team-and-roles](../../backend/architecture/05-team-and-roles.md)) | Sharing outside the company |
 | Bulk generation from a template; cloning a tree from another project | Excel/CAD import |
 | Closing and reopening sessions | |
 
@@ -341,7 +341,7 @@ enum IssueDefaults {
 
 <dl><dd>
 
-- Module: `Packages/PlatformKit/Sources/PlatformKit/Bluetooth` · mock: a Debug-only peripheral screen on a second iPhone ([F13](../../guides/ios/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md))
+- Module: `Packages/PlatformKit/Sources/PlatformKit/Bluetooth` · mock: a Debug-only peripheral screen on a second iPhone ([F13](../guides/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md))
 
 **Goal:** scan → connect → read a laser distance or moisture meter (Bosch GLM, Leica Disto) → attach
 the reading to a `Capture`.
