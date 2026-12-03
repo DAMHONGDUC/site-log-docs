@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S3](README.md) · 28h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F06](../../../ios/feature-guide/S3-capture-upload/F06-upload.md).
+- iOS twin: [iOS F06](../../../../ios/guides/feature-guide/S3-capture-upload/F06-upload.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** files under 5 MiB reach S3 through a WorkManager-driven upload that survives process death, and get a server-confirmed hash. Large files and resume are F07.
 - **Demo — offline:** airplane mode → captures wait on the Sync tab with a plain reason; nothing is red.
 - **Demo — signed in:** network back → photos upload with a progress notification; `adb shell am kill` mid-way → they still finish after WorkManager restarts the worker; the server's hash matches.
-- **Spec:** [04 Upload engine](../../../../plans/android/02-upload-sync.md#b-upload-engine), [03-backend §G](../../../../plans/android/03-backend.md#g-uploads).
+- **Spec:** [04 Upload engine](../../../plans/02-upload-sync.md#b-upload-engine), [03-backend §G](../../../plans/03-backend.md#g-uploads).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ app/src/main/AndroidManifest.xml                                                
 
 <dl><dd>
 
-- Begin, idempotent `complete`, abort, media URLs: [site-log-be F06](../../../backend/feature-guide/S3-capture-upload/F06-upload.md).
+- Begin, idempotent `complete`, abort, media URLs: [site-log-be F06](../../../../backend/guides/feature-guide/S3-capture-upload/F06-upload.md).
 
 </dd></dl>
 
@@ -140,7 +140,7 @@ app/src/main/AndroidManifest.xml                                                
 
 | Action | File | Holds |
 |---|---|---|
-| <b class="tag-new">New</b> | `uploadkit/UploadStateMachine.kt` | Pure `reduce(state, event)` → new state + effects ([04.4](../../../../plans/android/02-upload-sync.md#iv-state-machine)) |
+| <b class="tag-new">New</b> | `uploadkit/UploadStateMachine.kt` | Pure `reduce(state, event)` → new state + effects ([04.4](../../../plans/02-upload-sync.md#iv-state-machine)) |
 | <b class="tag-new">New</b> | `uploadkit/UploadTransport.kt` | OkHttp: begin/complete through the API client, PUT through a separate client with no auth header; exact `Content-Length` |
 | <b class="tag-new">New</b> | `uploadkit/UploadCoordinator.kt` | Picks jobs by priority, `Semaphore(3)`, runs effects, persists every transition |
 | <b class="tag-new">New</b> | `uploadkit/UploadWorker.kt` | `CoroutineWorker`: `setForeground(ForegroundInfo(…, FOREGROUND_SERVICE_TYPE_DATA_SYNC))`, runs the coordinator until the queue is empty or stopped |

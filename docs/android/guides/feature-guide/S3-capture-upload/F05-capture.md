@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S3](README.md) · 22h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F05](../../../ios/feature-guide/S3-capture-upload/F05-capture.md).
+- iOS twin: [iOS F05](../../../../ios/guides/feature-guide/S3-capture-upload/F05-capture.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** a photo is captured, written, hashed and linked to a location — offline, before any upload exists.
 - **Demo — offline:** airplane mode → project → location → photo with its hash; relaunch shows it.
 - **Demo — signed in:** the capture row (not the bytes) appears on the second device; bytes come with F06.
-- **Spec:** [02 Capture pipeline](../../../../plans/android/01-field-work.md#c-capture-pipeline).
+- **Spec:** [02 Capture pipeline](../../../plans/01-field-work.md#c-capture-pipeline).
 - **Starts from:** F03 (`Capture` entity, `CaptureRepository`) and F04.
 
 | Step | Layer | Hours | Status | What |
@@ -78,7 +78,7 @@ app/…/presentation/capture/camera/, capturereview/                       # 4
 
 <dl><dd>
 
-- Fields per [03-backend §F.III](../../../../plans/android/03-backend.md#iii-synced-tables): `projectId`, `sessionId`, `locationId`, `kind`, `sha256`, `byteSize`, `capturedAt`, `timeConfidence`, `latitude?`, `longitude?`, `horizontalAccuracy?`, `deviceModel`, `durationSeconds?`, `deviceReading?`, `remoteKey?`, `verificationCode?`, `excludedFromReport`, plus `id`, `rev`, `clientUpdatedAt`, `deletedAt`.
+- Fields per [03-backend §F.III](../../../plans/03-backend.md#iii-synced-tables): `projectId`, `sessionId`, `locationId`, `kind`, `sha256`, `byteSize`, `capturedAt`, `timeConfidence`, `latitude?`, `longitude?`, `horizontalAccuracy?`, `deviceModel`, `durationSeconds?`, `deviceReading?`, `remoteKey?`, `verificationCode?`, `excludedFromReport`, plus `id`, `rev`, `clientUpdatedAt`, `deletedAt`.
 - The mapper converts the domain names: `trustedTime` → `timeConfidence`, `durationMs` → `durationSeconds`, `isExcludedFromReport` → `excludedFromReport`.
 - Extensions from Android: `.jpg`, `.mp4`, `.m4a`.
 
@@ -161,7 +161,7 @@ sequenceDiagram
 2. Check free space (`StatFs(filesDir).availableBytes`) before video.
 3. Interruption: on `ON_STOP` while recording, `recording.stop()` → finalize → hash → save.
 4. Rotation: `OrientationEventListener` sets `targetRotation` on `ImageCapture` and `VideoCapture`.
-5. Pre-record buffer ([02.3](../../../../plans/android/01-field-work.md#iii-pre-record-buffer)) is off by default: build it last in this step, after photo and video work.
+5. Pre-record buffer ([02.3](../../../plans/01-field-work.md#iii-pre-record-buffer)) is off by default: build it last in this step, after photo and video work.
 
 </dd></dl>
 
@@ -171,7 +171,7 @@ sequenceDiagram
 
 <dl><dd>
 
-- `captures` table: [site-log-be F05](../../../backend/feature-guide/S3-capture-upload/F05-captures.md).
+- `captures` table: [site-log-be F05](../../../../backend/guides/feature-guide/S3-capture-upload/F05-captures.md).
 
 </dd></dl>
 
