@@ -1,8 +1,14 @@
 # Sync contract fixtures
 
+<dl><dd>
+
 Each app writes its own sync engine (Swift, Kotlin); both must pass these cases, fed through a fake HTTP transport.
 
+</dd></dl>
+
 ## Cases
+
+<dl><dd>
 
 | File | Rule it pins |
 |---|---|
@@ -13,7 +19,11 @@ Each app writes its own sync engine (Swift, Kotlin); both must pass these cases,
 | [05-push-results](sync-fixtures/05-push-results.json) | `applied` leaves the outbox; `superseded` adopts `serverRow`; `rejected` leaves and logs `reason` |
 | [06-token-refresh-once](sync-fixtures/06-token-refresh-once.json) | `401` refreshes the token once and retries |
 
+</dd></dl>
+
 ## Case shape
+
+<dl><dd>
 
 | Key | Holds |
 |---|---|
@@ -23,7 +33,11 @@ Each app writes its own sync engine (Swift, Kotlin); both must pass these cases,
 | `exchange[]` | Each request the engine must send, and the response the fake returns |
 | `expect` | Cursor, local ids, outbox and log lines after the run; `nextRequest` = the next pull it would send |
 
+</dd></dl>
+
 ## Running them
+
+<dl><dd>
 
 ```mermaid
 flowchart LR
@@ -35,8 +49,10 @@ flowchart LR
 
 | App | Where the runner lives | Plan |
 |---|---|---|
-| iOS | `DataLayer` tests, Swift Testing | [F04 sync engine](../guides/ios/feature-guide/S2-sync-engine/F04-sync-engine.md) |
-| Android | `data` unit tests, JUnit | [F04 sync engine](../guides/android/feature-guide/S2-sync-engine/F04-sync-engine.md) |
+| iOS | `DataLayer` tests, Swift Testing | [F04 sync engine](../../ios/guides/feature-guide/S2-sync-engine/F04-sync-engine.md) |
+| Android | `data` unit tests, JUnit | [F04 sync engine](../../android/guides/feature-guide/S2-sync-engine/F04-sync-engine.md) |
 
 - The fixtures are the source; copy them into each app's test resources at build time, never edit the copy.
 - A contract change edits [01-api](01-api.md) and the fixtures in the same commit.
+
+</dd></dl>
