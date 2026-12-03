@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 3h · the server tables for projects, locations and sessions, ready for F04 sync.
-- iOS side: [F03 Projects](../../../ios/feature-guide/S1-auth-projects/F03-projects.md). Contract: [01-api §F.III](../../../../api/01-api.md#iii-synced-tables). Rules: [02-database §E](../../../../architecture/backend/02-database.md#e-rules).
+- iOS side: [F03 Projects](../../../../ios/guides/feature-guide/S1-auth-projects/F03-projects.md). Contract: [01-api §F.III](../../../api/01-api.md#iii-synced-tables). Rules: [02-database §E](../../../architecture/02-database.md#e-rules).
 
 </dd></dl>
 
@@ -86,7 +86,7 @@ erDiagram
 <details open>
 <summary><b>Hint 1 · Idea</b></summary>
 
-- Each table: the five sync columns, its business columns ([01-api §F.III](../../../../api/01-api.md#iii-synced-tables) in `snake_case`), `unique (uid, id)`, foreign keys with `uid`, index `(uid, rev)`.
+- Each table: the five sync columns, its business columns ([01-api §F.III](../../../api/01-api.md#iii-synced-tables) in `snake_case`), `unique (uid, id)`, foreign keys with `uid`, index `(uid, rev)`.
 
 </details>
 
