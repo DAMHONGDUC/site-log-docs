@@ -6,8 +6,8 @@
 <title>SiteLog Foundations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="tokens.js"></script>
-<link rel="stylesheet" href="base.css">
+<script src="../shared/tokens.js"></script>
+<link rel="stylesheet" href="../shared/base.css">
 <style>
 body { --sans: 'IBM Plex Sans', system-ui, sans-serif; }
 .icon-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; }
@@ -37,7 +37,7 @@ body { --sans: 'IBM Plex Sans', system-ui, sans-serif; }
   <p>App icon, text styles, colour tokens and spacing shared by iOS (page 2) and Android (page 3). Every value is generated from <code>tokens.js</code>; <code>DSColor</code> and <code>DSTextStyle</code> mirror it in Swift and Kotlin. In Figma, turn the colour table into variables (one collection, light values; the dark column is the reference for code) and the type rows into text styles.</p>
 </header>
 <main id="app"></main>
-<script src="kit.js"></script>
+<script src="../shared/kit.js"></script>
 <script>
 const W = 1024;
 const svg = (inner, size, o = {}) => `<svg viewBox="${o.viewBox || `0 0 ${W} ${W}`}" width="${size}" height="${size}" style="display:block;${o.radius != null ? `border-radius:${o.radius};` : ''}${o.style || ''}">${MARK_DEFS}${inner}</svg>`;

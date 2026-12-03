@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script>window.TYPE_ALIAS = { title: '.tab-large .big h1', heading: '.sec-h > b, .tab-small .ti, .h3', body: '.body, .li .t', caption: '.meta, .li .s, .fn', code: '.code', figure: '.figure' };</script>
-<script src="tokens.js"></script>
-<link rel="stylesheet" href="base.css">
+<script src="../shared/tokens.js"></script>
+<link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="android.css">
 </head>
 <body class="p-android">
@@ -19,7 +19,7 @@
   <p>Android compact · 412×917 dp, edge-to-edge with gesture navigation. The same screens and words as iOS, built from Material 3 parts themed by <code>SiteLogTheme</code>: top app bars with a back arrow, a navigation bar with a pill indicator, full-pill buttons, outlined text fields, tabs, segmented buttons, filter chips, bottom sheets with a drag handle, dialogs and snackbars. The capture button becomes the hi-vis FAB of a bottom app bar. Inter and JetBrains Mono ship in the app; Lucide stands in for Material Symbols. Colours and text styles: page 1.</p>
 </header>
 <main id="app"></main>
-<script src="kit.js"></script>
+<script src="../shared/kit.js"></script>
 <script>
 /* ---------- Android helpers ---------- */
 const sb = (o = {}) => `<div class="sb"><span>${o.time || '9:41'}</span><span class="cam"></span><span class="r">${o.noWifi ? '' : wifi('currentColor')}${signal('currentColor')}${battery('currentColor')}</span></div>`;

@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script>window.TYPE_ALIAS = { title: '.lt h1', heading: '.sec-h > b, .h3', bodyStrong: '.nav .ti', body: '.body, .row .t', caption: '.meta, .row .s, .fn, .field > span', code: '.code', figure: '.figure' };</script>
-<script src="tokens.js"></script>
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="ios.css">
+<script src="../shared/tokens.js"></script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../ios/ios.css">
 </head>
 <body class="p-ios">
 <header class="page-head">
@@ -19,8 +19,8 @@
   <p>How a person moves through the app, drawn with the iOS screens (Android follows the same flows with its own controls). In each row the ringed control is the one to tap; the arrow and its label lead to the screen it opens. Every screen here is the same one as on page 2, scaled to 50%.</p>
 </header>
 <main id="app"></main>
-<script src="kit.js"></script>
-<script src="ios-screens.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../ios/ios-screens.js"></script>
 <script>
 const FLOWS = [
   { name: 'Switch project', steps: [{ id: 'P1', hot: '.ws', label: 'Tap the project' }, { id: 'W1', hot: 'Harbor View Villas', label: 'Pick a project' }, { id: 'P1' }] },
