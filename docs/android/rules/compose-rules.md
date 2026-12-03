@@ -4,7 +4,7 @@
 
 > **Small composables, state hoisted, logic in the view model, styles from the design system, text from resources, meaningful names.**
 
-- Android twin of [SwiftUI rules](swiftui-rules.md).
+- Android twin of [SwiftUI rules](../../ios/rules/swiftui-rules.md).
 
 </dd></dl>
 
