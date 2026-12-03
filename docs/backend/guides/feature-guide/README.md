@@ -2,8 +2,8 @@
 
 <dl><dd>
 
-- Step-by-step build of the backend, one folder per sprint, one guide per feature. Same sprints and feature numbers as the [iOS guides](../../ios/feature-guide/): a feature's app and backend work go in the same sprint.
-- Specs: [feature-docs](../../../architecture/backend/00-overview.md). The contract the app uses: [01-api](../../../api/01-api.md).
+- Step-by-step build of the backend, one folder per sprint, one guide per feature. Same sprints and feature numbers as the [iOS guides](../../../ios/guides/feature-guide/): a feature's app and backend work go in the same sprint.
+- Specs: [architecture](../../architecture/00-overview.md). The contract the app uses: [01-api](../../api/01-api.md).
 - Run the backend next to the app: [local testing with iOS](../local-testing-with-ios.md).
 
 </dd></dl>
@@ -76,7 +76,7 @@ flowchart LR
 
 | Step | Builds | Done when |
 |---|---|---|
-| 1 Contract | Read the feature's rows in [01-api](../../../api/01-api.md) | You can say what the app sends and gets back |
+| 1 Contract | Read the feature's rows in [01-api](../../api/01-api.md) | You can say what the app sends and gets back |
 | 2 Migration | One numbered `.sql` file | `npm run migrate` runs it on your database |
 | 3 Registry or route | A table entry in `src/modules/sync/tables.ts`, or a route file | `npm run typecheck` is clean |
 | 4 Run locally | `npm run dev`, curl, then the app on the simulator | The app's signed-in path works against your Mac |
@@ -101,7 +101,7 @@ flowchart LR
 
 <dl><dd>
 
-1. **Contract first:** the app and the backend agree on [01-api](../../../api/01-api.md) before either is coded; change the doc first.
+1. **Contract first:** the app and the backend agree on [01-api](../../api/01-api.md) before either is coded; change the doc first.
 2. **Tests after the feature works** end to end, never while a step is half built.
 3. **Never `400` or `404` for a temporary problem:** the app aborts an upload on them.
 4. **Every user query filters `uid`.** Every new table joins the account deletion (`syncTables` or `serverTables`).
