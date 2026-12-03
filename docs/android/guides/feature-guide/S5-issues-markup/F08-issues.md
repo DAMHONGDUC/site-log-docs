@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S5](README.md) · 24h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F08](../../../ios/feature-guide/S5-issues-markup/F08-issues.md).
+- iOS twin: [iOS F08](../../../../ios/guides/feature-guide/S5-issues-markup/F08-issues.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.
 - **Demo — offline:** issue logged by voice → re-checked next session → closed; the pair shows on the issue.
 - **Demo — signed in:** the issue and its pair appear on the second device.
-- **Spec:** [03](../../../../plans/android/01-field-work.md#d-issues-and-before-after-pairing), [12.3](../../../../plans/android/01-field-work.md#iii-dictation-and-voice-notes).
+- **Spec:** [03](../../../plans/01-field-work.md#d-issues-and-before-after-pairing), [12.3](../../../plans/01-field-work.md#iii-dictation-and-voice-notes).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 <dl><dd>
 
-- `issues` (with pin columns `planSheetId`, `pinX`, `pinY`), `issue_captures` (insert-only), `phrases` (same text merges) per [03-backend §F.III](../../../../plans/android/03-backend.md#iii-synced-tables).
+- `issues` (with pin columns `planSheetId`, `pinX`, `pinY`), `issue_captures` (insert-only), `phrases` (same text merges) per [03-backend §F.III](../../../plans/03-backend.md#iii-synced-tables).
 
 </dd></dl>
 
@@ -135,7 +135,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 <dl><dd>
 
-- [site-log-be F08](../../../backend/feature-guide/S5-issues-markup/F08-issues.md).
+- [site-log-be F08](../../../../backend/guides/feature-guide/S5-issues-markup/F08-issues.md).
 
 </dd></dl>
 

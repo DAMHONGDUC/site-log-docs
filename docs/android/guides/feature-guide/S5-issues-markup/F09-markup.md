@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S5](README.md) · 21h · skeleton guide — full code is added when this feature starts.
-- iOS twin: [iOS F09](../../../ios/feature-guide/S5-issues-markup/F09-markup.md).
+- iOS twin: [iOS F09](../../../../ios/guides/feature-guide/S5-issues-markup/F09-markup.md).
 
 </dd></dl>
 
@@ -32,7 +32,7 @@
 - **Goal:** markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.
 - **Demo — offline:** mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence.
 - **Demo — signed in:** markup made on an iPhone renders the same on Android (and back); the stamp uses the server clock offset.
-- **Spec:** [12](../../../../plans/android/01-field-work.md#g-annotation-and-verifiable-stamps).
+- **Spec:** [12](../../../plans/01-field-work.md#g-annotation-and-verifiable-stamps).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 <dl><dd>
 
-- `AnnotationShape` as a `@Serializable sealed interface` with `@SerialName` discriminators matching the iOS `Codable` output ([12.1](../../../../plans/android/01-field-work.md#i-annotation-layer)).
+- `AnnotationShape` as a `@Serializable sealed interface` with `@SerialName` discriminators matching the iOS `Codable` output ([12.1](../../../plans/01-field-work.md#i-annotation-layer)).
 - `ComputeTimeConfidenceUseCase` is pure: offset age, size, clock jump, boot count → `TimeConfidence`.
 
 </dd></dl>
@@ -128,7 +128,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 <dl><dd>
 
-- [site-log-be F09](../../../backend/feature-guide/S5-issues-markup/F09-annotations.md).
+- [site-log-be F09](../../../../backend/guides/feature-guide/S5-issues-markup/F09-annotations.md).
 
 </dd></dl>
 
