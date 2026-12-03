@@ -82,16 +82,26 @@ const removed = [];
 if (args.clear) for (const n of [...page.children]) { if (!n.name.startsWith('figx-')) { removed.push(n.name); n.remove(); } }
 const carriers = srcPage.children.filter(n => n.name.startsWith(prefix)).sort((a, b) => a.name < b.name ? -1 : 1);
 const todo = carriers.slice(0, args.max || 2);
+// args.wrap: build every group inside one page frame of that name, so Figma shows one canvas label, not one per group.
+let host = page;
+if (args.wrap) {
+  host = page.children.find(n => n.type === 'FRAME' && n.name === args.wrap);
+  if (!host) { host = figma.createFrame(); host.name = args.wrap; host.fills = []; host.clipsContent = false; page.appendChild(host); host.x = 0; host.y = 0; }
+}
 const done = [];
 for (const c of todo) {
   const tn = c.type === 'TEXT' ? c : c.findOne(n => n.type === 'TEXT');
   const data = JSON.parse(D(tn.characters));
   const root = data.d[0];
-  await build(root, page, data.s);
-  const top = page.children[page.children.length - 1];
+  await build(root, host, data.s);
+  const top = host.children[host.children.length - 1];
   if (top.name === 'page-head') top.name = 'Page header';
   done.push(c.name + ' -> ' + top.id + ' ' + top.name);
   c.remove();
+}
+if (host !== page && host.children.length) {
+  const r = Math.max(...host.children.map(n => n.x + n.width)), b = Math.max(...host.children.map(n => n.y + n.height));
+  host.resize(Math.max(r, 1), Math.max(b, 1));
 }
 if (args.bg) page.backgrounds = [solid(args.bg)];
 return { done, removed: removed.length, remaining: carriers.length - todo.length, made, errors: errors.slice(0, 10) };

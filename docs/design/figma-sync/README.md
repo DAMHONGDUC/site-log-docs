@@ -2,8 +2,8 @@
 
 <dl><dd>
 
-- Log of moving the HTML design pages ([../html/](../html)) into Figma as editable layers, and the tools that do it.
-- Last run: 2026-11-21. Stopped again by the Figma MCP limit (Starter plan, View seat: 20 calls a month) after 3 calls; the first stop was on 2026-11-17. Figma does not say when the count resets: try again in December, or upgrade to a Full seat.
+- Log of moving the HTML design pages ([design pages](..)) into Figma as editable layers, and the tools that do it.
+- Last run: 2026-12-03 (2 calls: session, wrap pages 01–03 in one page frame each). Before: 2026-11-21. Stopped again by the Figma MCP limit (Starter plan, View seat: 20 calls a month) after 3 calls; the first stop was on 2026-11-17. Figma does not say when the count resets: try again in December, or upgrade to a Full seat.
 
 </dd></dl>
 
@@ -35,7 +35,7 @@
 
 - Already uploaded and waiting on page 01 (small 8 × 8 frames, safe to leave): the builder `figx-builder` (`58:2`) and the carriers `figx-c-f1b-001…015` (page 02) and `figx-c-f1c-001…015` (page 03), exported from commit `07512af`. If the HTML changes before the next run, delete these carriers and export again.
 - Removed from the old Page 1 (approved): the old `mockups/index.html` import and a stray text node.
-- Each group is one top-level frame named after its heading; each screen is a frame named by its id and title (e.g. `A1 Face ID lock`) with a `phone` frame inside.
+- Each group is a frame named after its heading, inside one page frame (`args.wrap`, e.g. `01 Foundations`) so the canvas shows one label; pages 01–03 were wrapped by hand on 2026-12-03 (frames `77:2`, `77:3`, `77:4`); each screen is a frame named by its id and title (e.g. `A1 Face ID lock`) with a `phone` frame inside.
 
 </dd></dl>
 
@@ -75,7 +75,7 @@ flowchart LR
 | [figx.js](figx.js) | In the browser: turns `::before` / `::after` into real spans, inlines `<img src=*.svg>`, serialises each chunk (boxes, fills, borders, radii, shadows, blur, text runs with font and line height, SVG icons) and posts it to the server as a carrier SVG |
 | [server.mjs](server.mjs) | Local endpoint on port 8766 that writes each posted carrier to a folder |
 | [up.sh](up.sh) | Uploads carriers, in name order, to the upload URLs from `upload_assets`; each becomes a frame named `figx-c-…` on the target page |
-| [builder.js](builder.js) | Runs inside Figma: reads the carriers (`args.src` page, `args.prefix` name), builds the layers on `args.page` at the HTML positions, deletes the carriers; `args.clear` first removes the page's old frames. Stored in the file as the carrier `figx-builder` (`54:4`) so each `use_figma` call stays small |
+| [builder.js](builder.js) | Runs inside Figma: reads the carriers (`args.src` page, `args.prefix` name), builds the layers on `args.page` at the HTML positions, deletes the carriers; `args.clear` first removes the page's old frames; `args.wrap` puts every group in one page frame of that name. Stored in the file as the carrier `figx-builder` (`54:4`) so each `use_figma` call stays small |
 
 - Why carriers: the Figma MCP here has no HTML import tool and the plugin sandbox has no `fetch`; uploads are the only way to move large data into the file.
 - Fonts in Figma: IBM Plex Sans / Mono (iOS pages), Inter / JetBrains Mono (Android); all available in the file.
@@ -90,11 +90,11 @@ flowchart LR
 1. Start the design server and the export server (the `out` folder is git-ignored):
 
 ```bash
-python3 -m http.server 8765 --directory docs/plans/design
+python3 -m http.server 8765 --directory docs/design
 ```
 
 ```bash
-node docs/plans/design/figma-sync/server.mjs "$PWD/docs/plans/design/figma-sync/out"
+node docs/design/figma-sync/server.mjs "$PWD/docs/design/figma-sync/out"
 ```
 
 2. In the browser, open the page at 1600 px wide, load `/figma-sync/figx.js`, then export (page 01 first runs `__FIGX.inlineImgs()`):
@@ -106,7 +106,7 @@ node docs/plans/design/figma-sync/server.mjs "$PWD/docs/plans/design/figma-sync/
 
 3. `upload_assets` with `count` = number of chunks and the target `currentPageId`, then `OUT=out ./up.sh <page-id> figx-c-<prefix> <uuid…>`.
 4. One `use_figma` per page with the wrapper below (`args.max` = chunks to build in that call; 7–8 groups fit).
-5. In file 2, upload `builder.js` once as its own carrier first (any name, e.g. `figx-builder`) and use that node id in the wrapper.
+5. In each file, upload `builder.js` again (the stored `figx-builder` predates `args.wrap`), or in file 2 once as its own carrier first (any name, e.g. `figx-builder`) and use that node id in the wrapper.
 
 <details>
 <summary>use_figma wrapper</summary>
@@ -116,7 +116,7 @@ const D = (b64) => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuv
 const B = await figma.getNodeByIdAsync('54:4'); // builder carrier
 const src = D(B.findOne(n => n.type === 'TEXT').characters);
 const AF = Object.getPrototypeOf(async function () {}).constructor;
-return await new AF('figma', 'D', 'args', src)(figma, D, { page: '<page id>', max: 7, bg: 'E6E7EA' });
+return await new AF('figma', 'D', 'args', src)(figma, D, { page: '<page id>', max: 7, bg: 'E6E7EA', wrap: '<page name>' });
 ```
 
 - To build the carrier for `builder.js`: base64 the file into `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><text x="0" y="6" font-size="6">BASE64</text></svg>`.
