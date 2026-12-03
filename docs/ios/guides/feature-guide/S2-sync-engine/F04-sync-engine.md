@@ -32,7 +32,7 @@
 - **Goal:** one engine that moves every synced table between devices; projects, sessions and locations (F03) go first.
 - **Demo — offline:** edits queue in an outbox; the Sync tab says how many are waiting; relaunch keeps them.
 - **Demo — signed in:** two devices on one account converge within one interval; deletes propagate; an exported session never reopens.
-- **Spec:** [08.2 Protocol](../../../../plans/ios/02-upload-sync.md#ii-protocol-1), [08.3 Client engine](../../../../plans/ios/02-upload-sync.md#iii-client-engine), [03-backend §F](../../../../plans/ios/03-backend.md#f-sync)
+- **Spec:** [08.2 Protocol](../../../plans/02-upload-sync.md#ii-protocol-1), [08.3 Client engine](../../../plans/02-upload-sync.md#iii-client-engine), [03-backend §F](../../../plans/03-backend.md#f-sync)
 - **Starts from:** F02 (ID token, `HTTPClient`) and F03 (first syncable tables).
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). The engine is built against an in-memory server in step 3, so most of the logic is done before the backend exists.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -250,15 +250,15 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** delta sync with per-user revisions; the server decides last write wins in SQL.
-- **Built in:** [F04 Sync](../../../backend/feature-guide/S2-sync-engine/F04-sync.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§F Sync](../../../../plans/ios/03-backend.md#f-sync).
-- **Run it locally:** [local testing with iOS](../../../backend/local-testing-with-ios.md).
+- **Built in:** [F04 Sync](../../../../backend/guides/feature-guide/S2-sync-engine/F04-sync.md) — same sprint, separate repository; nothing to write in this repo.
+- **API this feature uses:** [§F Sync](../../../plans/03-backend.md#f-sync).
+- **Run it locally:** [local testing with iOS](../../../../backend/guides/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
 | `POST /sync/pull` | `SyncEngineImpl` pulls from the stored cursor until `hasMore` is false | A project from device A appears on B |
 | `POST /sync/push` | Batches of ≤ 200 full rows, parents first; adopts `serverRow` on `superseded` | An older offline edit loses and shows the server's value |
-| `resyncRequired` | Full resync from `0` | Access changed or purge past the cursor (fixtures in [sync-fixtures](../../../../api/sync-fixtures.md)) |
+| `resyncRequired` | Full resync from `0` | Access changed or purge past the cursor (fixtures in [sync-fixtures](../../../../backend/api/sync-fixtures.md)) |
 
 ```mermaid
 sequenceDiagram
@@ -325,11 +325,11 @@ flowchart LR
 
 **6. Backend**
 
-- In site-log-be: `test/sync.test.ts` ([its tests](../../../backend/feature-guide/S2-sync-engine/F04-sync.md#f-tests))
+- In site-log-be: `test/sync.test.ts` ([its tests](../../../../backend/guides/feature-guide/S2-sync-engine/F04-sync.md#f-tests))
 
 **7. Sync**
 
-- Every case in [sync fixtures](../../../../api/sync-fixtures.md) passes through a fake transport
+- Every case in [sync fixtures](../../../../backend/api/sync-fixtures.md) passes through a fake transport
 - Resync from 0 reproduces the store
 - Token expiry mid-sync loses nothing
 - Convergence test in CI
