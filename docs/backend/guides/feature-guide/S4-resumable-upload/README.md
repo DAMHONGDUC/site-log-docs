@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 4 · 2 weeks · backend 6h of the sprint's 47h · [all sprints](../README.md) · iOS side: [S4 iOS](../../../ios/feature-guide/S4-resumable-upload/README.md)
+- Sprint 4 · 2 weeks · backend 6h of the sprint's 47h · [all sprints](../README.md) · iOS side: [S4 iOS](../../../../ios/guides/feature-guide/S4-resumable-upload/README.md)
 
 </dd></dl>
 
