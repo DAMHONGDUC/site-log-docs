@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S9](README.md) · 6h · a production environment for real users: nightly purge, alarms, uptime check, approved releases, a tested restore.
-- iOS side: [F18 UI finish and App Store](../../../ios/feature-guide/S9-release/F18-ui-finish.md). Operations: [04-aws-operations](../../../../release/04-aws-operations.md).
+- iOS side: [F18 UI finish and App Store](../../../../ios/guides/feature-guide/S9-release/F18-ui-finish.md). Operations: [04-aws-operations](../../../release/04-aws-operations.md).
 
 </dd></dl>
 
