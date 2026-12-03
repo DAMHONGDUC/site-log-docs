@@ -73,7 +73,7 @@ const MORE_SESSIONS = [['Tue 12 Aug', '112 photos · 14 issues · Hanh', true], 
 const UNITS_WITH_ISSUES = [['Level 7', [['Unit 7A', '3 of 4 rooms checked', 'crit', '2 critical'], ['Unit 7D', '4 of 6 rooms checked', 'major', '1 major']]], ['Level 8', [['Unit 8A', '0 of 4 rooms checked', 'major', '1 major'], ['Unit 8C', '2 of 6 rooms checked', 'minor', '3 minor']]]];
 const MORE_PLANS = [['Level 7 architectural', 'PDF · 7 pins'], ['Level 8 architectural', 'PDF · 3 pins'], ['Level 9 architectural', 'Photo of printed sheet · no pins'], ['Level 7 electrical', 'PDF, sheet 2 of 6 · 1 pin'], ['Level 8 electrical', 'PDF, sheet 3 of 6 · no pins'], ['Level 7 plumbing', 'PDF · 2 pins'], ['Level 8 plumbing', 'PDF · no pins'], ['Roof plan', 'PDF · 1 pin']];
 
-/* Team and roles (one company, four roles): site-log-be docs/feature-docs/05-team-and-roles.md */
+/* Team and roles (one company, four roles): site-log-docs docs/backend/architecture/05-team-and-roles.md */
 const ROLES = [
   ['admin', 'Admin', 'Members, roles and everything else'],
   ['manager', 'Manager', 'Runs projects: rooms, plans, closes issues, signs reports'],

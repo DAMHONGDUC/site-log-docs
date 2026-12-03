@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Screen inventory and Figma file structure for the whole app, derived from `docs/feature-docs/`.
+- Screen inventory and Figma file structure for the whole app, derived from the app specs (`docs/ios/plans/`, `docs/android/plans/`).
 - Tokens in code: `Packages/DesignSystem` (`DSColor`, `DSSpacing`, `DSTextStyle`).
 
 </dd></dl>
@@ -24,10 +24,10 @@
 
 <dl><dd>
 
-- One-handed, thumb-reach: primary actions (camera, save) in the lower half — [01](../ios/01-field-work.md#b-projects-sessions-locations).
+- One-handed, thumb-reach: primary actions (camera, save) in the lower half — [01](../ios/plans/01-field-work.md#b-projects-sessions-locations).
 - Readable outdoors and with gloves: min 44pt targets, 17pt body, high-contrast dark and light.
-- Offline is normal: no blocking spinners; "waiting" is never red — [09](../ios/05-platform.md#i-upload-status-screen).
-- Camera is the home: sheets return to the camera, not to lists — [03](../ios/01-field-work.md#i-flows).
+- Offline is normal: no blocking spinners; "waiting" is never red — [09](../ios/plans/05-platform.md#i-upload-status-screen).
+- Camera is the home: sheets return to the camera, not to lists — [03](../ios/plans/01-field-work.md#i-flows).
 - Severity colour is the only strong colour: Critical red, Major amber, Minor blue.
 
 </dd></dl>
@@ -102,18 +102,18 @@
   tabs, Issues and the plan's Show on plan sheet alike.
 - **Team and roles (F19):** one company, four roles (Admin · Manager · Inspector · Viewer). Admins manage members from
   You → Team; Managers add Inspectors and Viewers to a project (Home ⋯ → Members); a Viewer sees a read-only Home and
-  issue with a "View only" note instead of action buttons. Rules: site-log-be `docs/feature-docs/05-team-and-roles.md`.
+  issue with a "View only" note instead of action buttons. Rules: [05-team-and-roles](../backend/architecture/05-team-and-roles.md).
 - **Issue assignee:** lists show only the assignee's avatar (20), right of the due date under the severity, right-aligned
   (alone on that line when there is no date); the
   issue detail shows avatar + name in "Assigned to". A member's avatar is their photo or initials; a typed-in
   subcontractor gets initials on a neutral colour.
 - Every primary action is a capsule at the bottom over a soft scroll-edge fade, or a floating glass toolbar around the hi-vis capture button; sheets carry their own actions.
 - **Tokens:** `COLOR_TOKENS` (17 colours, light + dark) and `TYPE_TOKENS` (8 text styles on 4 sizes, 28 / 20 / 17 / 13, and 2 weights, 400 / 600,
-  with SwiftUI and Compose mapping) in [html/tokens.js](html/tokens.js) are the single source; `DesignSystem` (iOS) and
+  with SwiftUI and Compose mapping) in [shared/tokens.js](shared/tokens.js) are the single source; `DesignSystem` (iOS) and
   `:designsystem` (Android) mirror them.
-- **HTML pages** (one per Figma page, see §C): [1-foundations](html/1-foundations.html),
-  [2-ios](html/2-ios.html) (79 screens), [3-android](html/3-android.html) (the same 79 in Material 3),
-  [4-flows](html/4-flows.html) (46 flows), [5-system-design](html/5-system-design.html) (28 components).
+- **HTML pages** (one per Figma page, see §C): [1-foundations](foundation/1-foundations.html),
+  [2-ios](ios/2-ios.html) (79 screens), [3-android](android/3-android.html) (the same 79 in Material 3),
+  [4-flows](flows/4-flows.html) (46 flows), [5-system-design](system-design/5-system-design.html) (28 components).
 
 </dd></dl>
 
@@ -123,17 +123,17 @@
 
 - File: [Site Log iOS Design](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) (free plan: 3 pages, 1 variable mode — pages 04 Flows and 05 System design
   need a paid plan or a second file).
-- Every page is built as HTML first, in [html/](html), then rebuilt in Figma as editable layers by the scripts in [figma-sync/](figma-sync/README.md).
+- Every page is built as HTML first, in [html/](./), then rebuilt in Figma as editable layers by the scripts in [figma-sync/](figma-sync/README.md).
 
 | Page | HTML | Contents |
 |---|---|---|
-| 01 Foundations | [1-foundations.html](html/1-foundations.html) | App icon (iOS masters, Android adaptive layers and masks, Google Play), text styles for both platforms, colour tokens light + dark, spacing scale and layout constants |
-| 02 iOS | [2-ios.html](html/2-ios.html) | 79 screens in 13 groups (§D, the last is 6 states), iPhone 16 (393×852), plus 3 dark screens |
-| 03 Android | [3-android.html](html/3-android.html) | The same 79 screens in Material 3, Android compact (412×917 dp), plus 3 dark screens |
-| 04 Flows | [4-flows.html](html/4-flows.html) | 46 flows drawn with the iOS screens, every screen in at least one: ringed control → arrow with the action → next screen |
-| 05 System design | [5-system-design.html](html/5-system-design.html) | 28 shared components (push notification, plan pin, checklist answer, camera controls, toast, passcode and thumbnail included), each with purpose, `DS…` name, properties (enum-like: `type` · `size` · `state` · slots, each with cases and a default), spec (pt / dp) and one variant row per `property.case`, iOS and Android side by side, drawn by the same CSS as the screens |
+| 01 Foundations | [1-foundations.html](foundation/1-foundations.html) | App icon (iOS masters, Android adaptive layers and masks, Google Play), text styles for both platforms, colour tokens light + dark, spacing scale and layout constants |
+| 02 iOS | [2-ios.html](ios/2-ios.html) | 79 screens in 13 groups (§D, the last is 6 states), iPhone 16 (393×852), plus 3 dark screens |
+| 03 Android | [3-android.html](android/3-android.html) | The same 79 screens in Material 3, Android compact (412×917 dp), plus 3 dark screens |
+| 04 Flows | [4-flows.html](flows/4-flows.html) | 46 flows drawn with the iOS screens, every screen in at least one: ringed control → arrow with the action → next screen |
+| 05 System design | [5-system-design.html](system-design/5-system-design.html) | 28 shared components (push notification, plan pin, checklist answer, camera controls, toast, passcode and thumbnail included), each with purpose, `DS…` name, properties (enum-like: `type` · `size` · `state` · slots, each with cases and a default), spec (pt / dp) and one variant row per `property.case`, iOS and Android side by side, drawn by the same CSS as the screens |
 
-- Preview locally: `python3 -m http.server 8765 --directory docs/plans/design` (from this repo), then open `http://localhost:8765/html/1-foundations.html`.
+- Preview locally: `python3 -m http.server 8765 --directory docs/design` (from this repo), then open `http://localhost:8765/foundation/1-foundations.html`.
 - Import: [figma-sync](figma-sync/README.md) serialises each page from the local server (the pages load `tokens.js`, `kit.js` and the CSS beside them) and rebuilds it through the Figma MCP.
 - Stand-ins in Figma: IBM Plex Sans / Mono for SF Pro / SF Mono (iOS), Inter / JetBrains Mono as shipped (Android),
   Lucide for SF Symbols and Material Symbols.
@@ -190,7 +190,7 @@
 
 <dl><dd>
 
-- Design runs ahead of the features in [ROADMAP](../../status/ios-roadmap.md).
+- Design runs ahead of the features in [ROADMAP](../ios/status/ios-roadmap.md).
 - UI skeleton (~30% of Figma, every screen on fake data) — done 2026-10-08.
 - Each feature (F01–F15) wires its skeleton screens to view models; the finish to Figma, dark mode pass and
   empty/error/offline states are F16, last.
