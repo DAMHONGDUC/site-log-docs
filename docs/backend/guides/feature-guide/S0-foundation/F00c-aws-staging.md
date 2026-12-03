@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S0](README.md) · 4h (a first AWS setup often takes longer) · the API runs on AWS at `https://api-staging.<domain>`, deployed by every merge to `main`.
-- Before: [F00b API skeleton](F00b-api-skeleton.md). Resources explained: [04-aws-operations](../../../../release/04-aws-operations.md).
+- Before: [F00b API skeleton](F00b-api-skeleton.md). Resources explained: [04-aws-operations](../../../release/04-aws-operations.md).
 
 </dd></dl>
 
@@ -252,7 +252,7 @@ new EnvStack(app, 'SiteLog-Staging', { env, envName: 'staging', settings: stagin
 
 <b>Think</b>
 
-- Why `BLOCK_ALL` public access when the app must read photos? (How does the app read them? See [01-api §H](../../../../api/01-api.md#h-media-urls).)
+- Why `BLOCK_ALL` public access when the app must read photos? (How does the app read them? See [01-api §H](../../../api/01-api.md#h-media-urls).)
 
 <details open>
 <summary><b>Hint 2 · APIs</b></summary>

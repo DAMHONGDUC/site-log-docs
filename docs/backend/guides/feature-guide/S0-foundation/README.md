@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Sprint 0 · 2 weeks · backend 11h of the sprint's 54h · [all sprints](../README.md) · iOS side: [S0 iOS](../../../ios/feature-guide/S0-foundation-access/README.md)
+- Sprint 0 · 2 weeks · backend 11h of the sprint's 54h · [all sprints](../README.md) · iOS side: [S0 iOS](../../../../ios/guides/feature-guide/S0-foundation-access/README.md)
 
 </dd></dl>
 
@@ -85,7 +85,7 @@ flowchart LR
 
 <dl><dd>
 
-- Why does the server answer `401`, never `403`, for a bad token? (Read [01-api §B](../../../../api/01-api.md#b-error-contract).)
+- Why does the server answer `401`, never `403`, for a bad token? (Read [01-api §B](../../../api/01-api.md#b-error-contract).)
 - Where does the database password live, and who can read it?
 - A deploy fails halfway, after migrations ran. What runs now: the old code or the new one, and against which schema?
 
