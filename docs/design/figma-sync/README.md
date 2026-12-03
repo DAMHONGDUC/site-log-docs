@@ -78,6 +78,7 @@ flowchart LR
 
 - Why carriers: the Figma MCP here has no HTML import tool and the plugin sandbox has no `fetch`; uploads are the only way to move large data into the file.
 - Fonts in Figma: IBM Plex Sans / Mono (iOS pages), Inter / JetBrains Mono (Android); all available in the file.
+- Text that shares its lines with inline siblings (`as an <b>Inspector</b> on …`) exports as one single-line run per rendered line, so Figma cannot re-wrap it over its siblings (fixed 2026-12-03; pages 01–03 and 04 flows 1–36 were built before the fix: overlaps on R1, T5, N2, the 01 text styles and spacing boards, and 04 flows 15, 19, 22, 29 until those are exported and built again; the waiting carriers, flows 37–46 and page 05, are not affected).
 - Known limits: SVG `<mask>` / `<clipPath>` are not imported (rounded `<svg>` elements are now wrapped in a clipping frame by `figx.js`); glass blur becomes a Figma background blur; scaled content (the flow cards at 50 %) is exported at its drawn size; SVG `marker-end` arrowheads become plain triangles.
 
 </dd></dl>

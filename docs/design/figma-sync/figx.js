@@ -125,8 +125,36 @@
       const ls = parseFloat(cs.letterSpacing) * sc; if (ls) p.ls = Math.round(ls * 100) / 100;
       if (cs.fontStyle === 'italic') p.it = 1;
       const td = cs.textDecorationLine || ''; if (td.includes('underline')) p.u = 1; if (td.includes('line-through')) p.st = 1;
+      if (lines > 1 && mixedInline(node)) return lineRuns(node, px, py, p, L, cs);
       const w = lines > 1 ? u.r - u.l + 2 : u.r - u.l;
       return ['T', r1(u.l + scrollX - px), r1(y + scrollY - py), r1(w), r1(L * lines), p];
+    }
+    /* A text node that shares its lines with inline siblings (`as an <b>Inspector</b> on …`) starts mid-line,
+       so one wrapping box would re-wrap from the left edge in Figma and overlap its siblings. */
+    function mixedInline(node) {
+      const par = node.parentNode;
+      if (getComputedStyle(par).display.startsWith('inline')) return true;
+      return [...par.childNodes].some(c => c !== node && (c.nodeType === 1 || (c.nodeType === 3 && c.textContent.trim())));
+    }
+    /* One single-line run per rendered line, placed where the browser drew it. */
+    function lineRuns(node, px, py, p, L, cs) {
+      const data = node.data, range = document.createRange(), byLine = new Map();
+      for (const m of data.matchAll(/\S+/g)) {
+        range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+        const r = [...range.getClientRects()].find(q => q.width > 0.5);
+        if (!r) continue;
+        const k = Math.round(r.top);
+        const g = byLine.get(k) || { a: m.index, b: 0, l: r.left, r: r.right, t: r.top, h: r.height };
+        g.b = m.index + m[0].length; g.l = Math.min(g.l, r.left); g.r = Math.max(g.r, r.right);
+        byLine.set(k, g);
+      }
+      return [...byLine.values()].map(g => {
+        let t = data.slice(g.a, g.b).replace(/\s+/g, ' ');
+        if (cs.textTransform === 'uppercase') t = t.toUpperCase();
+        const y = g.t - (L - g.h) / 2;
+        const q = { ...p, t }; delete q.ml; delete q.a;
+        return ['T', r1(g.l + scrollX - px), r1(y + scrollY - py), r1(g.r - g.l), r1(L), q];
+      });
     }
     function nameOf(el) {
       if (el.matches('figure')) { const c = el.querySelector('figcaption'); return c ? c.textContent.replace(/\s+/g, ' ').trim() : 'figure'; }
@@ -172,7 +200,7 @@
       const nx = visual ? r.left + scrollX : px, ny = visual ? r.top + scrollY : py;
       const kids = [];
       for (const c of el.childNodes) {
-        if (c.nodeType === 3) { const t = textRun(c, nx, ny, cs, sc); if (t) kids.push(t); }
+        if (c.nodeType === 3) { const t = textRun(c, nx, ny, cs, sc); if (t) kids.push(...(t[0] === 'T' ? [t] : t)); }
         else if (c.nodeType === 1) walk(c, nx, ny, kids, false, sc);
       }
       if (visual && r.width > 0 && r.height > 0) {
