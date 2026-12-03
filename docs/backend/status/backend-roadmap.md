@@ -3,7 +3,7 @@
 <dl><dd>
 
 - The plan to turn this repository from docs into the running backend: every call of [01-api](../api/01-api.md) live on staging and production, tested, deployed by CI.
-- Work follows the [feature guides](../guides/backend/feature-guide/README.md), sprint by sprint, next to the iOS and Android apps (same sprint numbers). This file owns the backend ticks; the app roadmaps keep one backend row per sprint that points here.
+- Work follows the [feature guides](../guides/feature-guide/README.md), sprint by sprint, next to the iOS and Android apps (same sprint numbers). This file owns the backend ticks; the app roadmaps keep one backend row per sprint that points here.
 - Status 2026-11-21: the code of S0–S10 is in the repository and green locally (format, lint, typecheck, 95+ tests on Postgres 16, build, `cdk synth`). Ticked steps are done in code; what is left needs accounts and AWS: P0, BE.S0.1 sign-ins, BE.S0.3 first staging deploy, BE.S9.1 production, BE.S10.9 migration on real data, P4.
 - BE.P1.1 was done differently from the plan: F19 lists its parts and files and points to the code in the repository instead of copying it into the guide.
 
@@ -55,7 +55,7 @@ flowchart LR
 <dl><dd>
 
 - [ ] **BE.P0.1** - [AWS] - [1h] - Account, MFA on root, an admin user for the CLI, budget alarm at US$20 ([04-aws-operations](../release/04-aws-operations.md))
-- [ ] **BE.P0.2** - [DNS] - [0.5h] - Domain with `api-staging.` and `api.` records ready to add ([F00a](../guides/backend/feature-guide/S0-foundation/F00a-setup.md))
+- [ ] **BE.P0.2** - [DNS] - [0.5h] - Domain with `api-staging.` and `api.` records ready to add ([F00a](../guides/feature-guide/S0-foundation/F00a-setup.md))
 - [ ] **BE.P0.3** - [Firebase] - [1h] - Projects `sitelog-dev` and `sitelog-prod`: Apple, Google and email sign-in, Cloud Messaging, APNs key, service-account JSON per project
 - [ ] **BE.P0.4** - [Email] - [0.5h] - Amazon SES sender identity verified; staging stays in the sandbox (verified recipients only)
 - [ ] **BE.P0.5** - [GitHub] - [1h] - Repository variables and the deploy role from F00c, branch protection on `main`
@@ -68,7 +68,7 @@ flowchart LR
 
 - [x] **BE.P1.1** - [Guide] - [5h] - F19 from skeleton to a full guide with compiled and tested code, like S0–S9: migration `0012_team.sql` (incl. `devices.kinds`, `issues.assignee_uid`), access, sync scope, keys, the ten team calls, SES mail, push kinds, `due-soon` worker job
 - [x] **BE.P1.2** - [Guide] - [1h] - F19 tests table: preview, resend, PATCH projects, activity paging, push per kind and per device `kinds`
-- [x] **BE.P1.3** - [Docs] - [1h] - Hours: F19 16h → 26h on the [sprint board](../guides/backend/feature-guide/README.md#a-sprint-board), the S10 README and the app roadmaps' backend rows
+- [x] **BE.P1.3** - [Docs] - [1h] - Hours: F19 16h → 26h on the [sprint board](../guides/feature-guide/README.md#a-sprint-board), the S10 README and the app roadmaps' backend rows
 - [ ] **BE.P1.4** - [Docs] - [1h] - Re-read 01-api against every guide: each endpoint and error code has a route file and a test row
 
 </dd></dl>
@@ -79,50 +79,50 @@ flowchart LR
 
 - Each sprint runs next to the same app sprint; end every sprint with the check in its README and a green deploy to staging.
 
-**S0 — Setup, skeleton, AWS staging · 11h** · [guides](../guides/backend/feature-guide/S0-foundation/README.md)
+**S0 — Setup, skeleton, AWS staging · 11h** · [guides](../guides/feature-guide/S0-foundation/README.md)
 
 - [ ] **BE.S0.1** - [Setup] - [2h] - F00a: tools installed and signed in
 - [x] **BE.S0.2** - [API] - [5h] - F00b: Fastify + Postgres, config, errors, `/health`, migrations, vitest, Dockerfile, CI
 - [ ] **BE.S0.3** - [AWS] - [4h] - F00c: CDK stacks, staging EC2 + RDS + S3, Caddy, DNS, deploy on merge
 
-**S1 — Auth and projects · 7h** · [guides](../guides/backend/feature-guide/S1-auth-projects/README.md)
+**S1 — Auth and projects · 7h** · [guides](../guides/feature-guide/S1-auth-projects/README.md)
 
 - [x] **BE.S1.1** - [API] - [4h] - F02: token check, S3 adapter, `DELETE /account`, dev token script
 - [x] **BE.S1.2** - [Data] - [3h] - F03: `0001_projects.sql`, table registry
 
-**S2 — Sync · 8h** · [guide](../guides/backend/feature-guide/S2-sync-engine/F04-sync.md)
+**S2 — Sync · 8h** · [guide](../guides/feature-guide/S2-sync-engine/F04-sync.md)
 
 - [x] **BE.S2.1** - [Sync] - [8h] - F04: revision counter, pull, push (last write wins, tombstones), routes, tests
 
-**S3 — Captures and upload · 10h** · [guides](../guides/backend/feature-guide/S3-capture-upload/README.md)
+**S3 — Captures and upload · 10h** · [guides](../guides/feature-guide/S3-capture-upload/README.md)
 
 - [x] **BE.S3.1** - [Data] - [2h] - F05: captures table, frozen evidence columns
 - [x] **BE.S3.2** - [Upload] - [8h] - F06: uploads table, keys and codes, presigned PUT, begin / complete / abort, media URLs
 
-**S4 — Multipart · 6h** · [guide](../guides/backend/feature-guide/S4-resumable-upload/F07-multipart.md) · TestFlight #1
+**S4 — Multipart · 6h** · [guide](../guides/feature-guide/S4-resumable-upload/F07-multipart.md) · TestFlight #1
 
 - [x] **BE.S4.1** - [Upload] - [6h] - F07: 8 MiB parts, refresh part URLs, abort frees every part; a 1 GB video resumes after a kill
 
-**S5 — Issues and markup · 3h** · [guides](../guides/backend/feature-guide/S5-issues-markup/README.md)
+**S5 — Issues and markup · 3h** · [guides](../guides/feature-guide/S5-issues-markup/README.md)
 
 - [x] **BE.S5.1** - [Data] - [2h] - F08: issues, issue captures, phrases
 - [x] **BE.S5.2** - [Data] - [1h] - F09: annotations as JSON
 
-**S6 — Verify and plans · 6h** · [guides](../guides/backend/feature-guide/S6-reports-plans/README.md)
+**S6 — Verify and plans · 6h** · [guides](../guides/feature-guide/S6-reports-plans/README.md)
 
 - [x] **BE.S6.1** - [API] - [4h] - F10: report branding, `GET /verify/:code`
 - [x] **BE.S6.2** - [Data] - [2h] - F11: plan sheets, pins, plan file keys
 
-**S7 — Checklists · 2h** · [guide](../guides/backend/feature-guide/S7-checklists/F12-checklists.md) · TestFlight #2
+**S7 — Checklists · 2h** · [guide](../guides/feature-guide/S7-checklists/F12-checklists.md) · TestFlight #2
 
 - [x] **BE.S7.1** - [Data] - [2h] - F12: templates, items, runs, one answer per item
 
-**S8 — Realtime and push · 11h** · [guides](../guides/backend/feature-guide/S8-realtime-push/README.md)
+**S8 — Realtime and push · 11h** · [guides](../guides/feature-guide/S8-realtime-push/README.md)
 
 - [x] **BE.S8.1** - [Realtime] - [8h] - F15: WebSocket hub, verify worker, abandoned uploads
 - [x] **BE.S8.2** - [Push] - [3h] - F16: devices, FCM sender, "uploads verified" push
 
-**S9 — Production · 6h** · [guide](../guides/backend/feature-guide/S9-release/F18-production.md) · App Store
+**S9 — Production · 6h** · [guide](../guides/feature-guide/S9-release/F18-production.md) · App Store
 
 - [ ] **BE.S9.1** - [Ops] - [6h] - F18: tombstone purge, alarms and uptime, production stack, approved releases, restore test
 
