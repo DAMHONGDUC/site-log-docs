@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- How the backend keeps devices in step, accepts files and reports their state. Request and response shapes: [01-api](../../api/01-api.md).
+- How the backend keeps devices in step, accepts files and reports their state. Request and response shapes: [01-api](../api/01-api.md).
 
 </dd></dl>
 

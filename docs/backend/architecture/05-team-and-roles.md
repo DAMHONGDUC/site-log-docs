@@ -3,7 +3,7 @@
 <dl><dd>
 
 - SiteLog is one company's internal tool: one company, many members, four roles, and projects shared between the members who work on them.
-- This page is the source for who can see and do what. API shapes: [01-api §M](../../api/01-api.md#m-team); tables: [02-database](02-database.md); sync scope: [03-sync-uploads-realtime §A](03-sync-uploads-realtime.md#a-sync).
+- This page is the source for who can see and do what. API shapes: [01-api §M](../api/01-api.md#m-team); tables: [02-database](02-database.md); sync scope: [03-sync-uploads-realtime §A](03-sync-uploads-realtime.md#a-sync).
 
 </dd></dl>
 

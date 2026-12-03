@@ -3,7 +3,7 @@
 <dl><dd>
 
 - What the SiteLog backend does, how it is built and why. The app side: [SiteLog iOS](https://github.com/DAMHONGDUC/site_log_swift_ui) · [SiteLog Android](https://github.com/DAMHONGDUC/site-log-android).
-- Contract the app codes against: [01-api](../../api/01-api.md). Build order: [feature guides](../../guides/backend/feature-guide/README.md).
+- Contract the app codes against: [01-api](../api/01-api.md). Build order: [feature guides](../guides/feature-guide/README.md).
 
 </dd></dl>
 
@@ -57,7 +57,7 @@ flowchart LR
     RDS -.->|"pg_notify upload_events"| API
 ```
 
-- One EC2 server runs three containers from one Docker Compose file: `caddy`, `api`, `worker` ([04-aws-operations](../../release/04-aws-operations.md)).
+- One EC2 server runs three containers from one Docker Compose file: `caddy`, `api`, `worker` ([04-aws-operations](../release/04-aws-operations.md)).
 - Control, bytes and state travel separate paths: a slow API never stalls an upload.
 - The API and the worker share one image; the worker only differs by its command.
 
@@ -284,7 +284,7 @@ flowchart LR
 | Rule | Detail |
 |---|---|
 | Naming | Files `kebab-case.ts`; types `PascalCase`; functions `camelCase`; SQL `snake_case`; JSON `camelCase` |
-| Errors | Routes throw `AppError` helpers (`badRequest`, `notFound`…); one error handler turns them into the [error contract](../../api/01-api.md#b-error-contract) |
+| Errors | Routes throw `AppError` helpers (`badRequest`, `notFound`…); one error handler turns them into the [error contract](../api/01-api.md#b-error-contract) |
 | 400 and 404 | Only for permanent problems: the app aborts an upload on them |
 | SQL | Parameterized (`$1`) only; every user query filters `uid` |
 | Logging | Every action logs one line with ids (`uid`, `uploadId`, counts, `elapsedMs`); every `catch` logs; never tokens, URLs or service-account JSON; never `console` |
