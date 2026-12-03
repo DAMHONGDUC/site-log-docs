@@ -4,7 +4,7 @@
 
 - Work runs **by sprint**: 2 weeks each, 1 developer, ~50h. Same sprints and feature numbers as iOS.
 - The backend is shared and built in [site-log-be](https://github.com/DAMHONGDUC/site-log-be); Android rows only check it.
-- Specs: [feature-docs](../plans/android/); guides: [feature-guide](../guides/android/feature-guide/README.md). This file owns the ticks.
+- Specs: [plans](../plans/); guides: [feature-guide](../guides/feature-guide/README.md). This file owns the ticks.
 
 </dd></dl>
 
@@ -81,20 +81,20 @@ flowchart TD
 <dl><dd>
 
 - Demo: zero warnings, CI green; biometric / passcode lock with Continue offline; every screen as a skeleton.
-- Overview: [S0](../guides/android/feature-guide/S0-foundation-access/README.md)
+- Overview: [S0](../guides/feature-guide/S0-foundation-access/README.md)
 
-**F00 — Foundation · 41h** · [guide](../guides/android/feature-guide/S0-foundation-access/F00-foundation.md)
+**F00 — Foundation · 41h** · [guide](../guides/feature-guide/S0-foundation-access/F00-foundation.md)
 
 - [ ] **F00.0** - [Tooling] - [8h] - Gradle project, version catalog, `build-logic`, Spotless/ktlint, detekt, entry point
 - [ ] **F00.1** - [Architecture] - [6h] - Modules, Hilt, `AppClock`, `AppLogger`, `Outcome`, test libraries
 - [ ] **F00.2** - [CI] - [4h] - GitHub Actions PR checks, Gradle test task
 - [ ] **F00.3** - [CI] - [4h] - CI guards: layer imports, zero warnings, no `println`, secret scan
 - [ ] **F00.4** - [Design system] - [6h] - `DSColor`, `DSSpacing`, `DSTextStyle`, `SiteLogTheme`, `DSGallery`, hex test
-- [ ] **F00.5** - [Backend] - [0h] - Shared: [site-log-be S0](../guides/backend/feature-guide/S0-foundation/README.md); check `GET /health` from the emulator
+- [ ] **F00.5** - [Backend] - [0h] - Shared: [site-log-be S0](../../backend/guides/feature-guide/S0-foundation/README.md); check `GET /health` from the emulator
 - [ ] **F00.6** - [Config] - [1h] - `API_BASE_URL` per build type, debug network security config
 - [ ] **F00.7** - [UI] - [12h] - Skeleton screens (~30% of mockups), `FakeData`, Navigation 3 tabs and coordinators, dev menu
 
-**F01 — Access and app lock · 17h** · [guide](../guides/android/feature-guide/S0-foundation-access/F01-access.md)
+**F01 — Access and app lock · 17h** · [guide](../guides/feature-guide/S0-foundation-access/F01-access.md)
 
 - [ ] **F01.1** - [Domain] - [1h] - `AccessSetting`, `PasscodeCheck`, `AccessError`, `AccessRepository`, use cases
 - [ ] **F01.2** - [Fake data] - [2h] - Real `AccessRepositoryImpl` over in-memory data sources, bindings, dev menu
@@ -108,9 +108,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S1](../guides/android/feature-guide/S1-auth-projects/README.md)
+- Overview: [S1](../guides/feature-guide/S1-auth-projects/README.md)
 
-**F02 — Auth · 18h** · [guide](../guides/android/feature-guide/S1-auth-projects/F02-auth.md)
+**F02 — Auth · 18h** · [guide](../guides/feature-guide/S1-auth-projects/F02-auth.md)
 
 - [ ] **F02.1** - [Contract] - [1h] - Bearer token, `DELETE /account` DTO
 - [ ] **F02.2** - [Domain] - [1h] - `AuthUser`, `AuthError`, `AuthRepository`, use cases
@@ -120,7 +120,7 @@ flowchart TD
 - [ ] **F02.6** - [Backend] - [1h] - Android app in both Firebase projects, SHA fingerprints; `401` without a token
 - [ ] Tests written and green
 
-**F03 — Projects, sessions, locations · 32h** · [guide](../guides/android/feature-guide/S1-auth-projects/F03-projects.md)
+**F03 — Projects, sessions, locations · 32h** · [guide](../guides/feature-guide/S1-auth-projects/F03-projects.md)
 
 - [ ] **F03.1** - [Contract] - [1h] - `ProjectDTO`, `LocationDTO`, `SessionDTO`
 - [ ] **F03.2** - [Domain] - [4h] - Sync-ready entities, interfaces, use cases
@@ -136,13 +136,13 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S2](../guides/android/feature-guide/S2-sync-engine/README.md)
+- Overview: [S2](../guides/feature-guide/S2-sync-engine/README.md)
 
-**F04 — Sync engine · 37h** · [guide](../guides/android/feature-guide/S2-sync-engine/F04-sync-engine.md)
+**F04 — Sync engine · 37h** · [guide](../guides/feature-guide/S2-sync-engine/F04-sync-engine.md)
 
 - [ ] **F04.1** - [Contract] - [2h] - Pull and push DTOs
 - [ ] **F04.2** - [Domain] - [1h] - `SyncStatus`, `SyncRepository`, use cases
-- [ ] **F04.3** - [Fake data] - [18h] - Engine over an in-memory outbox and server (queue · push · pull · conflicts · deletes); passes the [sync fixtures](../api/sync-fixtures.md)
+- [ ] **F04.3** - [Fake data] - [18h] - Engine over an in-memory outbox and server (queue · push · pull · conflicts · deletes); passes the [sync fixtures](../../backend/api/sync-fixtures.md)
 - [ ] **F04.4** - [View models] - [3h] - Sync tab status, account
 - [ ] **F04.5** - [Local] - [6h] - Outbox and cursor (`nextRev`, `baseRev`) in Room; F03 data sources write outbox rows
 - [ ] **F04.6** - [Backend] - [0h] - Shared: `/sync/pull`, `/sync/push` on staging
@@ -155,9 +155,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S3](../guides/android/feature-guide/S3-capture-upload/README.md)
+- Overview: [S3](../guides/feature-guide/S3-capture-upload/README.md)
 
-**F05 — Capture · 22h** · [guide](../guides/android/feature-guide/S3-capture-upload/F05-capture.md)
+**F05 — Capture · 22h** · [guide](../guides/feature-guide/S3-capture-upload/F05-capture.md)
 
 - [ ] **F05.1** - [Contract] - [1h] - `CaptureDTO`
 - [ ] **F05.2** - [Domain] - [1h] - `CameraRepository`, `RecordCaptureUseCase`
@@ -168,7 +168,7 @@ flowchart TD
 - [ ] **F05.7** - [Sync] - [1h] - Captures join sync
 - [ ] Tests written and green
 
-**F06 — Upload (single PUT) · 28h** · [guide](../guides/android/feature-guide/S3-capture-upload/F06-upload.md)
+**F06 — Upload (single PUT) · 28h** · [guide](../guides/feature-guide/S3-capture-upload/F06-upload.md)
 
 - [ ] **F06.1** - [Contract] - [1h] - Begin / complete DTOs
 - [ ] **F06.2** - [Domain] - [1h] - `uploadkit` API and job types
@@ -185,9 +185,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S4](../guides/android/feature-guide/S4-resumable-upload/README.md)
+- Overview: [S4](../guides/feature-guide/S4-resumable-upload/README.md)
 
-**F07 — Resumable upload · 39h** · [guide](../guides/android/feature-guide/S4-resumable-upload/F07-resumable-upload.md)
+**F07 — Resumable upload · 39h** · [guide](../guides/feature-guide/S4-resumable-upload/F07-resumable-upload.md)
 
 - [ ] **F07.1** - [Contract] - [1h] - Multipart plan, refresh, abort DTOs
 - [ ] **F07.2** - [Backend] - [0h] - Shared: multipart begin, `/parts/refresh`, abort
@@ -204,9 +204,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S5](../guides/android/feature-guide/S5-issues-markup/README.md)
+- Overview: [S5](../guides/feature-guide/S5-issues-markup/README.md)
 
-**F08 — Issues and before/after · 24h** · [guide](../guides/android/feature-guide/S5-issues-markup/F08-issues.md)
+**F08 — Issues and before/after · 24h** · [guide](../guides/feature-guide/S5-issues-markup/F08-issues.md)
 
 - [ ] **F08.1** - [Contract] - [1h] - `IssueDTO`, `IssueCaptureDTO`, `PhraseDTO`
 - [ ] **F08.2** - [Domain] - [3h] - Entities, pairing, close, carry-over
@@ -217,7 +217,7 @@ flowchart TD
 - [ ] **F08.7** - [Sync] - [2h] - Issues, issue captures, phrases join sync
 - [ ] Tests written and green
 
-**F09 — Markup and stamps · 21h** · [guide](../guides/android/feature-guide/S5-issues-markup/F09-markup.md)
+**F09 — Markup and stamps · 21h** · [guide](../guides/feature-guide/S5-issues-markup/F09-markup.md)
 
 - [ ] **F09.1** - [Contract] - [1h] - `AnnotationDTO` (shapes JSON shared with iOS)
 - [ ] **F09.2** - [Domain] - [1h] - `AnnotationShape`, `NormalizedPoint`, `TrustedTimestamp`
@@ -234,9 +234,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S6](../guides/android/feature-guide/S6-reports-plans/README.md)
+- Overview: [S6](../guides/feature-guide/S6-reports-plans/README.md)
 
-**F10 — Reports and audit log · 33h** · [guide](../guides/android/feature-guide/S6-reports-plans/F10-reports.md)
+**F10 — Reports and audit log · 33h** · [guide](../guides/feature-guide/S6-reports-plans/F10-reports.md)
 
 - [ ] **F10.1** - [Contract] - [1h] - `VerifyDTO`, `ReportBrandingDTO`
 - [ ] **F10.2** - [Domain] - [3h] - Report types, audit entry, pure pagination
@@ -247,7 +247,7 @@ flowchart TD
 - [ ] **F10.7** - [Sync] - [2h] - Branding syncs
 - [ ] Tests written and green
 
-**F11 — Floor plans and pins · 19h** · [guide](../guides/android/feature-guide/S6-reports-plans/F11-plans.md)
+**F11 — Floor plans and pins · 19h** · [guide](../guides/feature-guide/S6-reports-plans/F11-plans.md)
 
 - [ ] **F11.1** - [Contract] - [1h] - `PlanSheetDTO`, plan file key
 - [ ] **F11.2** - [Domain] - [1h] - Plan types and pin use cases
@@ -264,9 +264,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S7](../guides/android/feature-guide/S7-checklists-devices-diagnostics/README.md)
+- Overview: [S7](../guides/feature-guide/S7-checklists-devices-diagnostics/README.md)
 
-**F12 — Checklists · 12h** · [guide](../guides/android/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md)
+**F12 — Checklists · 12h** · [guide](../guides/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md)
 
 - [ ] **F12.1** - [Contract] - [1h] - Template, item, run, result DTOs
 - [ ] **F12.2** - [Domain] - [1h] - Checklist types, Fail → issue use case
@@ -277,7 +277,7 @@ flowchart TD
 - [ ] **F12.7** - [Sync] - [1h] - Checklist tables join sync
 - [ ] Tests written and green
 
-**F13 — DeviceLink · 18h** · [guide](../guides/android/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md)
+**F13 — DeviceLink · 18h** · [guide](../guides/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md)
 
 - [ ] **F13.1** - [Contract] - [1h] - Mock meter profile: service, characteristic, bytes (same as iOS)
 - [ ] **F13.2** - [Domain] - [1h] - DeviceLink types
@@ -288,7 +288,7 @@ flowchart TD
 - [ ] **F13.7** - [Release] - [1h] - Feature flag, off for users
 - [ ] Tests written and green
 
-**F14 — Diagnostics · 17h** · [guide](../guides/android/feature-guide/S7-checklists-devices-diagnostics/F14-diagnostics.md)
+**F14 — Diagnostics · 17h** · [guide](../guides/feature-guide/S7-checklists-devices-diagnostics/F14-diagnostics.md)
 
 - [ ] **F14.1** - [Domain] - [1h] - Diagnostics snapshot
 - [ ] **F14.2** - [Fake data] - [1h] - Repository + data source with fixed values
@@ -303,9 +303,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S8](../guides/android/feature-guide/S8-realtime-push-quality/README.md)
+- Overview: [S8](../guides/feature-guide/S8-realtime-push-quality/README.md)
 
-**F15 — Realtime · 13h** · [guide](../guides/android/feature-guide/S8-realtime-push-quality/F15-realtime.md)
+**F15 — Realtime · 13h** · [guide](../guides/feature-guide/S8-realtime-push-quality/F15-realtime.md)
 
 - [ ] **F15.1** - [Contract] - [1h] - WebSocket messages
 - [ ] **F15.2** - [Domain] - [1h] - Upload events, realtime repository
@@ -315,18 +315,18 @@ flowchart TD
 - [ ] **F15.6** - [Sync] - [8h] - OkHttp WebSocket inside the data source (client · reconnect)
 - [ ] Tests written and green
 
-**F16 — Push and deep links · 11h** · [guide](../guides/android/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md)
+**F16 — Push and deep links · 11h** · [guide](../guides/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md)
 
 - [ ] **F16.1** - [Contract] - [1h] - FCM data payload, `POST /devices` with `platform: "android"`
 - [ ] **F16.2** - [Domain] - [1h] - Deep link parser
 - [ ] **F16.3** - [Fake data] - [1h] - Repository + token data source in memory
 - [ ] **F16.4** - [View models] - [2h] - Notification permission moment, settings row
 - [ ] **F16.5** - [Local] - [4h] - FCM service, channels, `sitelog://` intent filter, router
-- [ ] **F16.6** - [Backend] - [0h] - Shared [site-log-be F16](../guides/backend/feature-guide/S8-realtime-push/F16-push.md): check an Android token gets a data message
+- [ ] **F16.6** - [Backend] - [0h] - Shared [site-log-be F16](../../backend/guides/feature-guide/S8-realtime-push/F16-push.md): check an Android token gets a data message
 - [ ] **F16.7** - [Sync] - [2h] - Token sent through `HttpClient`
 - [ ] Tests written and green
 
-**F17 — Accessibility and performance · 14h** · [guide](../guides/android/feature-guide/S8-realtime-push-quality/F17-accessibility-performance.md)
+**F17 — Accessibility and performance · 14h** · [guide](../guides/feature-guide/S8-realtime-push-quality/F17-accessibility-performance.md)
 
 - [ ] **F17.1** - [Polish] - [8h] - TalkBack, font scale 200%, contrast, 48 dp targets
 - [ ] **F17.2** - [Release] - [6h] - Budgets with traces, Baseline Profile, Data safety draft, feedback
@@ -337,9 +337,9 @@ flowchart TD
 
 <dl><dd>
 
-- Overview: [S9](../guides/android/feature-guide/S9-release/README.md)
+- Overview: [S9](../guides/feature-guide/S9-release/README.md)
 
-**F18 — UI finish and Google Play · 48h** · [guide](../guides/android/feature-guide/S9-release/F18-ui-finish.md)
+**F18 — UI finish and Google Play · 48h** · [guide](../guides/feature-guide/S9-release/F18-ui-finish.md)
 
 - [ ] **F18.1** - [UI] - [6h] - Components to Figma
 - [ ] **F18.2** - [UI] - [3h] - Figma S1: access screens
@@ -360,9 +360,9 @@ flowchart TD
 <dl><dd>
 
 - Demo: an Admin invites an Inspector; the Inspector joins from the link and sees only their projects; a Viewer reads but cannot change anything.
-- Overview: [S10](../guides/android/feature-guide/S10-team-roles/README.md)
+- Overview: [S10](../guides/feature-guide/S10-team-roles/README.md)
 
-**F19 — Team and roles · 30h** · [guide](../guides/android/feature-guide/S10-team-roles/F19-team-roles.md)
+**F19 — Team and roles · 30h** · [guide](../guides/feature-guide/S10-team-roles/F19-team-roles.md)
 
 - [ ] **F19.1** - [Contract] - [2h] - `/me`, members, invitations, `createdBy`
 - [ ] **F19.2** - [Domain] - [4h] - Roles and permissions
@@ -371,7 +371,7 @@ flowchart TD
 - [ ] **F19.5** - [UI] - [8h] - Team screens T1–T4
 - [ ] **F19.6** - [Platform] - [4h] - Invite App Link, T5 Join, T6 Not a member
 - [ ] **F19.7** - [Data] - [2h] - `403 forbidden`, rejected `forbidden:<action>`, resync
-- [ ] **F19.8** - [Backend] - [16h] - [site-log-be F19](../guides/backend/feature-guide/S10-team-roles/F19-team-roles.md): shared sync, roles, invites
+- [ ] **F19.8** - [Backend] - [16h] - [site-log-be F19](../../backend/guides/feature-guide/S10-team-roles/F19-team-roles.md): shared sync, roles, invites
 
 </dd></dl>
 
