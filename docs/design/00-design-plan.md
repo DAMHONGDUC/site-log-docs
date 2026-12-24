@@ -15,7 +15,7 @@
 2. [Market scan and visual direction](#b-1a-market-scan-and-visual-direction)
 3. [Figma file structure](#c-figma-file-structure)
 4. [Screen inventory](#d-screen-inventory)
-5. [Status](#e-status-2026-11-17)
+5. [Status](#e-status-2026-12-03)
 6. [Order of work](#f-order-of-work)
 
 </dd></dl>
@@ -162,17 +162,17 @@
 
 </dd></dl>
 
-## E. Status (2026-11-17)
+## E. Status (2026-12-03)
 
 <dl><dd>
 
 | Page | HTML | Figma |
 |---|---|---|
 | 01 Foundations | Done | Up to date (rebuilt 2026-11-21) |
-| 02 iOS | Done: 73 screens + 6 states + 3 dark | Stale: 2026-11-17 version; new version uploaded, waiting for the Figma limit |
-| 03 Android | Done: 73 screens + 6 states + 3 dark | Stale, same as 02 |
-| 04 Flows | Done: 46 flows | Not imported: second file, after the Figma MCP limit resets |
-| 05 System design | Done: 28 components | Not imported: second file, after the Figma MCP limit resets |
+| 02 iOS | Done: 73 screens + 6 states + 3 dark | Up to date (rebuilt 2026-12-03) |
+| 03 Android | Done: 73 screens + 6 states + 3 dark | Up to date (rebuilt 2026-12-03) |
+| 04 Flows | Done: 46 flows | Partial in [file 2](https://www.figma.com/design/zu0NNl06WsGX87HMRLs9oh): flows 1–36; 37–46 wait for the Figma MCP limit |
+| 05 System design | Done: 28 components | Not imported: carriers wait in file 2 for the Figma MCP limit |
 
 - The new Figma file replaces the old one (`3Ru8x4sFZSQwlFI42wqrbH`). Import log, what is left and how to resume: [figma-sync/README.md](figma-sync/README.md) (stopped by the Starter plan limit, 20 MCP calls a month).
 - States designed (E1–E6): first launch, offline, first sync, sync paused, nothing open, search with recents.
